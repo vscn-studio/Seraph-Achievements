@@ -2,11 +2,11 @@
 
 [简体中文](README.md) · [Changelog](CHANGELOG.md) · [Asset credits](ASSET-CREDITS.md)
 
-A Vintage Story mod by HansJack. Mod ID `vssamod`, version `26.12.0`. The in-game journal and achievement descriptions are in Chinese.
+A Vintage Story mod by HansJack. Mod ID `vssamod`, version `26.12.1`. The in-game journal and achievement descriptions are in Chinese.
 
 ## Installation and play
 
-Place `vssamod-26.12.0.zip` in the game data directory's `Mods` folder. Multiplayer requires the same version on the server and clients. The minimum declared game version is 1.22.7. Development uses 1.22.8.
+Place `vssamod-26.12.1.zip` in the game data directory's `Mods` folder. Multiplayer requires the same version on the server and clients. The minimum declared game version is 1.22.7. Development uses 1.22.8.
 
 Press **L** in a world. Scroll through the cards on the left and select one to see its requirements, progress, flavor text and source. Search by title, condition, flavor text, chapter, branch, achievement ID, mod ID or mod name. Separate terms with spaces to require every term.
 
@@ -26,7 +26,7 @@ dotnet run --project tests/Gui.Tests -c Release
 ./build.ps1
 ```
 
-For packaging alone, run `./build.ps1 -VsGamePath $env:VS_GAME`. The script uses existing PNGs and writes `artifacts/vssamod-26.12.0.zip` without deploying it.
+For packaging alone, run `./build.ps1 -VsGamePath $env:VS_GAME`. The script uses existing PNGs and writes `artifacts/vssamod-26.12.1.zip` without deploying it.
 
 - `src/` contains the client, server, protocol and [catalog](src/achievements.txt).
 - `assets/vssamod/` contains the runtime language files and icons.

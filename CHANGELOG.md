@@ -1,5 +1,15 @@
 # 更新日志 / Changelog
 
+## 26.12.1 — 2026-12-24
+
+### 中文
+
+- 修复其他界面输入 L 时可能误开成就窗口的问题，移除全局按键兜底监听。
+
+### English
+
+- Removed the global keydown fallback that could open the achievement dialog while typing L in another interface.
+
 ## 26.12.0 — 2026-12-24
 
 ### 中文

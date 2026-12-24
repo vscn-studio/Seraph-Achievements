@@ -28,14 +28,8 @@ public sealed class AchievementClient : ModSystem
         if (api.Input.GetHotKeyByCode(Key) == null)
             api.Input.RegisterHotKeyFirst(Key, Lang.Get("vssamod:hotkey"), GlKeys.L, HotkeyType.GUIOrOtherControls);
         api.Input.SetHotKeyHandler(Key, Toggle);
-        api.Event.KeyDown += FallbackKeyDown;
         api.Event.InGameDiscovery += Discovery;
         tick = api.Event.RegisterGameTickListener(Tick, 200);
-    }
-    private void FallbackKeyDown(KeyEvent e)
-    {
-        if (e.KeyCode != (int)GlKeys.L || e.CtrlPressed || e.AltPressed || e.ShiftPressed || e.Handled) return;
-        e.Handled = Toggle(new KeyCombination { KeyCode = e.KeyCode });
     }
     private void Receive(Snapshot packet)
     {
@@ -132,7 +126,6 @@ public sealed class AchievementClient : ModSystem
     public override void Dispose()
     {
         if (api == null) return;
-        api.Event.KeyDown -= FallbackKeyDown;
         api.Event.InGameDiscovery -= Discovery;
         api.Event.UnregisterGameTickListener(tick);
         dialog?.TryClose();
