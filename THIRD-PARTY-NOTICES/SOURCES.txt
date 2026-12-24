@@ -1,0 +1,50 @@
+# 图标来源索引 / Icon source index
+
+下表按实际使用的模型和贴图列出模组包及其声明的作者。作者署名来自各包的 modinfo.json，具体素材的权利归属以各自声明为准。
+The table lists the archives used to render the icons and the authors credited in each mod manifest. Individual asset credits and terms take precedence.
+
+| 资源域 / Domain | 来源包 / Source archive | 作者 / Authors |
+| --- | --- | --- |
+| butchering | Butchering-1.14.3.zip | G3rste, CaptainOats |
+| cartwrightscaravan | Cartwrights Caravan-1.9.1.zip | Freakyuser396 |
+| chinesecompass | Chinese Compass — Sinan and Mariner's Compass-1.0.9.zip | VSCN-Studio |
+| chinesefarming | chinesefarming-1.0.4.zip | HansJack |
+| cottageindustry | Cottage Industry-1.3.0.zip | Tritan20 |
+| dynamicseasonaltemperature | Dynamic Seasonal Temperature-1.4.0.zip | Volgirian |
+| fieldsofsalt | Fields of Salt-1.2.5.zip | Xytabich |
+| flowerbeds | flowerbeds-v1.22.0-1.0.3.zip | xXx_Ape_xXx |
+| foodshelves | FoodShelves-3.1.1.zip | SONZ-INA |
+| grasstoropes | Grass to Ropes-1.2.4.zip | BulletSponge |
+| gunsofhistory | gunsofhistory_1.1.0.zip | SorcerioTheWizard |
+| herbalinfusions | herbalinfusions_1.48.2.zip | Philly, Ladyraina, Clarke |
+| herbalmedicinals | herbalmedicinals_1.3.0.zip | Jeremy, Philly |
+| herbalsmokeables | herbalsmokeables_1.1.2.zip | Jeremy, Philly |
+| hideracks | Immersive Hideworking-1.0.1.zip | Wick |
+| immersivequicklime | ImmersiveQuicklimeFork_0.1.0.zip | DarkMagiAkiro |
+| immersivewoodworking | immersivewoodworking_1.4.0.zip | Bobrik00 |
+| kevinsfurniture | kevinsfurniture-1.9.0.zip | Kevin C. |
+| loggingmod | Logging Expanded-0.3.6.zip | Exmortis |
+| naturalfertilizer | Natural Fertilizer-1.5.1.zip | xXx_Ape_xXx |
+| portcullis | portcullismod-1227.0.5.zip | Bannta |
+| potterwheelfork | potterwheelfork-1227.0.8.zip | Voltage, Bannta |
+| primitivesurvival | Primitive Survival-5.1.4.zip | SpearAndFang |
+| purposefulstorage | PurposefulStorage-2.3.1.zip | SONZ-INA |
+| rusticcookery | Rustic Cookery-1.2.0.zip | Fleece |
+| scaffolding | scaffolding_1.4.1.zip | 123Gurkensalat |
+| shipwright | Shipwright_ Vessels of Distant Shores-1.5.1.zip | Freakyuser396, Pal_5000, Rivvion, Shintharo12 |
+| soapandlyecontinued | Soap and Lye Continued-2.1.2.zip | Brun, DeadlyEssence01 |
+| spinningwheel | Immersive Fibercraft-1.2.14.zip | HeadPilgrim |
+| spyglassfork | Spyglass Fork-0.6.4.zip | Fuami, HansJack |
+| stonebakeoven | Stone Bake Oven-1.4.0.zip | Captain Oats, G3rste |
+| stonepickaxe | StonePickaxe-1.0.0.zip | Rutiker |
+| stonequarry | Stone Quarry-3.6.3.zip | DArkHekRoMaNT |
+| tankardsandgoblets | Tankards, Goblets and More!-1.4.4.zip | Emblazing |
+| toolsmith | Toolsmith-1.2.19.zip | Jon |
+| vinconomy | Vinconomy-6.0.3.zip | Severed Skullz |
+| vintagecanvas | VintageCanvas-1.4.2.zip | Tony Murchison |
+| vsinstrumentsredux | VSInstrumentsRedux-2.3.0.zip | KaiserConman, Poyomi |
+| vsinstrumentsredux | VS Instruments Redux - Expansion B-2.0.0.zip | KaiserConman |
+| vsmechanicallocks | Mechanical Locks & Keys-1.0.2.zip | HansJack, Arkzenir |
+| vsscsmod | vsscsmod_1.0.11.zip | HansJack |
+| vsslssmod | vsslssmod-1.0.28.zip | HansJack, ch4Ver, buzidao9, Zhiketangjiang2, KitamuraEri |
+| ziplines | ziplinesandmore_0.9.0.zip | Boterbloem |

@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <Authors>HansJack</Authors>
+    <Copyright>Copyright (c) 2026 HansJack</Copyright>
+    <Version>26.12.0</Version>
+    <VsGamePath Condition="'$(VsGamePath)' == ''">$(VS_GAME)</VsGamePath>
+    <VsGamePath Condition="'$(VsGamePath)' == ''">D:/MVL/Release/1.22.8</VsGamePath>
+  </PropertyGroup>
+</Project>

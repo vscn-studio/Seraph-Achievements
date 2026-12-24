@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>vssamod</AssemblyName>
+    <RootNamespace>SeraphAchievements</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(VsGamePath)/VintagestoryAPI.dll" Private="false" />
+    <Reference Include="$(VsGamePath)/Lib/cairo-sharp.dll" Private="false" />
+    <Reference Include="$(VsGamePath)/Lib/protobuf-net.dll" Private="false" />
+    <EmbeddedResource Include="achievements.txt" LogicalName="achievements" />
+  </ItemGroup>
+</Project>

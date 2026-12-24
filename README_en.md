@@ -1,0 +1,40 @@
+# Seraph Achievements
+
+[简体中文](README.md) · [Changelog](CHANGELOG.md) · [Asset credits](ASSET-CREDITS.md)
+
+A Vintage Story mod by HansJack. Mod ID `vssamod`, version `26.12.0`. The in-game journal and achievement descriptions are in Chinese.
+
+## Installation and play
+
+Place `vssamod-26.12.0.zip` in the game data directory's `Mods` folder. Multiplayer requires the same version on the server and clients. The minimum declared game version is 1.22.7. Development uses 1.22.8.
+
+Press **L** in a world. Scroll through the cards on the left and select one to see its requirements, progress, flavor text and source. Search by title, condition, flavor text, chapter, branch, achievement ID, mod ID or mod name. Separate terms with spaces to require every term.
+
+The catalog spans 11 chapters, 67 branches and 201 achievements, including 56 base-game entries and challenges for 139 mods in the reference pack. Optional mods can be installed individually. Enabled client and server mods and the world's lore setting determine which entries appear. The final milestone counts only the other active achievements.
+
+Unlocks trigger a native discovery banner and a chat message. The server saves progress per player in the world's `vssamod:journal` mod data.
+
+## Build and verify
+
+Use PowerShell 7, an SDK targeting .NET 10 and a local game installation. Run these commands from the repository root, adjusting the game path as needed.
+
+```powershell
+$env:VS_GAME = 'D:\MVL\Release\1.22.8'
+dotnet build SeraphAchievements.slnx -c Release
+dotnet run --project tests/Rules.Tests -c Release
+dotnet run --project tests/Gui.Tests -c Release
+./build.ps1
+```
+
+For packaging alone, run `./build.ps1 -VsGamePath $env:VS_GAME`. The script uses existing PNGs and writes `artifacts/vssamod-26.12.0.zip` without deploying it.
+
+- `src/` contains the client, server, protocol and [catalog](src/achievements.txt).
+- `assets/vssamod/` contains the runtime language files and icons.
+- `icons/` and `scripts/` contain the [artwork and tooling](icons/README.md).
+- `tests/` contains the rule checks, native list checks and test server registry exporter.
+
+Run `python -X utf8 scripts/coverage.py <mod-zip-directory>` to compare the reference pack with the catalog and write `artifacts/achievements.csv`. The script skips this mod. For item and entity checks, load `tests/RegistryProbe/bin/Release/net10.0/RegistryProbe.dll` on an isolated test server and pass its generated `check` directory as the second argument.
+
+## License
+
+The [MIT License](LICENSE) covers only HansJack's own code and documentation. Artwork, game assets, third-party materials and derived assets are excluded. Review the [asset credits](ASSET-CREDITS.md) and [source index](THIRD-PARTY-NOTICES/SOURCES.txt) before redistribution.

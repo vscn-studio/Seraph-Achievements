@@ -1,0 +1,203 @@
+# Each achievement has an explicit ordered illustration composition.
+# Shapes are read from the original game or mod archives, never a screenshot.
+flint /item/resource/flint /item/stone
+knife /item/tool/knife/stone /item/resource/flint
+axe /item/tool/axe/stone /item/firewood
+stick /item/stick /item/stick
+firestarter /item/tool/firestarter /item/resource/grassbundle
+hearth wood/firepit/lit-normal /item/firewood
+straw /item/resource/grassbundle /item/resource/thatch
+chest wood/chest/normal /item/gear-rusty
+bed wood/bed/wood-inventory /item/resource/grassbundle
+duncansgrass /item/resource/haybundle /item/tool/scythe
+grasstoropes grasstoropes:item/grassbundle /item/resource/rope
+stonepickaxe stonepickaxe:item/tool/pickaxe /item/stone
+fishbasket primitivesurvival:block/fishbasket/fishbasket /item/food/meat/fish
+angler /item/food/meat/fish /item/tool/fishing/fishingpole-wood
+jerky /item/food/meat/red /item/food/meat/fish
+stickroast /item/stick /item/food/meat/red
+torch wood/torch/basic-lit-ground /item/firewood
+clickuptorches wood/torch/basic-lit-ground /item/tool/axe/stone
+clay /item/resource/clayraw clay/pot-opened-empty
+bowl clay/bowl-empty-ground /item/food/bread/ryebread
+crucible clay/crucible /item/ingot
+copper /item/ore/rich/nativecopper /item/ingot
+pick /item/tool/pickaxe /item/ore/rich/nativecopper
+bronze /item/ingot metal/anvil/normal
+anvil metal/anvil/normal /item/tool/hammer
+iron /item/ingot /item/tool/hammer
+steel /item/ingot stone/forge/forge
+prospect /item/tool/prospectingpick /item/stone
+visibleoresandminerals /item/ore/rich/nativecopper /item/tool/pickaxe
+meteor /item/ingot /item/gear-temporal
+em /item/resource/crushed/normal /item/stone
+immersivequicklimefork /item/stone-pile immersivequicklime:block/flintbed/10
+stonequarryrepckfipil stonequarry:block/plugandfeather/stage-0 /item/tool/hammer
+betternails /item/resource/metalnailsandstrips /item/tool/hammer
+smithingplusplus /item/tool/hammer metal/anvil/iron
+toolsmith toolsmith:block/grindstone /item/tool/knife/copper
+seeds /item/resource/seeds/seedbag /item/resource/seeds/oak
+hoe /item/tool/hoe-copper /item/resource/grassbundle
+farm /item/bag/linensack /item/food/flour
+veg /item/food/vegetable/carrot /item/food/vegetable/turnip
+fruit /item/food/fruit/redapple /item/food/fruit/pear
+flowers plant/flower/lilyofthevalley /item/resource/horsetail
+fungus /item/food/mushroom/kingbolete /item/food/mushroom/flyagaric
+forest /item/resource/seeds/oak /item/resource/seeds/pine
+wax /item/resource/beeswax-pile /item/honeycomb
+naturalfertilizer naturalfertilizer:block/composter/composter /item/resource/plantdebris-leafy
+invfarming /item/tool/hoe-stone /item/resource/plantdebris-leafy
+farmingrevamped /item/food/flour /item/resource/seeds/seedbag
+chinesefarming chinesefarming:implement/quyuanli /item/tool/hoe-copper
+noria chinesefarming:block/noria
+thetruearchimedesscrew metal/chute/archimedesscrew-straight-shaft metal/chute/archimedesscrew-ported-hull
+wildfarmingfork /item/food/mushroom/kingbolete /item/resource/seeds/seedbag
+flowerbeds flowerbeds:block/cube4x/full plant/flower/lilyofthevalley
+seasonalflowers plant/flower/lilyofthevalley plant/flower/lilyofthevalley
+pot clay/pot-opened-empty /item/food/vegetable/carrot
+quern stone/quern/complete /item/food/flour
+bread /item/food/bread/ryebread /item/food/flour
+crock clay/crock/base /item/food/vegetable/turnip
+cheese /item/food/dairy/cheese/cheddar-4slice /item/food/dairy/cheese/blue-1slice
+honey /item/honeycomb /item/honeycomb-pile
+stonebakeoven stonebakeoven:ovencontroller clay/pot-closed
+rusticcookery rusticcookery:block/roastingdish /item/food/vegetable/carrot
+ovensmoking butchering:blocks/butcheringhook/smokingrack /item/food/meat/fish
+foodshelves foodshelves:block/shelves/breadshelf /item/food/bread/speltbread
+icecycle /item/tool/saw /item/food/meat/fish
+longtermfood /item/food/pemmican /item/food/bread/ryebread-sliced
+fieldsofsalt fieldsofsalt:item/pondtemplate /item/ore/ungraded/halite
+foragersgamble /item/food/mushroom/flyagaric /item/lore/book
+offlinenospoil /item/food/bread/speltbread clay/crock/base
+tankardsandgoblets tankardsandgoblets:block/tankard
+brew herbalinfusions:block/keg herbalinfusions:block/cellarbottle
+slowtox herbalinfusions:block/tankard herbalinfusions:block/cellarbottle
+valley /item/stone /item/stone /item/clutter/fishing/oldboot
+summit /item/stone-pile /item/stone /item/clutter/fishing/oldboot
+terraprety /item/utility/map /item/tool/oar-normal
+chinesecompass chinesecompass:block/mariner-oak-open chinesecompass:block/mariner-oak-needle
+immersivemaps /item/utility/map /item/tool/inkandquill
+spyglassfork spyglassfork:item/spyglass /item/utility/map
+footprints /item/clutter/fishing/oldboot /item/stone
+desirepaths basic/slab/stonepath-slab-free /item/resource/grassbundle
+fastpackeddirtpaths basic/slab/stonepath-slab-free /item/clutter/fishing/oldboot
+realisticwater /item/food/meat/fish /item/tool/oar-crude
+realisticrapids /item/tool/oar-normal /item/food/meat/fish
+watersheds /item/tool/oar-crude-rafted /item/utility/map
+betterandimprovedweather2 dynamicseasonaltemperature:block/temporaltempforecaster /item/food/meat/fish
+dynamicseasonaltemperature dynamicseasonaltemperature:block/temporaltempforecaster /item/firewood
+algernonsterrainsampler /item/stone-pile /item/stone-pile /item/tool/prospectingpick
+ziplines ziplines:block/ropebridge-north-1 /item/resource/rope
+shipwright shipwright:item/figurehead/bear /item/tool/oar-normal
+walkableentities shipwright:item/figurehead/bear /item/utility/map
+spear /item/tool/spear/stone /item/resource/flint
+wolf /entity/animal/mammal/wolf/eurasian-adult /item/tool/spear/stone
+bear /entity/animal/mammal/bear/brown-adult /item/tool/spear/metal-iron
+creaturefootsteps /entity/animal/mammal/hare/european-male /item/stone
+bloodtrail /item/food/meat/red /item/tool/knife/stone
+progressivebleeding /item/food/meat/red /item/resource/cloth
+flocks /item/resource/feather-chicken /item/food/egg
+eggs /item/bag/basket /item/food/egg
+genelib /entity/animal/bird/chicken/chicken-baby /item/food/egg
+butchering butchering:blocks/tables/butcherytablesimple /item/tool/cleaver
+butcheringseraphlevelingcompatibility /item/food/meat/red /item/tool/cleaver
+hideracks hideracks:block/rack-large-ns /item/resource/hide/large1
+catchlivestock /entity/animal/bird/chicken/chicken-hen /item/resource/rope
+equusferus /item/wearable/hooved/saddle1-inventory /item/resource/rope
+jaunt /item/wearable/hooved/saddle1-inventory /item/clutter/fishing/oldboot
+cartwrightscaravan cartwrightscaravan:entity/nonliving/basiccart cartwrightscaravan:block/wheel/spoked
+cartcarryonpatch wood/barrel/closed cartwrightscaravan:block/wheel/spoked
+mountlogoutguard /item/wearable/hooved/saddle1-inventory wood/bed/wood-inventory
+loggingmod loggingmod:splittinglog /item/tool/axe/iron
+immersivewoodworking immersivewoodworking:block/sawmill/sawmill /item/tool/saw
+planks /item/plank /item/tool/saw
+rkncrafting wood/table /item/tool/hammer
+spinningwheel spinningwheel:block/spinningwheel /item/resource/flaxtwine
+cottageindustry cottageindustry:block/millstone/runner cottageindustry:block/millstone/hopper
+potterwheelfork potterwheelfork:block/potterswheel-complete /item/resource/clayraw
+glazedpots clay/flowerpot/empty /item/claytile
+bricklayers /item/claytile-pile clay/storagevessel
+wind wood/mechanics/windmill-1blade
+waterwheel wood/mechanics/waterwheel3m
+tandemwaterwheelfix wood/mechanics/waterwheel3m wood/mechanics/waterwheel3m
+toolsmithweapons /item/tool/blade/falx/iron /item/tool/spear/metal-iron
+gunsofhistory gunsofhistory:block/gunsmithbench gunsofhistory:block/flaskmold
+tranqarrows /item/tool/arrow herbalmedicinals:item/sleepingdraught
+brickyard clay/brickpile clay/mold/axe
+easybuilding /item/stonebrick /item/plank
+survivalcomplements /item/resource/rope wood/toolrack
+scaffolding scaffolding:block/scaffolding/plain
+vsroofing roofing/main/shingles-clay-free
+portcullis portcullis:block/metal/3x3gate
+chiseltools /item/tool/chisel /item/stonebrick
+cbr /item/stonebrick /item/tool/chisel
+chiseledwallmounting wood/torch/basic-lit-ground metal/lantern/small/ground
+kevinsfurniture kevinsfurniture:block/cabinet kevinsfurniture:block/cabinetdoorsclosed
+comfybeds wood/bed/wood-inventory /item/resource/cloth
+vsmechanicallocks vsmechanicallocks:item/key /item/tool/padlock
+freeplace wood/toolrack /item/tool/axe/iron
+purposefulstorage purposefulstorage:block/resources/resourcebin wood/crate/normal-closed
+storagetweaks wood/crate/normal-closed wood/chest/normal
+candela metal/lantern/small/ground /item/resource/beeswax
+oillampsanywhere clay/bowl-ground-candle
+lantern metal/lantern/small/ground /item/ingot
+torchesheat wood/torch/basic-lit-ground /item/tool/firestarter
+realsmoke vsslssmod:block/chimney /item/ore/ungraded/charcoal
+realsmokeqppatch vsslssmod:block/chimney /item/claytile-pile
+herbalinfusions herbalinfusions:block/clayteapot herbalinfusions:block/dryingbundle
+herbalmedicinals herbalmedicinals:block/mortar herbalmedicinals:item/laudanum
+herbalsmokeables herbalsmokeables:block/censer herbalsmokeables:item/incensestick
+well vsslssmod:block/wellhead-inventory wood/bucket/empty
+filter vsslssmod:block/filterpot-inventory
+bath vsslssmod:block/copperbathtub-inventory
+pyrogenesiscontinued /item/ore/ungraded/charcoal /item/firewood
+ashes /item/resource/crushed/normal /item/firewood
+soapandlyecontinued soapandlyecontinued:block/soappile wood/bucket/empty
+carryon /entity/humanoid/seraph-faceless wood/chest/normal
+carryonlib /entity/humanoid/seraph-faceless wood/chest/normal /item/resource/rope
+vsscpmod cartwrightscaravan:block/carcass/carcass-basiccart /item/resource/rope
+crawlanddive /entity/humanoid/seraph-faceless
+downed /entity/humanoid/seraph-faceless /item/resource/cloth
+dead /entity/humanoid/seraph-faceless /item/clutter/skull/humanoid
+seraphstatushud /item/resource/cloth /item/resource/horsetail
+seraphleveling /item/tool/pickaxe-iron /item/stone
+classesremoved /item/tool/axe/iron /item/tool/hammer /item/tool/saw
+money /item/gear-rusty-pile /item/gear-rusty
+commercially wood/barrel/closed wood/crate/normal-closed
+vinconomy vinconomy:block/register /item/gear-rusty-pile
+billposting /item/lore/scroll /item/tool/inkandquill
+envelopes /item/lore/scroll /item/resource/flaxtwine
+vintagecanvas vintagecanvas:block/easel-portrait vintagecanvas:block/palette
+vscngroundworks basic/slab/stonepath-slab-free /item/stonebrick
+vsscsmod vsscsmod:block/groundmaps /item/tool/inkandquill
+simplevoicechat /entity/humanoid/seraph-faceless /entity/humanoid/seraph-faceless
+vsinstrumentsredux vsinstrumentsredux:item/instrument/erhu vsinstrumentsredux:item/sheetmusic
+vsinstrumentsreduxexpansionc vsinstrumentsredux:item/instrument/accordion vsinstrumentsredux:item/instrument/ocarina
+vsdirector /item/utility/map spyglassfork:item/spyglass
+launchergoauth wood/firepit/lit-normal wood/chest/normal
+serverbridge wood/chest/normal /item/utility/map
+precisepickedup /item/ore/rich/nativecopper /item/bag/linensack
+betterhandbook /item/lore/book /item/tool/inkandquill
+seraphguide /entity/humanoid/seraph-faceless /item/lore/book
+seraphguidepackage /item/lore/book /item/tool/hammer
+bones /item/clutter/skull/humanoid /item/tool/shovel-copper
+temporal /item/gear-temporal
+lore /item/lore/scroll /item/gear-temporal
+drifter /entity/lore/drifter/surface /item/tool/spear/stone
+bowtorn /entity/lore/bowtorn/surface /item/tool/arrow-bowtorn
+shiver /entity/lore/shiver/surface /item/tool/spear/metal-iron
+hudclockpatch /item/clutter/hourglass /item/lore/book
+autosaveindicator /item/lore/book /item/lore/scroll
+komet /item/clutter/fishing/oldboot /item/utility/map
+vscnlangpack /item/lore/scroll /item/lore/book
+pinyinsearch /item/lore/book spyglassfork:item/spyglass
+chineselinebreak /item/lore/scroll /item/tool/chisel
+fontsettings /item/tool/inkandquill /item/lore/book
+extrainfo /item/ore/rich/nativecopper spyglassfork:item/spyglass
+betterentityinteraction /entity/animal/mammal/hare/european-female spyglassfork:item/spyglass
+unbindhotkeys /item/tool/key /item/utility/map
+vsimgui /item/utility/map /item/lore/scroll
+jsonpatcheslib /item/lore/book /item/resource/flaxtwine
+stories /item/lore/book /item/gear-rusty
+half /item/gear-rusty-pile /item/lore/book
+complete /item/lore/book /item/gear-temporal
