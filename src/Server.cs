@@ -96,7 +96,7 @@ public sealed class AchievementServer : ModSystem
         channel.SendPacket(new Snapshot { Initial = full, Values = values }, s.Player);
         foreach (var n in b.Awards)
         {
-            api.SendIngameDiscovery(s.Player, "vssamod-" + n.Id, $"成就达成  ·  {n.Title}");
+            api.SendIngameDiscovery(s.Player, Catalog.DiscoveryPrefix + n.Id, $"成就达成  ·  {n.Title}");
             s.Player.SendLocalisedMessage(GlobalConstants.GeneralChatGroup, "vssamod:chat", n.Title, n.Description);
         }
         s.Dirty = true;

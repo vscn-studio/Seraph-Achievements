@@ -13,6 +13,7 @@ public sealed class AchievementClient : ModSystem
     private TreeDialog? dialog;
     private readonly Dictionary<int,int> values = [];
     private readonly HashSet<string> sent = [];
+    private readonly DiscoverySounds sounds = new();
     private bool synced, reading, character;
     private long tick, lastEntity, lastReport;
     private int retry;
@@ -79,10 +80,16 @@ public sealed class AchievementClient : ModSystem
     }
     private void Discovery(object sender, string code, string text)
     {
+        sounds.Enqueue(code);
         if (code?.StartsWith("lore-", StringComparison.Ordinal) == true) Once("lore");
     }
     private void Tick(float dt)
     {
+        if (sounds.ShouldPlay(api.InWorldEllapsedMilliseconds))
+        {
+            api.Gui.PlaySound("effect/deepbell", randomizePitch: false, volume: 0.5f);
+            api.Gui.PlaySound("effect/writing", randomizePitch: true, volume: 0.5f);
+        }
         if (!api.PlayerReadyFired || !channel.Connected || api.World.Player?.Entity == null) return;
         if (!synced)
         {
@@ -130,5 +137,23 @@ public sealed class AchievementClient : ModSystem
         api.Event.UnregisterGameTickListener(tick);
         dialog?.TryClose();
         dialog?.Dispose();
+    }
+}
+
+internal sealed class DiscoverySounds
+{
+    // The native HUD queues all discoveries for six seconds each, including vanilla lore.
+    private const int BannerDurationMs = 6000;
+    private readonly Queue<bool> banners = new();
+    private long nextBannerMs;
+
+    public void Enqueue(string? code) =>
+        banners.Enqueue(code?.StartsWith(Catalog.DiscoveryPrefix, StringComparison.Ordinal) == true);
+
+    public bool ShouldPlay(long nowMs)
+    {
+        if (nowMs < nextBannerMs || !banners.TryDequeue(out bool achievement)) return false;
+        nextBannerMs = nowMs + BannerDurationMs;
+        return achievement;
     }
 }

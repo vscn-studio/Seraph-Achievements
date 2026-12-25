@@ -1,5 +1,15 @@
 # 更新日志 / Changelog
 
+## 26.12.2 — 2026-12-26
+
+### 中文
+
+- 成就达成时，解锁者会听到原版传说的钟声和书写声。连续解锁时，音效按提示顺序播放。重新同步已有进度时不会重播。
+
+### English
+
+- Players now hear the game's lore bell and writing sounds when they unlock an achievement. Sounds follow the banner order and stay silent when existing progress syncs.
+
 ## 26.12.1 — 2026-12-24
 
 ### 中文

@@ -36,6 +36,21 @@ foreach (float scale in new[] { 1f, 1.5f, 2f })
 }
 Console.WriteLine($"{checks} native GUI list checks passed");
 HotkeyChecks.Run(Check);
+var sounds = new DiscoverySounds();
+Check(!sounds.ShouldPlay(0), "no sound on progress sync alone");
+sounds.Enqueue("vssamod-flint");
+sounds.Enqueue("vssamod-knife");
+Check(sounds.ShouldPlay(100), "first unlock plays immediately");
+Check(!sounds.ShouldPlay(300), "simultaneous unlocks wait for their own banners");
+Check(sounds.ShouldPlay(6100), "second unlock plays once");
+Check(!sounds.ShouldPlay(12100), "empty queue stays silent");
+sounds.Enqueue("lore-page");
+sounds.Enqueue("vssamod-lore");
+Check(!sounds.ShouldPlay(13000), "vanilla lore supplies its own sound");
+Check(!sounds.ShouldPlay(18999), "lore banner still active");
+Check(sounds.ShouldPlay(19000), "lore achievement follows the vanilla banner");
+sounds.Enqueue("othermod-vssamod-flint");
+Check(!sounds.ShouldPlay(25000), "other mods do not trigger achievement sounds");
 Console.WriteLine($"{checks} total GUI checks passed");
 sealed class Cell(Node node, ElementBounds bounds) : IGuiElementCell
 {

@@ -31,6 +31,7 @@ internal static class AchievementSearch
 
 internal static class Catalog
 {
+    public const string DiscoveryPrefix = "vssamod-";
     public static readonly Node[] All = Load();
     public static readonly HashSet<string> ClientMods = All.Where(n => n.Gate.StartsWith('@')).Select(n => n.Mod).ToHashSet();
     private static readonly Dictionary<string, Node[]> stock = [];
