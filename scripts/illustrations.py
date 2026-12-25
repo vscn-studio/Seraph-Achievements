@@ -10,7 +10,7 @@ from copy import deepcopy
 from PIL import Image, ImageChops, ImageEnhance, ImageFilter, ImageDraw
 ROOT=Path(__file__).resolve().parents[1]
 GAME=Path(os.getenv('VS_GAME','D:/MVL/Release/1.22.8'))/'assets'
-PACK=Path(os.getenv('VS_PACK','D:/MVL/Modpack/第一轮测试/ModsByServer/192.168.1.2-42421'))
+PACK=Path(os.getenv('VS_PACK','D:/MVL/Modpack/第一轮测试/Mods'))
 OUT=ROOT/'assets/vssamod/textures/gui/achievements'
 ICON=ROOT/'icons'
 files={}
@@ -73,6 +73,7 @@ def bindings(name,ref):
     if ref=='soapandlyecontinued:block/soappile':return {'material':'soapandlyecontinued:item/resource/lyesoap'}
     if ref=='vsinstrumentsredux:item/instrument/accordion':return {'null':'game:block/linen'}
     if ref=='/item/tool/knife/stone':return {'material':'game:block/stone/flint'}
+    if ref=='wood/door/2x3gate':return {'wood':'game:block/wood/door/wide/acacia-sample'}
     if ref=='clay/pot-opened-empty':return {'ceramic':'game:block/clay/pot/earthyorange'}
     if ref=='/item/ingot' and name in ['iron','meteor','lantern']:return {'metal':'game:block/metal/ingot/'+('meteoriciron' if name=='meteor' else 'iron')}
 
@@ -160,6 +161,8 @@ def geometry(els,mat=ident,offset=origin):
 def tile(code):return Image.open(io.BytesIO(data(code))).convert('RGBA')
 
 poses={
+ 'carried':{'UpperArmL':-50,'LowerArmL':-57,'UpperArmR':-45,'LowerArmR':-63,'UpperFootR':22,'LowerFootL':25},
+ 'passenger':{'UpperTorso':16,'UpperArmL':-40,'UpperArmR':-46,'UpperFootL':-30,'UpperFootR':-25,'LowerFootL':65,'LowerFootR':60,'Neck':20},
  'crawlanddive':{'LowerTorso':0,'UpperTorso':0,'UpperArmL':-65,'LowerArmL':95,'UpperArmR':30,'LowerArmR':-65,'UpperFootL':-55,'LowerFootL':90,'UpperFootR':25,'LowerFootR':-80,'Neck':-10},
  'downed':{'LowerTorso':-7,'UpperTorso':15,'UpperArmL':-40,'LowerArmL':70,'UpperArmR':20,'LowerArmR':-15,'UpperFootL':-30,'LowerFootL':60,'UpperFootR':10,'LowerFootR':-15,'Neck':20}
 }
@@ -321,6 +324,21 @@ if __name__=='__main__' and '--audit' in sys.argv:
     if errors:raise SystemExit(1)
 
 angles.update({
+ 'yangtransport:minecarts/minecart_engine_primitive':(52,18,0),
+ 'yangtransport:locomotives/sg_wagon_passenger':(51,16,0),
+ 'yangtransport:locomotives/sg_locomotive_standard':(51,12,0),
+ 'yangtransport:rails_standard/straight-metal':(30,42,0),
+ 'yangtransport:rails_standard/turn_wide-wood':(220,38,0),
+ 'yttextendedrails:widerails/xcrossing-metal':(20,54,0),
+ 'yangtransport:locomotives/sg_locomotive_primitive':(66,16,0),
+ 'yangtransport:locomotives/sg_wagon_boxcar':(53,22,0),
+ 'yangtransport:minecarts/minecart_flatbed':(47,25,0),
+ 'yangtransport:engines/engineblock-simple':(36,20,0),
+ 'yangtransport:tools/linkagepole':(30,42,-43),
+ 'yangtransport:tools/nerdtool':(275,28,30),
+ 'yangtransport:rails_standard/station-metal':(30,48,0),
+ 'yangtransport:rails_standard/signal-metal':(140,12,0),
+ 'wood/door/2x3gate':(26,12,0),'clay/jug':(36,25,0),
  '/item/stick':(10,70,-40), '/item/firewood':(35,37,-10),
  '/item/tool/axe/stone':(175,84,-41), '/item/tool/firestarter':(35,68,0),
  '/item/tool/pickaxe':(175,84,-41), '/item/tool/pickaxe-iron':(175,84,-41),
@@ -354,6 +372,13 @@ angles.update({
 })
 # Centers and longest sides are chosen for the scene, with a margin for the outline.
 layouts={
+ 'carried':[(19,25,39),(30,24,32)],
+ 'railstation':[(21,30,36),(31,17,26)],
+ 'railwagon':[(24,32,41),(24,21,39)],
+ 'yangtransport':[(17,28,28),(30,20,28)],
+ 'railtools':[(20,23,35),(30,26,29)],
+ 'conductor':[(21,18,36),(32,34,25)],
+ 'evilinteractionrangehack':[(31,18,27),(19,29,30)],
  'stick':[(20,24,34),(29,24,32)],'firestarter':[(23,23,40),(34,35,19)],
  'straw':[(20,25,37),(34,31,22)],'duncansgrass':[(22,27,39),(29,18,31)],
  'hearth':[(24,26,42),(33,34,20)],'stickroast':[(24,25,41),(24,23,22)],
@@ -383,6 +408,9 @@ resample=getattr(Image,'Resampling',Image)
 @lru_cache(None)
 def camera(key,ref):
     if ref=='/entity/humanoid/seraph-faceless':
+        if key=='carried':return (71,10,0)
+        if key=='evilinteractionrangehack':return (90,12,0)
+        if key=='passenger':return (55,10,54)
         return (25,12,90) if key=='crawlanddive' else (25,12,76) if key=='downed' else (25,12,0)
     return angles.get(ref,(152,24,0))
 
@@ -409,7 +437,9 @@ def compose(key):
     for i,ref in enumerate(seq):
         default=(24,24,42) if len(seq)==1 else ((21,22,38) if i==0 else (34,34,22))
         cx,cy,span=layouts.get(key,[default]*len(seq))[i]
-        obj,codes=rendered(key,ref)
+        # Render the two players separately so the passenger rests across the arms.
+        subject='passenger' if key=='carried' and i==1 else key
+        obj,codes=rendered(subject,ref)
         size=tuple(max(1,round(v*span/max(obj.size))) for v in obj.size)
         sprite=obj.resize(size,resample.LANCZOS)
         sprite=ImageEnhance.Brightness(sprite).enhance(1.20)
@@ -422,7 +452,7 @@ def compose(key):
         assert layer.getbbox() and layer.getbbox()[0]>0 and layer.getbbox()[1]>0 and layer.getbbox()[2]<48 and layer.getbbox()[3]<48,(key,ref,'clipping')
         canvas.alpha_composite(layer)
         svg.append(f'<g id="object-{i}">'+svg_paths(layer)+'</g>')
-        sources.append({'Shape':location(ref),'Textures':codes,'View':camera(key,ref),'Layout':[cx,cy,span], 'Pose':poses.get(key) if ref=='/entity/humanoid/seraph-faceless' else None, 'RedrawnContour':'egg' if ref=='/item/food/egg' else None, 'FoliageTint':[145,209,77] if any(el.get('climateColorMap') for el in nodes(model(ref))) else None})
+        sources.append({'Shape':location(ref),'Textures':codes,'View':camera(subject,ref),'Layout':[cx,cy,span], 'Pose':poses.get(subject) if ref=='/entity/humanoid/seraph-faceless' else None, 'RedrawnContour':'egg' if ref=='/item/food/egg' else None, 'FoliageTint':[145,209,77] if any(el.get('climateColorMap') for el in nodes(model(ref))) else None})
     svg.append('</svg>')
     return canvas,'\n'.join(svg)+'\n',sources
 

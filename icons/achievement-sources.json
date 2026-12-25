@@ -4188,6 +4188,753 @@
       }
     ]
   },
+  "yangcoifix": {
+    "Title": "路上慢慢喝",
+    "Condition": "获得一只烧好的陶壶",
+    "Materials": [
+      {
+        "Shape": "game:shapes/block/clay/jug.json",
+        "Textures": {
+          "orange": "game:textures/block/clay/hardened/orange.png"
+        },
+        "View": [
+          36,
+          25,
+          0
+        ],
+        "Layout": [
+          24,
+          24,
+          42
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "carried": {
+    "Title": "搭把手",
+    "Condition": "用 Carried 携带同伴或被同伴携带",
+    "Materials": [
+      {
+        "Shape": "game:shapes/entity/humanoid/seraph-faceless.json",
+        "Textures": {
+          "seraph": "game:textures/entity/humanoid/seraph-naked-hairless.png"
+        },
+        "View": [
+          71,
+          10,
+          0
+        ],
+        "Layout": [
+          19,
+          25,
+          39
+        ],
+        "Pose": {
+          "UpperArmL": -50,
+          "LowerArmL": -57,
+          "UpperArmR": -45,
+          "LowerArmR": -63,
+          "UpperFootR": 22,
+          "LowerFootL": 25
+        },
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/entity/humanoid/seraph-faceless.json",
+        "Textures": {
+          "seraph": "game:textures/entity/humanoid/seraph-naked-hairless.png"
+        },
+        "View": [
+          55,
+          10,
+          54
+        ],
+        "Layout": [
+          30,
+          24,
+          32
+        ],
+        "Pose": {
+          "UpperTorso": 16,
+          "UpperArmL": -40,
+          "UpperArmR": -46,
+          "UpperFootL": -30,
+          "UpperFootR": -25,
+          "LowerFootL": 65,
+          "LowerFootR": 60,
+          "Neck": 20
+        },
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "sheydermod": {
+    "Title": "披着晨光",
+    "Condition": "清晨 5 至 6 点站在高于海平面的地面上",
+    "Materials": [
+      {
+        "Shape": "game:shapes/item/clutter/hourglass.json",
+        "Textures": {
+          "brass": "game:textures/block/metal/ingot/brass.png",
+          "fire-blue": "game:textures/block/fire-blue.png",
+          "purpleheart": "game:textures/block/wood/debarked/purpleheart.png",
+          "quartz": "game:textures/block/glass/quartz.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/block/plant/flower/lilyofthevalley.json",
+        "Textures": {
+          "leaves1": "game:textures/block/plant/flower/stem/lilyofthevalleyleaves1.png",
+          "petal1": "game:textures/block/plant/flower/petal/lilyofthevalley1.png",
+          "petal2": "game:textures/block/plant/flower/petal/lilyofthevalley2.png",
+          "petal3": "game:textures/block/plant/flower/petal/lilyofthevalley3.png",
+          "stem1": "game:textures/block/plant/flower/stem/lilyofthevalley1.png",
+          "stem2": "game:textures/block/plant/flower/stem/lilyofthevalley2.png",
+          "stem3": "game:textures/block/plant/flower/stem/lilyofthevalley3.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": [
+          145,
+          209,
+          77
+        ]
+      }
+    ]
+  },
+  "yangtransport": {
+    "Title": "铁道初成",
+    "Condition": "随身带着合计 16 段矿车或标准轨直轨",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/rails_standard/straight-metal.json",
+        "Textures": {
+          "iron1": "game:textures/block/metal/sheet/iron1.png",
+          "iron3": "game:textures/block/metal/sheet-plain/iron3.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png",
+          "steel1": "game:textures/block/metal/sheet-plain/iron5.png"
+        },
+        "View": [
+          30,
+          42,
+          0
+        ],
+        "Layout": [
+          17,
+          28,
+          28
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "yangtransport:shapes/rails_standard/straight-metal.json",
+        "Textures": {
+          "iron1": "game:textures/block/metal/sheet/iron1.png",
+          "iron3": "game:textures/block/metal/sheet-plain/iron3.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png",
+          "steel1": "game:textures/block/metal/sheet-plain/iron5.png"
+        },
+        "View": [
+          30,
+          42,
+          0
+        ],
+        "Layout": [
+          30,
+          20,
+          28
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "railbend": {
+    "Title": "峰回路转",
+    "Condition": "获得标准轨弯道、坡道、横移段或分岔",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/rails_standard/turn_wide-wood.json",
+        "Textures": {
+          "iron1": "game:textures/block/metal/sheet/iron1.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png"
+        },
+        "View": [
+          220,
+          38,
+          0
+        ],
+        "Layout": [
+          24,
+          24,
+          42
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "yttextendedrails": {
+    "Title": "四通八达",
+    "Condition": "获得扩展铁轨包的交叉道或分岔",
+    "Materials": [
+      {
+        "Shape": "yttextendedrails:shapes/widerails/xcrossing-metal.json",
+        "Textures": {
+          "iron1": "game:textures/block/metal/sheet/iron1.png",
+          "iron3": "game:textures/block/metal/sheet-plain/iron3.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png",
+          "steel1": "game:textures/block/metal/sheet-plain/iron5.png"
+        },
+        "View": [
+          20,
+          54,
+          0
+        ],
+        "Layout": [
+          24,
+          24,
+          42
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "railengine": {
+    "Title": "一肚子蒸汽",
+    "Condition": "获得一台蒸汽机",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/engines/engineblock-simple.json",
+        "Textures": {
+          "black": "game:textures/block/clay/hardened/black.png",
+          "blackbronze4": "game:textures/block/metal/sheet/tinbronze4.png",
+          "brass3": "game:textures/block/metal/sheet-plain/brass3.png",
+          "iron": "game:textures/block/metal/ingot/tinbronze.png",
+          "plain": "game:textures/block/glass/plain.png",
+          "plainoak": "game:textures/block/wood/plainoak.png",
+          "red": "game:textures/block/cloth/basic/red.png",
+          "white": "game:textures/block/wood/bed/normal/pillowmatresssides/white.png"
+        },
+        "View": [
+          36,
+          20,
+          0
+        ],
+        "Layout": [
+          24,
+          24,
+          42
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "railcart": {
+    "Title": "矿道小车",
+    "Condition": "获得平板货车或牵引机车",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/minecarts/minecart_flatbed.json",
+        "Textures": {
+          "iron1": "game:textures/block/metal/sheet/iron1.png",
+          "oak": "game:textures/block/wood/debarked/oak.png"
+        },
+        "View": [
+          47,
+          25,
+          0
+        ],
+        "Layout": [
+          24,
+          24,
+          42
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "raillocomotive": {
+    "Title": "长鸣一声",
+    "Condition": "获得标准轨机车",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/locomotives/sg_locomotive_primitive.json",
+        "Textures": {
+          "bituminous": "game:textures/block/coal/bituminous.png",
+          "iron1": "game:textures/block/metal/sheet/copper4.png",
+          "oak": "game:textures/block/wood/bark/oak.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png",
+          "rope": "game:textures/item/resource/rope.png"
+        },
+        "View": [
+          66,
+          16,
+          0
+        ],
+        "Layout": [
+          24,
+          24,
+          42
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "railsignal": {
+    "Title": "红灯停",
+    "Condition": "获得闭塞、连锁或单向信号",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/rails_standard/signal-metal.json",
+        "Textures": {
+          "Decals": "yangtransport:textures/decals_generic_01.png",
+          "col10": "game:textures/block/creative/col10.png",
+          "col32": "game:textures/block/creative/col32.png",
+          "copper1": "game:textures/block/metal/sheet/copper1.png",
+          "iron1": "game:textures/block/metal/sheet/iron1.png",
+          "iron3": "game:textures/block/metal/sheet-plain/iron3.png",
+          "lead": "game:textures/block/metal/plate/lead.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png",
+          "steel1": "game:textures/block/metal/sheet-plain/iron5.png"
+        },
+        "View": [
+          140,
+          12,
+          0
+        ],
+        "Layout": [
+          24,
+          24,
+          42
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "railstation": {
+    "Title": "到站了",
+    "Condition": "获得车站标记",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/rails_standard/station-metal.json",
+        "Textures": {
+          "blackbronze": "game:textures/block/metal/plate/blackbronze.png",
+          "iron1": "game:textures/block/metal/sheet/iron1.png",
+          "iron3": "game:textures/block/metal/sheet-plain/iron3.png",
+          "lead": "game:textures/block/metal/plate/lead.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png",
+          "steel1": "game:textures/block/metal/sheet-plain/iron5.png"
+        },
+        "View": [
+          30,
+          48,
+          0
+        ],
+        "Layout": [
+          21,
+          30,
+          36
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/clutter/hourglass.json",
+        "Textures": {
+          "brass": "game:textures/block/metal/ingot/brass.png",
+          "fire-blue": "game:textures/block/fire-blue.png",
+          "purpleheart": "game:textures/block/wood/debarked/purpleheart.png",
+          "quartz": "game:textures/block/glass/quartz.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          31,
+          17,
+          26
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "railwagon": {
+    "Title": "客货两便",
+    "Condition": "获得标准轨客车或货车车厢",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/rails_standard/straight-metal.json",
+        "Textures": {
+          "iron1": "game:textures/block/metal/sheet/iron1.png",
+          "iron3": "game:textures/block/metal/sheet-plain/iron3.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png",
+          "steel1": "game:textures/block/metal/sheet-plain/iron5.png"
+        },
+        "View": [
+          30,
+          42,
+          0
+        ],
+        "Layout": [
+          24,
+          32,
+          41
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "yangtransport:shapes/locomotives/sg_wagon_boxcar.json",
+        "Textures": {
+          "frame-generic": "game:textures/block/wood/crate/frame-generic.png",
+          "iron": "game:textures/block/metal/plate/iron.png",
+          "lead": "game:textures/block/metal/plate/lead.png",
+          "leadcustom": "yangtransport:textures/leadcustom.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png",
+          "sheetwall": "yangtransport:textures/sheetwall-red.png",
+          "sides": "game:textures/block/wood/crate/baldcypress-sides.png",
+          "uranium": "yangtransport:textures/plate-red.png",
+          "uranium3": "yangtransport:textures/sheetwall-red.png"
+        },
+        "View": [
+          53,
+          22,
+          0
+        ],
+        "Layout": [
+          24,
+          21,
+          39
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "railtools": {
+    "Title": "环环相扣",
+    "Condition": "获得连接杆或铁路多功能工具",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/tools/linkagepole.json",
+        "Textures": {
+          "debarked": "game:textures/block/wood/debarked/kapok.png",
+          "material": "game:textures/block/metal/sheet-plain/cupronickel3.png"
+        },
+        "View": [
+          30,
+          42,
+          -43
+        ],
+        "Layout": [
+          20,
+          23,
+          35
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "yangtransport:shapes/tools/nerdtool.json",
+        "Textures": {
+          "bituminous.png": "game:textures/block/coal/bituminous.png",
+          "metal": "game:textures/block/metal/ingot/iron.png",
+          "oak": "game:textures/block/wood/oak.png"
+        },
+        "View": [
+          275,
+          28,
+          30
+        ],
+        "Layout": [
+          30,
+          26,
+          29
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "conductor": {
+    "Title": "谁来查票",
+    "Condition": "获得列车长帽或列车长蝗虫",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/wearables/conductorhat.json",
+        "Textures": {
+          "stripes": "yangtransport:textures/conductor_stripes.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          21,
+          18,
+          36
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "yangtransport:shapes/tools/conductorlocust.json",
+        "Textures": {
+          "skin": "game:textures/entity/lore/locust/bronze-hacked.png",
+          "tender1": "yangtransport:textures/conductor_stripes.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          32,
+          34,
+          25
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "evilinteractionrangehack": {
+    "Title": "隔空招手",
+    "Condition": "瞄准距离超过 3 格且不超过 10 格的实体",
+    "Materials": [
+      {
+        "Shape": "game:shapes/entity/humanoid/seraph-faceless.json",
+        "Textures": {
+          "seraph": "game:textures/entity/humanoid/seraph-naked-hairless.png"
+        },
+        "View": [
+          90,
+          12,
+          0
+        ],
+        "Layout": [
+          31,
+          18,
+          27
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "spyglassfork:shapes/item/spyglass.json",
+        "Textures": {
+          "glass": "game:textures/block/glass/plain.png",
+          "metal": "game:textures/block/metal/ingot/brass.png"
+        },
+        "View": [
+          -30,
+          70,
+          -30
+        ],
+        "Layout": [
+          19,
+          29,
+          30
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "yttenhancedinteractionfiltering": {
+    "Title": "认准车头",
+    "Condition": "将准星对准标准轨机车或牵引机车",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/minecarts/minecart_engine_primitive.json",
+        "Textures": {
+          "Decals": "yangtransport:textures/decals_generic_01.png",
+          "aged": "game:textures/block/wood/debarked/aged.png",
+          "copper1": "game:textures/block/metal/sheet/copper1.png",
+          "iron1": "game:textures/block/metal/sheet/iron1.png",
+          "oak": "game:textures/block/wood/debarked/oak.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png"
+        },
+        "View": [
+          52,
+          18,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "spyglassfork:shapes/item/spyglass.json",
+        "Textures": {
+          "glass": "game:textures/block/glass/plain.png",
+          "metal": "game:textures/block/metal/ingot/brass.png"
+        },
+        "View": [
+          -30,
+          70,
+          -30
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "railpassenger": {
+    "Title": "靠窗的位子",
+    "Condition": "坐上标准轨客运车厢",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/locomotives/sg_wagon_passenger.json",
+        "Textures": {
+          "iron": "game:textures/block/metal/plate/iron.png",
+          "lead": "game:textures/block/metal/plate/lead.png",
+          "leadcustom": "yangtransport:textures/leadcustom_light.png",
+          "oak1": "game:textures/block/wood/planks/oak1.png",
+          "sheetwall": "yangtransport:textures/sheetwall-green.png",
+          "tinbronze": "game:textures/block/metal/plate/bismuthbronze.png",
+          "uranium": "yangtransport:textures/plate-green.png"
+        },
+        "View": [
+          51,
+          16,
+          0
+        ],
+        "Layout": [
+          24,
+          24,
+          42
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "raildriver": {
+    "Title": "掌车人",
+    "Condition": "坐上标准轨机车的驾驶座",
+    "Materials": [
+      {
+        "Shape": "yangtransport:shapes/locomotives/sg_locomotive_standard.json",
+        "Textures": {
+          "aged": "game:textures/block/wood/debarked/aged.png",
+          "black": "game:textures/block/leather/black.png",
+          "brass2": "game:textures/block/metal/plate/brass.png",
+          "charcoal": "game:textures/block/coal/charcoal.png",
+          "copper": "game:textures/block/metal/plate/copper.png",
+          "iron": "game:textures/block/metal/plate/iron.png",
+          "leadcustombig": "yangtransport:textures/leadcustombig.png",
+          "plain": "game:textures/block/glass/plain.png",
+          "platinum": "game:textures/block/metal/plate/meteoriciron.png",
+          "red": "game:textures/block/glass/red.png",
+          "rope": "game:textures/item/resource/rope.png",
+          "waterportion": "game:textures/block/liquid/waterportion.png",
+          "yellow": "game:textures/block/glass/yellow.png"
+        },
+        "View": [
+          51,
+          12,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "yangtransport:shapes/wearables/conductorhat.json",
+        "Textures": {
+          "stripes": "yangtransport:textures/conductor_stripes.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
   "spear": {
     "Title": "一寸长",
     "Condition": "获得长矛",
@@ -5820,6 +6567,121 @@
           34,
           34,
           22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "buildwright": {
+    "Title": "胸中有屋",
+    "Condition": "打开 Buildwright 蓝图界面",
+    "Materials": [
+      {
+        "Shape": "game:shapes/item/utility/map.json",
+        "Textures": {
+          "utility-map": "game:textures/item/utility/map.png"
+        },
+        "View": [
+          -26,
+          58,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/tool/hammer.json",
+        "Textures": {
+          "metal": "game:textures/block/metal/ingot/iron.png",
+          "wood": "game:textures/item/tool/handle.png"
+        },
+        "View": [
+          175,
+          84,
+          -41
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "buildwrightserver": {
+    "Title": "圈出个院子",
+    "Condition": "累计放置 24 段木栅栏",
+    "Materials": [
+      {
+        "Shape": "game:shapes/item/plank.json",
+        "Textures": {
+          "wood": "game:textures/block/wood/planks/oak1.png"
+        },
+        "View": [
+          30,
+          67,
+          -35
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/resource/metalnailsandstrips.json",
+        "Textures": {
+          "metal": "game:textures/block/metal/ingot/iron.png"
+        },
+        "View": [
+          10,
+          64,
+          -20
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "collisionflowfields": {
+    "Title": "敞开大门",
+    "Condition": "放置一扇原版大型木门",
+    "Materials": [
+      {
+        "Shape": "game:shapes/block/wood/door/2x3gate.json",
+        "Textures": {
+          "iron": "game:textures/block/metal/ingot/iron.png",
+          "wood": "game:textures/block/wood/door/wide/acacia-sample.png"
+        },
+        "View": [
+          26,
+          12,
+          0
+        ],
+        "Layout": [
+          24,
+          24,
+          42
         ],
         "Pose": null,
         "RedrawnContour": null,
@@ -9041,6 +9903,143 @@
           152,
           24,
           0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "vssttmod": {
+    "Title": "百工图谱",
+    "Condition": "打开炽天使科技树",
+    "Materials": [
+      {
+        "Shape": "game:shapes/item/lore/book.json",
+        "Textures": {
+          "book": "game:textures/item/lore/book.png"
+        },
+        "View": [
+          25,
+          48,
+          -12
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/block/wood/mechanics/largegear3.json",
+        "Textures": {
+          "wood": "game:textures/block/wood/planks/generic.png"
+        },
+        "View": [
+          25,
+          65,
+          8
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "integratedmodmanager": {
+    "Title": "点名簿",
+    "Condition": "在世界中打开集成模组管理器（.imm）",
+    "Materials": [
+      {
+        "Shape": "game:shapes/block/wood/mechanics/largegear3.json",
+        "Textures": {
+          "wood": "game:textures/block/wood/planks/generic.png"
+        },
+        "View": [
+          25,
+          65,
+          8
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/tool/inkandquill.json",
+        "Textures": {
+          "bituminous": "game:textures/block/coal/bituminous.png",
+          "brass": "game:textures/block/metal/ingot/silver.png",
+          "feather": "game:textures/item/tool/feather.png",
+          "quartz": "game:textures/block/glass/quartz.png"
+        },
+        "View": [
+          25,
+          55,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "vscnlangpackupdater": {
+    "Title": "咬文嚼字",
+    "Condition": "用汉字在成就列表中搜到匹配项",
+    "Materials": [
+      {
+        "Shape": "game:shapes/item/lore/scroll.json",
+        "Textures": {
+          "lore-marked": "game:textures/item/lore/lore-marked.png",
+          "scrolls-rotten": "game:textures/item/lore/scrolls-rotten.png"
+        },
+        "View": [
+          20,
+          53,
+          -25
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "spyglassfork:shapes/item/spyglass.json",
+        "Textures": {
+          "glass": "game:textures/block/glass/plain.png",
+          "metal": "game:textures/block/metal/ingot/brass.png"
+        },
+        "View": [
+          -30,
+          70,
+          -30
         ],
         "Layout": [
           34,

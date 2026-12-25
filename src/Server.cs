@@ -55,16 +55,8 @@ public sealed class AchievementServer : ModSystem
             {
                 var mods = Catalog.ClientMods.Intersect(packet.Mods ?? []).ToHashSet();
                 bool lore = api.World.Config.GetAsBool("loreContent", true);
-                var enabled = Catalog.All.Where(n => n.Gate.Length == 0 || n.Gate == "!lore" && lore ||
-                    n.Gate.StartsWith('~') && api.ModLoader.IsModEnabled(n.Mod) ||
-                    n.Gate.StartsWith('@') && mods.Contains(n.Mod) ||
-                    n.Gate[0] != '@' && n.Gate[0] != '~' && n.Gate != "!lore" && api.ModLoader.IsModEnabled(n.Gate))
-                    .Select(n => n.Index).ToHashSet();
-                foreach (int index in packet.Enabled ?? [])
-                    if (index >= 0 && index < Catalog.All.Length && Catalog.All[index].Gate.StartsWith('@') &&
-                        mods.Contains(Catalog.All[index].Mod)) enabled.Add(index);
                 var data = Journal.Read(p.GetModdata(Key));
-                var book = new Progress(data, Catalog.All.Where(n => enabled.Contains(n.Index)));
+                var book = new Progress(data, Catalog.All.Where(n => n.Enabled(api.ModLoader.IsModEnabled, mods.Contains, lore)));
                 sessions.Add(p.PlayerUID, session = new(p, book));
                 book.Signal("visit", ++data.Visits);
                 ScanInventory(session, true);
@@ -79,11 +71,15 @@ public sealed class AchievementServer : ModSystem
         {
             // Aiming without interacting does not update ServerPlayer.CurrentEntitySelection.
             var target = api.World.GetEntityById(packet.Target);
-            if (target?.Code == null || target.Pos.Dimension != p.Entity.Pos.Dimension || target.Pos.SquareDistanceTo(p.Entity.Pos) > 100) return;
+            if (target?.Code == null || target.Pos.Dimension != p.Entity.Pos.Dimension) return;
+            double distanceSquared = target.Pos.SquareDistanceTo(p.Entity.Pos);
+            if (distanceSquared > 100) return;
             s.Book.Event("look", target.Code.ToString());
+            if (distanceSquared > 9) s.Book.Signal("farlook");
             if (target.Attributes.GetBool("progressivebleeding:active")) s.Book.Signal("bleed");
         }
-        else if (packet.Kind is "handbook" or "character" or "study" or "lore" or "chinese" or "read" or "detail" or "ore" or "animal" or "rebind" or "chapter" or "scroll")
+        else
+            // Progress.Event only accepts exact targets of active client rules.
             s.Book.Event("client", packet.Kind);
     }
     private void Sync(Session s, bool full = false)
@@ -93,12 +89,12 @@ public sealed class AchievementServer : ModSystem
         if (b.Awards.Count > 0) b.Milestones();
         IEnumerable<Node> nodes = full ? b.Active : b.Changed.Select(i => Catalog.All[i]);
         int[] values = nodes.SelectMany(n => new[] { n.Index, b.Value(n) }).ToArray();
-        channel.SendPacket(new Snapshot { Initial = full, Values = values }, s.Player);
-        foreach (var n in b.Awards)
+        channel.SendPacket(new Snapshot
         {
-            api.SendIngameDiscovery(s.Player, Catalog.DiscoveryPrefix + n.Id, $"成就达成  ·  {n.Title}");
+            Initial = full, Values = values, Awards = b.Awards.Select(n => n.Index).ToArray()
+        }, s.Player);
+        foreach (var n in b.Awards)
             s.Player.SendLocalisedMessage(GlobalConstants.GeneralChatGroup, "vssamod:chat", n.Title, n.Description);
-        }
         s.Dirty = true;
         if (full || b.Awards.Count > 0) Save(s);
         b.Changed.Clear();
@@ -210,6 +206,7 @@ public sealed class AchievementServer : ModSystem
         }
         else s.Last = null;
         var attrs = e.WatchedAttributes;
+        if (attrs.GetBool("carrying") || attrs.GetBool("carried")) b.Signal("companion");
         if (attrs.GetBool("crawlanddive:crawling")) b.Signal("crawl");
         if (attrs.GetBool("downed") && !attrs.GetBool("downeddied")) b.Signal("downed");
         if (attrs.GetFloat("intoxication") > 0) b.Signal("tipsy");
@@ -233,6 +230,7 @@ public sealed class AchievementServer : ModSystem
         if (height >= 50) b.Signal("summit");
         if (height >= 85) b.Signal("summit2");
         var hour = world.Calendar.HourOfDay;
+        if (height > 0 && hour is >= 5 and < 6 && e.OnGround) b.Signal("dawn");
         if (height >= 20 && hour is >= 18 and < 19 && e.OnGround) b.Signal("sunset");
         if (hour < 1 && e.MountedOn == null) b.Signal("midnight");
         var feet = pos.AsBlockPos;

@@ -1,5 +1,23 @@
 # 更新日志 / Changelog
 
+## 26.12.3 — 2026-12-26
+
+### 中文
+
+- 为「第一轮测试」整合包补齐 13 个模组的挑战，新增 8 个分支、24 项成就和对应图标。现有 11 章、75 个分支、225 项成就，覆盖 152 个可选模组。旧成就 ID 保持不变。
+- 铁路挑战涵盖铺轨、蒸汽动力、客货运输、信号、调度、乘车和驾驶。新增同伴搬运、蓝图、科技树、集成模组管理器与汉字搜索等触发条件。
+- 成就达成改用右下角图文卡片和新手教程成功音效。移除成就的传说横幅、钟声和书写声，保留游戏本身的传说发现。
+- 最多同时显示 3 张卡片，超出时排队。每张在第 3 秒结束时淡出完毕，点击可直接查看对应成就。聊天提示按内容分色。
+- 服务端单独同步新解锁的成就。请同步更新客户端和服务端。
+
+### English
+
+- Added 24 achievements with individual icons across eight branches for 13 more mods in the first test pack. The catalog now covers 152 optional mods with 225 entries in 11 chapters and 75 branches. Existing achievement IDs are unchanged.
+- Railway challenges cover tracks, steam power, rolling stock, signals, dispatch, passenger travel and driving. New triggers include carrying another player, viewing blueprints, opening the tech tree or integrated mod manager, and finding achievements using Chinese characters.
+- Unlocks now use illustrated cards in the lower right and the tutorial success sound. The lore banner, bell and writing sound remain exclusive to the game's own discoveries.
+- Up to three cards appear together and the rest wait in order. Cards fade out within three seconds. Click a card to jump to its entry. Chat highlights the title and condition separately.
+- The server sends fresh unlocks separately from progress. Update both clients and server.
+
 ## 26.12.2 — 2026-12-26
 
 ### 中文

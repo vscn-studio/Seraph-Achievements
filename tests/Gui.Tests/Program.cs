@@ -8,6 +8,7 @@ foreach (float scale in new[] { 1f, 1.5f, 2f })
     RuntimeEnv.GUIScale = scale;
     var root = ElementBounds.Fixed(0, 0, 816, 576);
     var view = ElementBounds.Fixed(5, 83, 394, 488).WithParent(root);
+    view.CalcWorldBounds();
     var bounds = ElementBounds.Fixed(0, 0, 394, 0).WithParent(view);
     using var list = new GuiElementCellList<Node>(null!, bounds, (n, b) => new Cell(n, b), Catalog.All)
     {
@@ -18,6 +19,12 @@ foreach (float scale in new[] { 1f, 1.5f, 2f })
     list.InsideClipBounds = view;
     list.BeforeCalcBounds();
     var identities = list.elementCells.ToArray();
+    foreach (var cell in identities)
+    {
+        double top = cell.Bounds.fixedY * scale;
+        double position = TreeDialog.CenterPosition(cell.Bounds, view.InnerHeight, bounds.OuterHeight);
+        Check(top >= position && top + cell.Bounds.OuterHeight <= position + view.InnerHeight, "revealed card fully visible");
+    }
     foreach (string query in new[] { "", "铜", "BETTERhandbook", "不存在的成就", "   ", "原版 石上", "" })
     {
         var enabled = Catalog.All.Where(n => n.Enabled(_ => false, _ => false, true)).ToArray();
@@ -36,21 +43,8 @@ foreach (float scale in new[] { 1f, 1.5f, 2f })
 }
 Console.WriteLine($"{checks} native GUI list checks passed");
 HotkeyChecks.Run(Check);
-var sounds = new DiscoverySounds();
-Check(!sounds.ShouldPlay(0), "no sound on progress sync alone");
-sounds.Enqueue("vssamod-flint");
-sounds.Enqueue("vssamod-knife");
-Check(sounds.ShouldPlay(100), "first unlock plays immediately");
-Check(!sounds.ShouldPlay(300), "simultaneous unlocks wait for their own banners");
-Check(sounds.ShouldPlay(6100), "second unlock plays once");
-Check(!sounds.ShouldPlay(12100), "empty queue stays silent");
-sounds.Enqueue("lore-page");
-sounds.Enqueue("vssamod-lore");
-Check(!sounds.ShouldPlay(13000), "vanilla lore supplies its own sound");
-Check(!sounds.ShouldPlay(18999), "lore banner still active");
-Check(sounds.ShouldPlay(19000), "lore achievement follows the vanilla banner");
-sounds.Enqueue("othermod-vssamod-flint");
-Check(!sounds.ShouldPlay(25000), "other mods do not trigger achievement sounds");
+HudChecks.Run(Check);
+if (args.Contains("--preview")) HudChecks.Preview();
 Console.WriteLine($"{checks} total GUI checks passed");
 sealed class Cell(Node node, ElementBounds bounds) : IGuiElementCell
 {

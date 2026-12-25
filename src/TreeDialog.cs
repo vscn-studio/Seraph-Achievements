@@ -17,12 +17,39 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
     private GuiElementTextInput? searchInput;
     private string query = "";
     private (int Width,int Height,float Scale) screen;
-    private bool dirty;
+    private bool dirty, reportedHanSearch;
     private double offset, fit;
     public override string ToggleKeyCombinationCode => AchievementClient.Key;
     public override void OnGuiOpened() => Compose();
     public void Refresh() => dirty = true;
     public bool SearchFocused => IsOpened() && searchInput?.HasFocus == true;
+
+    public bool Reveal(Node node)
+    {
+        query = "";
+        selected = node;
+        if (!IsOpened())
+        {
+            if (!TryOpen()) return false;
+        }
+        else
+        {
+            capi.Gui.RequestFocus(this);
+            if (dirty) Compose();
+            else
+            {
+                searchInput?.SetValue("", false);
+                FilterList(true);
+            }
+        }
+        var card = list.elementCells.Cast<Card>().First(c => c.Node == node);
+        scrollbar.CurrentYPosition = CenterPosition(card.Bounds, viewport.InnerHeight, list.Bounds.OuterHeight);
+        MoveList(scrollbar.CurrentYPosition);
+        return true;
+    }
+
+    internal static float CenterPosition(ElementBounds row, double height, double total) =>
+        (float)Math.Clamp(row.fixedY * RuntimeEnv.GUIScale + (row.OuterHeight - height) / 2, 0, Math.Max(0, total - height));
 
     private bool Done(Node n) => values[n.Index] >= n.Goal;
     private string State(Node n) => Done(n) ? "已达成" : n.Goal == 1 ? "尚未达成" : $"{values[n.Index]} / {n.Goal}";
@@ -98,6 +125,11 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
     {
         query = text;
         FilterList(true);
+        if (!reportedHanSearch && selected != null && text.Any(c => c is >= '\u4e00' and <= '\u9fff'))
+        {
+            reportedHanSearch = true;
+            report("hansearch");
+        }
     }
     private void FilterList(bool resetScroll)
     {

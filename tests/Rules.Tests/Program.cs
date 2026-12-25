@@ -8,15 +8,19 @@ void Check(bool expected, string message)
     if (!expected) throw new Exception(message);
     checks++;
 }
-Check(all.Length == 201 && all.Select(n => n.Chapter).Distinct().Count() == 11, "catalog layout");
+Check(all.Length == 225 && all.Select(n => n.Chapter).Distinct().Count() == 11, "catalog layout");
 Check(all.GroupBy(n => (n.Chapter,n.Branch)).All(g => g.Count() == 3), "branches");
 Check(all.Select(n => n.Title).Distinct().Count() == all.Length, "titles");
-Check(all.Where(n => n.Gate is not ("" or "!lore")).Select(n => n.Mod).Distinct().Count() == 139, "pack");
+Check(all.Where(n => n.Gate is not ("" or "!lore")).Select(n => n.Mod).Distinct().Count() == 152, "pack");
 Check(all.Count(n => n.Enabled(_ => false, _ => false, true)) == 56, "vanilla");
 Check(!map["lore"].Enabled(_ => true,_ => true,false), "lore disabled");
 Check(!map["betterhandbook"].Enabled(_ => true,_ => false,true), "client mods");
 Check(map["betterhandbook"].Enabled(_ => false,_ => true,true), "client mod present");
 Check(!map["cbr"].Enabled(_ => false,_ => true,true), "server mods");
+Check(Catalog.ClientMods.IsSupersetOf(["buildwright", "yangcoifix", "sheydermod", "vscnlangpackupdater"]), "client pack gates");
+Check(!map["buildwrightserver"].Enabled(_ => false, _ => true, true), "blueprint client does not enable server building goals");
+Check(!map["buildwright"].Enabled(_ => true, _ => false, true), "blueprint server does not enable client dialog");
+Check(!map["yttenhancedinteractionfiltering"].Enabled(id => id != "yangtransport", _ => true, true), "interaction patch alone has no trains");
 Check(AchievementSearch.Matches(map["flint"], "点石", "原版游戏"), "search title");
 Check(AchievementSearch.Matches(map["flint"], "燧石", "原版游戏"), "search condition");
 Check(AchievementSearch.Matches(map["flint"], "原版 石上", "原版游戏"), "search chapter and source");
@@ -78,6 +82,52 @@ b.Milestones();
 Check(b.Awards.Count == 3 && b.Awards.Last().Id == "complete", "active milestones");
 b.Milestones();
 Check(b.Awards.Count == 3, "idempotent");
+
+// Use registered codes from the first test pack. Straight track stacks can span gauges.
+b = new(new Journal(), all);
+b.Inventory(new() { ["yangtransport:wagonrails-straight-ne-wood"] = 7,
+    ["yangtransport:widerails_straight-ns-metal"] = 8, ["yangtransport:widerails_station-ne-metal"] = 1,
+    ["yttextendedrails:widerails_pcrossing_compact-wood"] = 1, ["game:jug-blue-raw"] = 1 });
+Expect("yangtransport", 15);
+Expect("railstation", 1);
+Expect("yttextendedrails", 1);
+Expect("railsignal", 0);
+Expect("yangcoifix", 0);
+b.Inventory(new() { ["yangtransport:widerails_straight-ns-wood"] = 16, ["game:jug-blue-fired"] = 1 });
+Expect("yangtransport", 16);
+Expect("yangcoifix", 1);
+foreach (var (id, code) in new (string, string)[] {
+    ("railbend", "widerails_swerve-ne-metal"), ("railengine", "steamengine-simple-north"),
+    ("railcart", "enginecart-standard"), ("raillocomotive", "sglocomotive-advanced"),
+    ("railsignal", "wagonrails_chain-ne-wood"), ("railwagon", "sgwagon_fridge"),
+    ("railtools", "nerdtool-iron"), ("conductor", "conductorlocust")
+})
+    Check(Catalog.InventoryMatches("yangtransport:" + code).Single().Id == id, code);
+b.Event("place", "game:door-solid-oak");
+Expect("collisionflowfields", 0);
+b.Event("place", "game:door-2x3gate-oak");
+Expect("collisionflowfields", 1);
+b.Event("client", "companion");
+Expect("carried", 0);
+b.Signal("companion");
+Expect("carried", 1);
+b.Event("look", "yangtransport:sglocomotive-standard");
+Expect("yttenhancedinteractionfiltering", 1);
+Expect("raildriver", 0);
+b.Event("ride", "yangtransport:sgwagon_early_passenger");
+Expect("railpassenger", 1);
+Expect("raildriver", 0);
+b.Event("ride", "yangtransport:sglocomotive-primitive");
+Expect("raildriver", 1);
+b = new(Journal.Read(b.Data.Save()), all.Where(n => n.Enabled(id => id == "vssttmod", id => id == "buildwright", true)));
+b.Event("client", "blueprint");
+b.Event("client", "techtree");
+b.Event("client", "modmanager");
+Expect("buildwright", 1);
+Expect("vssttmod", 1);
+Expect("integratedmodmanager", 0);
+Check(b.Data.Done.Contains("yangtransport") && !b.Active.Contains(map["yangtransport"]), "hidden pack progress retained");
+
 foreach (var n in all.Where(n => n.Target is not ("total" or "complete")))
 {
     b = new(new Journal(),all);

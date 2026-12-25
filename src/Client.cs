@@ -13,7 +13,7 @@ public sealed class AchievementClient : ModSystem
     private TreeDialog? dialog;
     private readonly Dictionary<int,int> values = [];
     private readonly HashSet<string> sent = [];
-    private readonly DiscoverySounds sounds = new();
+    private AchievementHud? hud;
     private bool synced, reading, character;
     private long tick, lastEntity, lastReport;
     private int retry;
@@ -43,7 +43,22 @@ public sealed class AchievementClient : ModSystem
         for (int i = 0; i + 1 < packet.Values.Length; i += 2)
             values[packet.Values[i]] = packet.Values[i + 1];
         dialog?.Refresh();
+        if (packet.Awards.Length > 0)
+        {
+            hud ??= new AchievementHud(api, ShowAward);
+            hud.Enqueue(packet.Awards);
+        }
         if (packet.Initial && dialog?.IsOpened() == true) OpenEvents();
+    }
+    private void ShowAward(Node node)
+    {
+        if (!values.ContainsKey(node.Index)) return;
+        dialog ??= new TreeDialog(api, values, Report);
+        if (dialog.Reveal(node))
+        {
+            if (Lang.CurrentLocale == "zh-cn") Once("chinese");
+            Report("detail");
+        }
     }
     private bool Toggle(KeyCombination keys)
     {
@@ -80,25 +95,17 @@ public sealed class AchievementClient : ModSystem
     }
     private void Discovery(object sender, string code, string text)
     {
-        sounds.Enqueue(code);
         if (code?.StartsWith("lore-", StringComparison.Ordinal) == true) Once("lore");
     }
     private void Tick(float dt)
     {
-        if (sounds.ShouldPlay(api.InWorldEllapsedMilliseconds))
-        {
-            api.Gui.PlaySound("effect/deepbell", randomizePitch: false, volume: 0.5f);
-            api.Gui.PlaySound("effect/writing", randomizePitch: true, volume: 0.5f);
-        }
         if (!api.PlayerReadyFired || !channel.Connected || api.World.Player?.Entity == null) return;
         if (!synced)
         {
             if (retry++ % 10 == 0)
             {
                 var installed = Catalog.ClientMods.Where(api.ModLoader.IsModEnabled).ToArray();
-                var shown = Catalog.All.Where(n => n.Enabled(_ => false, installed.Contains, api.World.Config.GetAsBool("loreContent", true)))
-                    .Select(n => n.Index).ToArray();
-                channel.SendPacket(new Activity { Kind = "join", Mods = installed, Enabled = shown });
+                channel.SendPacket(new Activity { Kind = "join", Mods = installed });
             }
             return;
         }
@@ -106,8 +113,21 @@ public sealed class AchievementClient : ModSystem
         bool book = false, stats = false;
         foreach (var gui in api.Gui.OpenedGuis)
         {
-            book |= gui.ToggleKeyCombinationCode == "handbook";
-            stats |= gui.ToggleKeyCombinationCode == "characterdialog";
+            var key = gui.ToggleKeyCombinationCode;
+            book |= key == "handbook";
+            stats |= key == "characterdialog";
+            if (key == "vssttmod-opentree") Once("techtree");
+            // These optional dialogs have no dedicated toggle key code.
+            switch (gui.GetType().FullName)
+            {
+                case "Buildwright.Client.BuildwrightWorkspaceDialog":
+                    Once("blueprint");
+                    break;
+                case "IntegratedModManager.ModSelector.GuiDialogModSelector":
+                case "IntegratedModManager.ModSelector.GuiDialogModManager":
+                    Once("modmanager");
+                    break;
+            }
         }
         if (book && !reading)
         {
@@ -135,25 +155,9 @@ public sealed class AchievementClient : ModSystem
         if (api == null) return;
         api.Event.InGameDiscovery -= Discovery;
         api.Event.UnregisterGameTickListener(tick);
+        hud?.TryClose();
+        hud?.Dispose();
         dialog?.TryClose();
         dialog?.Dispose();
-    }
-}
-
-internal sealed class DiscoverySounds
-{
-    // The native HUD queues all discoveries for six seconds each, including vanilla lore.
-    private const int BannerDurationMs = 6000;
-    private readonly Queue<bool> banners = new();
-    private long nextBannerMs;
-
-    public void Enqueue(string? code) =>
-        banners.Enqueue(code?.StartsWith(Catalog.DiscoveryPrefix, StringComparison.Ordinal) == true);
-
-    public bool ShouldPlay(long nowMs)
-    {
-        if (nowMs < nextBannerMs || !banners.TryDequeue(out bool achievement)) return false;
-        nextBannerMs = nowMs + BannerDurationMs;
-        return achievement;
     }
 }

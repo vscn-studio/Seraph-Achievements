@@ -2,17 +2,21 @@
 
 [简体中文](README.md) · [Changelog](CHANGELOG.md) · [Asset credits](ASSET-CREDITS.md)
 
-A Vintage Story mod by HansJack. Mod ID `vssamod`, version `26.12.2`. The in-game journal and achievement descriptions are in Chinese.
+A Vintage Story mod by HansJack. Mod ID `vssamod`, version `26.12.3`. The in-game journal and achievement descriptions are in Chinese.
 
 ## Installation and play
 
-Place `vssamod-26.12.2.zip` in the game data directory's `Mods` folder. Multiplayer requires the same version on the server and clients. The minimum declared game version is 1.22.7. Development uses 1.22.8.
+Place `vssamod-26.12.3.zip` in the game data directory's `Mods` folder. Multiplayer requires the same version on the server and clients. The minimum declared game version is 1.22.7. Development uses 1.22.8.
 
 Press **L** in a world. Scroll through the cards on the left and select one to see its requirements, progress, flavor text and source. Search by title, condition, flavor text, chapter, branch, achievement ID, mod ID or mod name. Separate terms with spaces to require every term.
 
-The catalog spans 11 chapters, 67 branches and 201 achievements, including 56 base-game entries and challenges for 139 mods in the reference pack. Optional mods can be installed individually. Enabled client and server mods and the world's lore setting determine which entries appear. The final milestone counts only the other active achievements.
+The catalog spans 11 chapters, 75 branches and 225 achievements, including 56 base-game entries and challenges for 152 mods in the reference pack. Optional mods can be installed individually. Enabled client and server mods and the world's lore setting determine which entries appear. The final milestone counts only the other active achievements.
 
-Each unlock shows a discovery banner, plays the game's lore bell and writing sounds, and posts a chat message. When multiple achievements unlock at once, the banners and sounds play in sequence. The server saves progress per player in the world's `vssamod:journal` mod data.
+Rail challenges cover track, engines, rolling stock, signals and tools. Acquisition goals check inventory, so traded or found items count. For utility mods, follow the activity described on the card. Replace the old package on both sides when upgrading. Existing unlocks retain their original IDs.
+
+Unlocks appear in the lower right with an icon, title and condition. Up to three cards appear at once, with the rest queued in order. Each lasts three seconds including a half-second fade. Each batch plays the game's tutorial success sound once. Hold **Alt** if the mouse is locked and left-click a card to open the journal, clear the search and jump to that achievement.
+
+Chat uses green for the unlock notice, gold for the title and ivory for the condition. The server saves progress per player in the world's `vssamod:journal` mod data. Syncing existing progress does not replay notifications or sounds.
 
 ## Build and verify
 
@@ -26,7 +30,7 @@ dotnet run --project tests/Gui.Tests -c Release
 ./build.ps1
 ```
 
-For packaging alone, run `./build.ps1 -VsGamePath $env:VS_GAME`. The script uses existing PNGs and writes `artifacts/vssamod-26.12.2.zip` without deploying it.
+For packaging alone, run `./build.ps1 -VsGamePath $env:VS_GAME`. The script uses existing PNGs and writes `artifacts/vssamod-26.12.3.zip` without deploying it.
 
 - `src/` contains the client, server, protocol and [catalog](src/achievements.txt).
 - `assets/vssamod/` contains the runtime language files and icons.

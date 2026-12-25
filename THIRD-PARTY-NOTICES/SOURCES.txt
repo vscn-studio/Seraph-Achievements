@@ -9,9 +9,9 @@ The table lists the archives used to render the icons and the authors credited i
 | cartwrightscaravan | Cartwrights Caravan-1.9.1.zip | Freakyuser396 |
 | chinesecompass | Chinese Compass — Sinan and Mariner's Compass-1.0.9.zip | VSCN-Studio |
 | chinesefarming | chinesefarming-1.0.4.zip | HansJack |
-| cottageindustry | Cottage Industry-1.3.0.zip | Tritan20 |
+| cottageindustry | cottageindustry_1.4.3.zip | Tritan20 |
 | dynamicseasonaltemperature | Dynamic Seasonal Temperature-1.4.0.zip | Volgirian |
-| fieldsofsalt | Fields of Salt-1.2.5.zip | Xytabich |
+| fieldsofsalt | fieldsofsalt_v1.3.1.zip | Xytabich |
 | flowerbeds | flowerbeds-v1.22.0-1.0.3.zip | xXx_Ape_xXx |
 | foodshelves | FoodShelves-3.1.1.zip | SONZ-INA |
 | grasstoropes | Grass to Ropes-1.2.4.zip | BulletSponge |
@@ -35,16 +35,18 @@ The table lists the archives used to render the icons and the authors credited i
 | soapandlyecontinued | Soap and Lye Continued-2.1.2.zip | Brun, DeadlyEssence01 |
 | spinningwheel | Immersive Fibercraft-1.2.14.zip | HeadPilgrim |
 | spyglassfork | Spyglass Fork-0.6.4.zip | Fuami, HansJack |
-| stonebakeoven | Stone Bake Oven-1.4.0.zip | Captain Oats, G3rste |
+| stonebakeoven | stonebakeoven_1.4.1.zip | Captain Oats, G3rste |
 | stonepickaxe | StonePickaxe-1.0.0.zip | Rutiker |
 | stonequarry | Stone Quarry-3.6.3.zip | DArkHekRoMaNT |
 | tankardsandgoblets | Tankards, Goblets and More!-1.4.4.zip | Emblazing |
 | toolsmith | Toolsmith-1.2.19.zip | Jon |
 | vinconomy | Vinconomy-6.0.3.zip | Severed Skullz |
-| vintagecanvas | VintageCanvas-1.4.2.zip | Tony Murchison |
+| vintagecanvas | vintagecanvas_1.4.5.zip | Tony Murchison |
 | vsinstrumentsredux | VSInstrumentsRedux-2.3.0.zip | KaiserConman, Poyomi |
 | vsinstrumentsredux | VS Instruments Redux - Expansion B-2.0.0.zip | KaiserConman |
 | vsmechanicallocks | Mechanical Locks & Keys-1.0.2.zip | HansJack, Arkzenir |
-| vsscsmod | vsscsmod_1.0.11.zip | HansJack |
-| vsslssmod | vsslssmod-1.0.28.zip | HansJack, ch4Ver, buzidao9, Zhiketangjiang2, KitamuraEri |
-| ziplines | ziplinesandmore_0.9.0.zip | Boterbloem |
+| vsscsmod | vsscsmod_1.0.12.zip | HansJack |
+| vsslssmod | vsslssmod-1.0.33.zip | HansJack, ch4Ver, buzidao9, Zhiketangjiang2, KitamuraEri |
+| yangtransport | yangtransport.zip (1.0.5) | YangWenLi, Verto, Mister Mandarine, RIVVION, MiraLeaps (accreditation.txt) |
+| yttextendedrails | yttextendedrails.zip (1.2.6) | Yang's Transport Tycoon team, as credited above |
+| ziplines | ziplinesandmore_0.9.6.zip | Boterbloem |

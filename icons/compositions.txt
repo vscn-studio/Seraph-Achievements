@@ -90,6 +90,24 @@ algernonsterrainsampler /item/stone-pile /item/stone-pile /item/tool/prospecting
 ziplines ziplines:block/ropebridge-north-1 /item/resource/rope
 shipwright shipwright:item/figurehead/bear /item/tool/oar-normal
 walkableentities shipwright:item/figurehead/bear /item/utility/map
+yangcoifix clay/jug
+carried /entity/humanoid/seraph-faceless /entity/humanoid/seraph-faceless
+sheydermod /item/clutter/hourglass plant/flower/lilyofthevalley
+yangtransport yangtransport:rails_standard/straight-metal yangtransport:rails_standard/straight-metal
+railbend yangtransport:rails_standard/turn_wide-wood
+yttextendedrails yttextendedrails:widerails/xcrossing-metal
+railengine yangtransport:engines/engineblock-simple
+railcart yangtransport:minecarts/minecart_flatbed
+raillocomotive yangtransport:locomotives/sg_locomotive_primitive
+railsignal yangtransport:rails_standard/signal-metal
+railstation yangtransport:rails_standard/station-metal /item/clutter/hourglass
+railwagon yangtransport:rails_standard/straight-metal yangtransport:locomotives/sg_wagon_boxcar
+railtools yangtransport:tools/linkagepole yangtransport:tools/nerdtool
+conductor yangtransport:wearables/conductorhat yangtransport:tools/conductorlocust
+evilinteractionrangehack /entity/humanoid/seraph-faceless spyglassfork:item/spyglass
+yttenhancedinteractionfiltering yangtransport:minecarts/minecart_engine_primitive spyglassfork:item/spyglass
+railpassenger yangtransport:locomotives/sg_wagon_passenger
+raildriver yangtransport:locomotives/sg_locomotive_standard yangtransport:wearables/conductorhat
 spear /item/tool/spear/stone /item/resource/flint
 wolf /entity/animal/mammal/wolf/eurasian-adult /item/tool/spear/stone
 bear /entity/animal/mammal/bear/brown-adult /item/tool/spear/metal-iron
@@ -126,6 +144,9 @@ tranqarrows /item/tool/arrow herbalmedicinals:item/sleepingdraught
 brickyard clay/brickpile clay/mold/axe
 easybuilding /item/stonebrick /item/plank
 survivalcomplements /item/resource/rope wood/toolrack
+buildwright /item/utility/map /item/tool/hammer
+buildwrightserver /item/plank /item/resource/metalnailsandstrips
+collisionflowfields wood/door/2x3gate
 scaffolding scaffolding:block/scaffolding/plain
 vsroofing roofing/main/shingles-clay-free
 portcullis portcullis:block/metal/3x3gate
@@ -198,6 +219,9 @@ betterentityinteraction /entity/animal/mammal/hare/european-female spyglassfork:
 unbindhotkeys /item/tool/key /item/utility/map
 vsimgui /item/utility/map /item/lore/scroll
 jsonpatcheslib /item/lore/book /item/resource/flaxtwine
+vssttmod /item/lore/book wood/mechanics/largegear3
+integratedmodmanager wood/mechanics/largegear3 /item/tool/inkandquill
+vscnlangpackupdater /item/lore/scroll spyglassfork:item/spyglass
 stories /item/lore/book /item/gear-rusty
 half /item/gear-rusty-pile /item/lore/book
 complete /item/lore/book /item/gear-temporal

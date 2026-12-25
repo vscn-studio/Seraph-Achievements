@@ -123,6 +123,30 @@ algernonsterrainsampler|stone|signal summit2|众山小|登上海平面以上 85 
 ziplines|rope|have ziplines:piton*,ziplines:climbingrope*,ziplines:knottedrope*,ziplines:ropebridge*|一线之隔|获得岩钉、攀爬绳、打结绳或绳桥|悬崖那头，总算有了着落。|ziplines
 shipwright|sail|have shipwright:oar*,shipwright:jibsail*,shipwright:boat*,shipwright:shiphorn*|扬帆远航|获得造船模组的船桨、前帆、船具或号角|一声长鸣，码头又矮了三分。|shipwright
 walkableentities|oar|look boat*,shipwright:boat*,shipwright:drakkar*,raft*|登船之前|将准星对准船或筏子|先看脚下，再看风向。|~walkableentities
+>结伴出行
+yangcoifix|pot|have jug-*-fired|路上慢慢喝|获得一只烧好的陶壶|出门前灌满一壶，走过村口就少了半壶。|@yangcoifix
+carried|carry|signal companion|搭把手|用 Carried 携带同伴或被同伴携带|两个人出门，只留下一行脚印。|carried
+sheydermod|lantern|signal dawn|披着晨光|清晨 5 至 6 点站在高于海平面的地面上|太阳才露了个头，影子已经走到山脚了。|@sheydermod
+>铺轨开路
+yangtransport|wheel|have yangtransport:wagonrails-straight-*,yangtransport:widerails_straight-* 16|铁道初成|随身带着合计 16 段矿车或标准轨直轨|先铺到矿口，再想想怎么拐弯。|yangtransport
+railbend|wheel|have yangtransport:widerails_turn_*,yangtransport:widerails_slope_*,yangtransport:widerails_swerve-*,yangtransport:widerails_fork-*|峰回路转|获得标准轨弯道、坡道、横移段或分岔|山不肯让路，铁轨就绕了个弯。|yangtransport
+yttextendedrails|wheel|have yttextendedrails:widerails_*|四通八达|获得扩展铁轨包的交叉道或分岔|图上多画了一笔，扳道工多了半天活。|yttextendedrails
+>蒸汽上路
+railengine|gear|have yangtransport:steamengine-*|一肚子蒸汽|获得一台蒸汽机|从前烧水为了泡茶，今天为了搬山。|yangtransport
+railcart|wheel|have yangtransport:minecart,yangtransport:enginecart-*|矿道小车|获得平板货车或牵引机车|这一车石头，原得来回跑几趟？|yangtransport
+raillocomotive|wheel|have yangtransport:sglocomotive-*|长鸣一声|获得标准轨机车|汽笛一响，村口的鸡全醒了。|yangtransport
+>调度有方
+railsignal|torch|have yangtransport:*rails_signal-*,yangtransport:*rails_chain-*,yangtransport:*rails_oneway-*|红灯停|获得闭塞、连锁或单向信号|两位司机都说自己先到，还是让灯来判吧。|yangtransport
+railstation|paper|have yangtransport:*rails_station-*|到站了|获得车站标记|荒野里立起一块牌子，从此有人在这儿等车。|yangtransport
+railwagon|carry|have yangtransport:sgwagon_*|客货两便|获得标准轨客车或货车车厢|人坐前头，卷心菜坐后头。|yangtransport
+>发车之前
+railtools|hammer|have yangtransport:linkagepole-*,yangtransport:nerdtool-*|环环相扣|获得连接杆或铁路多功能工具|车头走了，车尾也得跟上。|yangtransport
+conductor|gear|have yangtransport:conductorhat,yangtransport:conductorlocust|谁来查票|获得列车长帽或列车长蝗虫|帽子只有一顶，腿多的那位先试。|yangtransport
+evilinteractionrangehack|compass|signal farlook|隔空招手|瞄准距离超过 3 格且不超过 10 格的实体|瞧见你了！再往前走两步，咱们就能握手了。|~evilinteractionrangehack
+>登车启程
+yttenhancedinteractionfiltering|compass|look yangtransport:sglocomotive-*,yangtransport:enginecart-*|认准车头|将准星对准标准轨机车或牵引机车|这一回，隔着蒸汽也认得出你。|~yttenhancedinteractionfiltering
+railpassenger|bed|ride yangtransport:sgwagon_passenger,yangtransport:sgwagon_early_passenger|靠窗的位子|坐上标准轨客运车厢|头一回出远门，靴底一点泥也没沾。|yangtransport
+raildriver|wheel|ride yangtransport:sglocomotive-*|掌车人|坐上标准轨机车的驾驶座|左手汽笛，右手扳杆，先问一句，怎么停？|yangtransport
 # 山林百兽
 >猎人的故事
 spear|spear|have spear-*|一寸长|获得长矛|离狼牙再远一寸，心里就踏实一分。
@@ -174,6 +198,10 @@ brickyard|brick|have brickyard:*|有模有样|获得砖场模具、泥坯或铺�
 easybuilding|brick|place cobblestone*,stonebricks*,planks-* 64|平地起高楼|累计放置 64 块圆石、石砖或木板方块|墙砌得快，别忘了留门。|~easybuilding
 survivalcomplements|chain|have supportchain*,roofingbeam*,door-*sleek*|房梁有靠|获得支撑链、屋梁或光面木门|抬头看一眼，心里就踏实了。|~survivalcomplements
 # 营造与灯火
+>按图施工
+buildwright|paper|client blueprint|胸中有屋|打开 Buildwright 蓝图界面|屋子还没影，窗外的景致倒是挑好了。|@buildwright
+buildwrightserver|hammer|place woodenfence-* 24|圈出个院子|累计放置 24 段木栅栏|图上方方正正，实地多出一棵树。|~buildwrightserver
+collisionflowfields|chain|place door-*gate-*|敞开大门|放置一扇原版大型木门|这回连车带货都能进院了。|~collisionflowfields
 >高墙深院
 scaffolding|stick|have scaffolding:scaffolding*|步步登高|获得脚手架|站得高，掉下去也更疼。|scaffolding
 vsroofing|roof|place vsroofing:roof*|片瓦遮身|铺下一片屋顶|这回总能听着雨声睡觉了。|vsroofing
@@ -274,6 +302,10 @@ betterentityinteraction|catmint|client animal|近看分明|近距离瞄准一只
 unbindhotkeys|key|client rebind|另辟蹊径|用改绑后的按键打开成就树|十根手指，谁说非得按原来的法子？|@unbindhotkeys
 vsimgui|paper|client scroll 6|翻来覆去|滚动浏览成就列表 6 次|有时候，找路也要多翻几页。|~vsimgui
 jsonpatcheslib|book|signal total 30|缀页成册|在当前启用的成就中达成 30 项|一页一页拼起来，就是你的故事。|~jsonpatcheslib
+>案头新卷
+vssttmod|book|client techtree|百工图谱|打开炽天使科技树|手指顺着枝杈一划，匠人们又有得忙了。|vssttmod
+integratedmodmanager|gear|client modmanager|点名簿|在世界中打开集成模组管理器（.imm）|挨个点完名，天都快黑了。|integratedmodmanager
+vscnlangpackupdater|quill|client hansearch|咬文嚼字|用汉字在成就列表中搜到匹配项|新添的词条，正好派上用场。|@vscnlangpackupdater
 >旅途未尽
 stories|book|signal total 12|初有小成|在当前启用的成就中达成 12 项|凑齐一打，够在火边讲上一夜。
 half|coin|signal total 40|四十不惑|在当前启用的成就中达成 40 项|见过的越多，想问的也越多。
