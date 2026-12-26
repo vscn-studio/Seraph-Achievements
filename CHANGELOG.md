@@ -2,13 +2,13 @@
 
 ## 26.12.4 — 2026-12-26
 
-### 中文
+**中文**
 
 - 右下角成就提示沿用原版新手教程的 HUD 背景，移除装饰竖条和图标底板。
 - 放大并加粗提示文字，按整像素对齐，添加轻微阴影，改善浅色场景和非整数界面缩放下的可读性。
 - 每条提示完整停留 5 秒，再用 0.5 秒淡出。排队的提示从实际显示时开始计时。
 
-### English
+**English**
 
 - Achievement notifications in the lower right use the vanilla tutorial HUD background without the accent stripe or icon backdrop.
 - Larger, bold text aligns to whole pixels and has a subtle shadow for better readability against bright scenery and at fractional GUI scales.
@@ -16,7 +16,7 @@
 
 ## 26.12.3 — 2026-12-26
 
-### 中文
+**中文**
 
 - 为「第一轮测试」整合包补齐 13 个模组的挑战，新增 8 个分支、24 项成就和对应图标。现有 11 章、75 个分支、225 项成就，覆盖 152 个可选模组。旧成就 ID 保持不变。
 - 铁路挑战涵盖铺轨、蒸汽动力、客货运输、信号、调度、乘车和驾驶。新增同伴搬运、蓝图、科技树、集成模组管理器与汉字搜索等触发条件。
@@ -24,7 +24,7 @@
 - 最多同时显示 3 张卡片，超出时排队。每张在第 3 秒结束时淡出完毕，点击可直接查看对应成就。聊天提示按内容分色。
 - 服务端单独同步新解锁的成就。请同步更新客户端和服务端。
 
-### English
+**English**
 
 - Added 24 achievements with individual icons across eight branches for 13 more mods in the first test pack. The catalog now covers 152 optional mods with 225 entries in 11 chapters and 75 branches. Existing achievement IDs are unchanged.
 - Railway challenges cover tracks, steam power, rolling stock, signals, dispatch, passenger travel and driving. New triggers include carrying another player, viewing blueprints, opening the tech tree or integrated mod manager, and finding achievements using Chinese characters.
@@ -34,27 +34,27 @@
 
 ## 26.12.2 — 2026-12-26
 
-### 中文
+**中文**
 
 - 成就达成时，解锁者会听到原版传说的钟声和书写声。连续解锁时，音效按提示顺序播放。重新同步已有进度时不会重播。
 
-### English
+**English**
 
 - Players now hear the game's lore bell and writing sounds when they unlock an achievement. Sounds follow the banner order and stay silent when existing progress syncs.
 
 ## 26.12.1 — 2026-12-24
 
-### 中文
+**中文**
 
 - 修复其他界面输入 L 时可能误开成就窗口的问题，移除全局按键兜底监听。
 
-### English
+**English**
 
 - Removed the global keydown fallback that could open the achievement dialog while typing L in another interface.
 
 ## 26.12.0 — 2026-12-24
 
-### 中文
+**中文**
 
 - 初始版本收录 201 项成就，分为 11 章、67 个分支。随已启用的模组和传说设置显示对应条目。
 - 按 L 打开原版风格窗口，左侧滚动浏览卡片，右侧查看详情。顶部可用多个关键词筛选。
@@ -63,7 +63,7 @@
 - 修复使用 L 打开窗口时，同一次按键的字符事件会在搜索框自动输入「l」的问题。
 - 发行包附带许可范围、更新日志、图标来源记录及第三方声明。
 
-### English
+**English**
 
 - The initial release includes 201 achievements across 11 chapters and 67 branches. Entries follow enabled mods and the world's lore setting.
 - Press L to open a native dialog with a scrollable card list, detail panel and multi-term search.
