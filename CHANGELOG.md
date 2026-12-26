@@ -5,18 +5,20 @@
 **中文**
 
 - 移除成就窗口标题文字，避免重复显示模组名称。
-- 生存统计改为单列内陷条目，使用游戏设置界面的控件风格，并支持滚动查看全部统计。
+- 生存统计改为游戏设置中快捷键列表同款的单列配置控件，使用原生悬浮高亮并支持滚动查看全部统计。
 - 调整两个窗口的并排间距，避免统计窗口与成就窗口重叠。
 - 移除成就窗口顶部的完成数量文本，保留简洁的搜索区域。
 - 修正统计条目在裁剪区域中的坐标，避免内容整体向下偏移并确保滚动列表正确显示。
+- 移除成就搜索框上方为旧标题预留的空白，并同步上移列表区域。
 
 **English**
 
 - Removed the achievement window title text to avoid repeating the mod name.
-- Changed survival statistics to a single column of inset entries using the game's settings control style, with scrolling for the complete list.
+- Changed survival statistics to the native single-column configuration list used by the key controls, including its hover highlight and scrolling.
 - Adjusted the side-by-side window spacing to prevent the statistics and achievement windows from overlapping.
 - Removed the completion count from the top of the achievement window to keep the search area uncluttered.
 - Corrected the statistics row coordinates inside the clip area so the list no longer shifts downward and scrolling displays the proper rows.
+- Removed the space above the achievement search field that was reserved for the old title and moved the list up with it.
 
 ## 26.12.7 — 2026-12-26
 

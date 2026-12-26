@@ -15,6 +15,8 @@ internal static class LanguageChecks
         var referenced = Directory.GetFiles("src", "*.cs")
             .SelectMany(path => Regex.Matches(File.ReadAllText(path), "Lang\\.Get\\(\\$?\\\"vssamod:([a-z][a-z0-9-]*)")
                 .Select(match => match.Groups[1].Value)).ToHashSet();
+        referenced.RemoveWhere(key => key.EndsWith('-'));
         check(referenced.IsSubsetOf(zh.Keys), "every source language key exists in both locale files");
+        check(Enumerable.Range(0, 15).All(i => zh.ContainsKey($"stats-label-{i}")), "all statistics labels exist in both locale files");
     }
 }

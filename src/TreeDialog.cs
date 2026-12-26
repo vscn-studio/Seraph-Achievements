@@ -82,7 +82,7 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
         }
 
         // The cell list and its images share the handbook's native clip and scroll coordinates.
-        viewport = Box(5, 83, 394, height - 88);
+        viewport = Box(5, 51, 394, height - 56);
         list = new GuiElementCellList<Node>(capi, ElementBounds.Fixed(0, 0, viewport.fixedWidth, 0),
             (node, bounds) => new Card(this, node, bounds), active)
         {
@@ -90,18 +90,18 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
             UnscaledCellVerPadding = (int)Math.Round(5 * fit),
             UnscaledCellHorPadding = (int)Math.Round(13 * fit)
         };
-        scrollbar = new GuiElementScrollbar(capi, Scroll, Box(410,78,20,height-78));
+        scrollbar = new GuiElementScrollbar(capi, Scroll, Box(410,46,20,height-46));
         double extra = height - 432;
         double size = extra >= 104 ? 144 : 96;
         ElementBounds Detail(double y, double h) => Box(462,y,342,h);
         CairoFont Center(double size) => Font(size).WithOrientation(EnumTextOrientation.Center);
-        SingleComposer = gui.AddTextInput(Box(0,36,430,32), Search, Font(16), "search")
-            .AddInset(Box(0,78,404,height-78),3,.85f)
+        SingleComposer = gui.AddTextInput(Box(0,4,430,32), Search, Font(16), "search")
+            .AddInset(Box(0,46,404,height-46),3,.85f)
             .BeginClip(viewport)
                 .AddInteractiveElement(list,"list")
             .EndClip()
             .AddInteractiveElement(scrollbar,"scroll")
-            .AddDynamicText("",Center(17),Box(12,95,380,60),"empty")
+            .AddDynamicText("",Center(17),Box(12,63,380,60),"empty")
             .AddDynamicText("",Center(16),Detail(4,29),"branch")
             .AddInteractiveElement(new Illustration(capi,Box(633-size/2,40+extra*.14,size,size),this),"art")
             .AddDynamicText("",Center(24),Detail(147+extra*.54,39),"name")

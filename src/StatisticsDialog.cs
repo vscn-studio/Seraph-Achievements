@@ -21,13 +21,14 @@ internal static class AchievementWindowLayout
 
 internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : GuiDialog(api)
 {
-    private const double RowHeight = 38, RowGap = 5, RowTop = 48;
+    private const double ListTop = 48;
     private int[] values = new int[LifetimeStats.Count];
     private (int Width, int Height, float Scale) screen;
     private ElementBounds viewport = null!;
     private GuiElementScrollbar scrollbar = null!;
-    private ElementBounds[] rows = [];
-    private double fit, offset, maxScroll;
+    private GuiElementConfigList statList = null!;
+    private List<ConfigItem> items = [];
+    private double fit;
     public override string ToggleKeyCombinationCode => AchievementClient.Key;
     public override double DrawOrder => 0.9;
     public override void OnGuiOpened() => Compose();
@@ -50,32 +51,37 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
         var root = ElementBounds.Fixed(EnumDialogArea.CenterMiddle, AchievementWindowLayout.StatsCenter(fit), 0, width, outerHeight);
         ElementBounds Box(double bx, double by, double bw, double bh) =>
             ElementBounds.Fixed(pad + bx * fit, top + by * fit, bw * fit, bh * fit);
-        viewport = Box(12, RowTop, 432, height - RowTop - 8);
-        double contentHeight = LifetimeStats.Count * (RowHeight + RowGap) - RowGap;
+
+        viewport = Box(12, ListTop, 432, height - ListTop - 8);
+        items = BuildItems();
+        var listBounds = ElementBounds.Fixed(0, 0, viewport.fixedWidth, viewport.fixedHeight);
         var gui = capi.Gui.CreateCompo("vssamod-survival-stats", root)
             .AddShadedDialogBG(ElementBounds.Fixed(0, 0, width, outerHeight))
             .AddDialogTitleBar(Lang.Get("vssamod:stats-title"), () => TryClose())
             .AddInset(viewport, 3, .85f)
-            .BeginClip(viewport);
-        rows = new ElementBounds[LifetimeStats.Count];
-        for (int i = 0; i < rows.Length; i++)
-        {
-            rows[i] = ElementBounds.Fixed(6 * fit, i * (RowHeight + RowGap) * fit, 420 * fit, RowHeight * fit);
-            gui.AddInset(rows[i], 2, .7f).AddDynamicText("", Font(14), rows[i], "stat-" + i);
-        }
-        gui.EndClip();
-        scrollbar = new GuiElementScrollbar(capi, Scroll, Box(450, RowTop - 5, 20, height - RowTop + 1));
+            .BeginClip(viewport)
+            .AddConfigList(items, (_, _) => { }, Font(14), listBounds, "stats-list")
+            .EndClip();
+        scrollbar = new GuiElementScrollbar(capi, Scroll, Box(450, ListTop - 5, 20, height - ListTop + 1));
         gui.AddInteractiveElement(scrollbar, "scroll");
         SingleComposer = gui.Compose();
-        float total = (float)(contentHeight * fit * RuntimeEnv.GUIScale);
-        scrollbar.SetHeights((float)viewport.InnerHeight, total);
-        maxScroll = Math.Max(0, total - viewport.InnerHeight);
-        MoveList((float)(offset * fit * RuntimeEnv.GUIScale));
-        Update();
+        statList = SingleComposer.GetConfigList("stats-list");
+        statList.leftWidthRel = .59;
+        statList.rightWidthRel = .37;
+        statList.Refresh();
+        UpdateScrollbar();
     }
 
+    private List<ConfigItem> BuildItems()
+    {
+        string[] valuesText = ValuesText();
+        var result = new List<ConfigItem>(valuesText.Length);
+        for (int i = 0; i < valuesText.Length; i++)
+            result.Add(new ConfigItem { Key = Lang.Get("vssamod:stats-label-" + i), Value = valuesText[i] });
+        return result;
+    }
     private static string Distance(int value) => Lang.Get("vssamod:stats-distance", value.ToString("N0"));
-    private string[] Text() => [
+    private string[] ValuesText() => [
         Lang.Get("vssamod:stats-value-0", values[0] / 3600, values[0] / 60 % 60),
         Lang.Get("vssamod:stats-value-1", values[10].ToString("N0")),
         Lang.Get("vssamod:stats-value-2", Distance(values[7])),
@@ -94,20 +100,21 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
     ];
     private void Update()
     {
-        string[] text = Text();
-        for (int i = 0; i < text.Length; i++) SingleComposer.GetDynamicText("stat-" + i).SetNewText(text[i]);
+        string[] text = ValuesText();
+        for (int i = 0; i < items.Count; i++) items[i].Value = text[i];
+        statList.Refresh();
+        UpdateScrollbar();
     }
-    private void MoveList(float pixels)
+    private void UpdateScrollbar()
     {
-        double scale = RuntimeEnv.GUIScale;
-        offset = pixels / scale / fit;
-        for (int i = 0; i < rows.Length; i++)
-        {
-            rows[i].fixedY = (i * (RowHeight + RowGap) - offset) * fit;
-            rows[i].CalcWorldBounds();
-        }
+        statList.Autoheight();
+        scrollbar.SetHeights((float)viewport.InnerHeight, (float)statList.innerBounds.InnerHeight);
     }
-    private void Scroll(float pixels) => MoveList((float)Math.Clamp(pixels, 0, maxScroll));
+    private void Scroll(float pixels)
+    {
+        statList.innerBounds.fixedY = 5 - pixels;
+        statList.innerBounds.CalcWorldBounds();
+    }
     public override void OnRenderGUI(float dt)
     {
         if (screen != (capi.Render.FrameWidth, capi.Render.FrameHeight, RuntimeEnv.GUIScale)) Compose();
