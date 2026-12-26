@@ -8,6 +8,7 @@
 - 生存统计改为单列内陷条目，使用游戏设置界面的控件风格，并支持滚动查看全部统计。
 - 调整两个窗口的并排间距，避免统计窗口与成就窗口重叠。
 - 移除成就窗口顶部的完成数量文本，保留简洁的搜索区域。
+- 修正统计条目在裁剪区域中的坐标，避免内容整体向下偏移并确保滚动列表正确显示。
 
 **English**
 
@@ -15,6 +16,7 @@
 - Changed survival statistics to a single column of inset entries using the game's settings control style, with scrolling for the complete list.
 - Adjusted the side-by-side window spacing to prevent the statistics and achievement windows from overlapping.
 - Removed the completion count from the top of the achievement window to keep the search area uncluttered.
+- Corrected the statistics row coordinates inside the clip area so the list no longer shifts downward and scrolling displays the proper rows.
 
 ## 26.12.7 — 2026-12-26
 

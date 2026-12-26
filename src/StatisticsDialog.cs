@@ -27,7 +27,7 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
     private ElementBounds viewport = null!;
     private GuiElementScrollbar scrollbar = null!;
     private ElementBounds[] rows = [];
-    private double fit, offset, maxScroll, topOffset;
+    private double fit, offset, maxScroll;
     public override string ToggleKeyCombinationCode => AchievementClient.Key;
     public override double DrawOrder => 0.9;
     public override void OnGuiOpened() => Compose();
@@ -45,7 +45,6 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
         screen = (capi.Render.FrameWidth, capi.Render.FrameHeight, RuntimeEnv.GUIScale);
         var (newFit, height, pad, top) = AchievementWindowLayout.Measure(capi);
         fit = newFit;
-        topOffset = top;
         double width = AchievementWindowLayout.StatsWidth * fit + 2 * pad;
         double outerHeight = AchievementWindowLayout.OuterHeight(fit, height, pad);
         var root = ElementBounds.Fixed(EnumDialogArea.CenterMiddle, AchievementWindowLayout.StatsCenter(fit), 0, width, outerHeight);
@@ -61,7 +60,7 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
         rows = new ElementBounds[LifetimeStats.Count];
         for (int i = 0; i < rows.Length; i++)
         {
-            rows[i] = Box(18, RowTop + i * (RowHeight + RowGap), 420, RowHeight);
+            rows[i] = ElementBounds.Fixed(6 * fit, i * (RowHeight + RowGap) * fit, 420 * fit, RowHeight * fit);
             gui.AddInset(rows[i], 2, .7f).AddDynamicText("", Font(14), rows[i], "stat-" + i);
         }
         gui.EndClip();
@@ -104,7 +103,7 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
         offset = pixels / scale / fit;
         for (int i = 0; i < rows.Length; i++)
         {
-            rows[i].fixedY = topOffset * fit + (RowTop + i * (RowHeight + RowGap) - offset) * fit;
+            rows[i].fixedY = (i * (RowHeight + RowGap) - offset) * fit;
             rows[i].CalcWorldBounds();
         }
     }
