@@ -1,5 +1,19 @@
 # 更新日志 / Changelog
 
+## 26.12.4 — 2026-12-26
+
+### 中文
+
+- 右下角成就提示沿用原版新手教程的 HUD 背景，移除装饰竖条和图标底板。
+- 放大并加粗提示文字，按整像素对齐，添加轻微阴影，改善浅色场景和非整数界面缩放下的可读性。
+- 每条提示完整停留 5 秒，再用 0.5 秒淡出。排队的提示从实际显示时开始计时。
+
+### English
+
+- Achievement notifications in the lower right use the vanilla tutorial HUD background without the accent stripe or icon backdrop.
+- Larger, bold text aligns to whole pixels and has a subtle shadow for better readability against bright scenery and at fractional GUI scales.
+- Each notification stays fully visible for five seconds, then fades over half a second. Queued notifications start their timers when they appear.
+
 ## 26.12.3 — 2026-12-26
 
 ### 中文

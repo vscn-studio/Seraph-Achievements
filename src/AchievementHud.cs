@@ -9,7 +9,7 @@ namespace SeraphAchievements;
 internal sealed class AwardQueue
 {
     public const int Limit = 3;
-    private const int LifetimeMs = 3000, FadeMs = 500;
+    private const int HoldMs = 5000, FadeMs = 500;
     private readonly Queue<Node> pending = new();
     private readonly List<Entry> visible = new(Limit);
     public IReadOnlyList<Entry> Visible => visible;
@@ -17,7 +17,7 @@ internal sealed class AwardQueue
     internal sealed class Entry(Node node, long start)
     {
         public Node Node { get; } = node;
-        public float Opacity(long now) => Math.Clamp((start + LifetimeMs - now) / (float)FadeMs, 0, 1);
+        public float Opacity(long now) => Math.Clamp((start + HoldMs + FadeMs - now) / (float)FadeMs, 0, 1);
         public GuiComposer? Card;
     }
 
@@ -53,7 +53,7 @@ internal sealed class AwardQueue
 
 internal sealed class AchievementHud(ICoreClientAPI api, Action<Node> open) : HudElement(api)
 {
-    internal const int Width = 384, Height = 92;
+    internal const int Width = 464, Height = 112;
     private const int Gap = 8, Margin = 16;
     private readonly AwardQueue awards = new();
     private AwardQueue.Entry? pressed;
@@ -108,8 +108,7 @@ internal sealed class AchievementHud(ICoreClientAPI api, Action<Node> open) : Hu
                 card.Bounds.CalcWorldBounds();
             }
             bool hover = !capi.Input.MouseGrabbed && card.Bounds.PointInside(capi.Input.MouseX, capi.Input.MouseY);
-            float brightness = hover ? 1.12f : 1f;
-            card.Color.Set(brightness, brightness, brightness, entry.Opacity(now));
+            card.Color.Set(1, 1, 1, entry.Opacity(now));
             card.Render(dt);
             if (hover) MouseOverCursor = "linkselect";
         }
@@ -121,7 +120,6 @@ internal sealed class AchievementHud(ICoreClientAPI api, Action<Node> open) : Hu
         ElementBounds Panel() => ElementBounds.Fixed(0, 0, Width * fit, Height * fit);
         // Static artwork and text share the overlay texture, including its fade.
         var card = capi.Gui.CreateCompo("vssamod-award-" + node.Id, root)
-            .PremultipliedAlpha(false)
             .AddGameOverlay(Panel(), GuiStyle.DialogLightBgColor)
             .AddStaticCustomDraw(Panel(), (ctx, _, bounds) =>
             {
@@ -138,40 +136,43 @@ internal sealed class AchievementHud(ICoreClientAPI api, Action<Node> open) : Hu
 
     internal static void DrawContent(Context ctx, ImageSurface icon, Node node, double scale, string earned, string view)
     {
-        ctx.Scale(scale, scale);
-        ctx.SetSourceRGBA(1, .81, .44, .95);
-        ctx.Rectangle(0, 0, 3, Height);
-        ctx.Fill();
-        ctx.SetSourceRGBA(.08, .06, .04, .38);
-        ctx.Rectangle(15, 17, 58, 58);
-        ctx.Fill();
         ctx.Save();
-        ctx.Translate(20, 22);
-        ctx.Scale(48.0 / icon.Width, 48.0 / icon.Height);
-        ctx.SetSourceSurface(icon, 0, 0);
+        ctx.Scale(scale, scale);
+        ctx.Translate(18, 24);
+        ctx.Scale(64.0 / icon.Width, 64.0 / icon.Height);
+        using var pixels = new SurfacePattern(icon) { Filter = Filter.Nearest };
+        ctx.SetSource(pixels);
         ctx.Paint();
         ctx.Restore();
 
-        using var options = new FontOptions { Antialias = Antialias.Gray, HintMetrics = HintMetrics.Off };
+        // Align text to physical pixels and avoid thin strokes on light font presets.
+        using var options = new FontOptions { Antialias = Antialias.Gray, HintMetrics = HintMetrics.On, HintStyle = HintStyle.Full };
         ctx.FontOptions = options;
-        void Line(string text, double baseline, double size, string color, bool bold = false, bool right = false)
+        double left = Math.Round(98 * scale), rightEdge = Math.Round((Width - 16) * scale);
+        // The pack uses a separate YaHei Light face that stays thin even with Bold.
+        string font = GuiStyle.StandardFontName;
+        if (font.Equals("Microsoft YaHei Light", StringComparison.OrdinalIgnoreCase)) font = "Microsoft YaHei";
+        ctx.SelectFontFace(font, FontSlant.Normal, FontWeight.Bold);
+        void Line(string text, double baseline, double size, string color, bool right = false)
         {
-            ctx.Save();
-            ctx.SelectFontFace(GuiStyle.StandardFontName, FontSlant.Normal, bold ? FontWeight.Bold : FontWeight.Normal);
-            ctx.SetFontSize(size);
-            double width = ctx.TextExtents(text).XAdvance;
-            double shrink = Math.Min(1, (Width - 102) / Math.Max(1, width));
-            ctx.Translate(right ? Width - 15 - width * shrink : 87, baseline);
-            ctx.Scale(shrink, shrink);
-            ctx.SetSourceRGBA(ColorUtil.Hex2Doubles(color));
-            ctx.MoveTo(0, 0);
+            double fontPixels = Math.Round(size * scale);
+            ctx.SetFontSize(fontPixels);
+            while (ctx.TextExtents(text).XAdvance > rightEdge - left && fontPixels > 1)
+                ctx.SetFontSize(--fontPixels);
+            double x = right ? rightEdge - Math.Round(ctx.TextExtents(text).XAdvance) : left;
+            double y = Math.Round(baseline * scale);
+            // A one-pixel text shadow keeps strokes distinct over bright scenery.
+            ctx.SetSourceRGBA(0, 0, 0, .85);
+            ctx.MoveTo(x + 1, y + 1);
             ctx.ShowText(text);
-            ctx.Restore();
+            ctx.SetSourceRGBA(ColorUtil.Hex2Doubles(color));
+            ctx.MoveTo(x, y);
+            ctx.ShowText(text);
         }
-        Line(earned, 23, 14, "#A8E6BC", true);
-        Line(view, 23, 13, "#E6D9C3", right: true);
-        Line(node.Title, 52, 22, "#FFDA85", true);
-        Line(node.Description, 77, 15, "#FFF3DD", GuiStyle.StandardFontName.EndsWith(" Light", StringComparison.OrdinalIgnoreCase));
+        Line(earned, 28, 17, "#FFFFFF");
+        Line(view, 28, 17, "#FFF5DE", right: true);
+        Line(node.Title, 63, 26, "#FFE299");
+        Line(node.Description, 94, 18, "#FFFFFF");
     }
 
     public override bool ShouldReceiveMouseEvents() => IsOpened() && !capi.HideGuis && !capi.Input.MouseGrabbed;
