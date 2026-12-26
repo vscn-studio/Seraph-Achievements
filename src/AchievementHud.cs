@@ -145,19 +145,17 @@ internal sealed class AchievementHud(ICoreClientAPI api, Action<Node> open) : Hu
         ctx.Paint();
         ctx.Restore();
 
-        // Align text to physical pixels and avoid thin strokes on light font presets.
-        using var options = new FontOptions { Antialias = Antialias.Gray, HintMetrics = HintMetrics.On, HintStyle = HintStyle.Full };
-        ctx.FontOptions = options;
+        // Use the same game font preset as native tutorial and dialog text.
         double left = Math.Round(70 * scale), rightEdge = Math.Round((Width - 12) * scale);
-        string font = GuiStyle.StandardFontName;
-        if (font.Equals("Microsoft YaHei Light", StringComparison.OrdinalIgnoreCase)) font = "Microsoft YaHei";
-        ctx.SelectFontFace(font, FontSlant.Normal, FontWeight.Normal);
         void Line(string text, double baseline, double size, string color, bool right = false)
         {
             double fontPixels = Math.Round(size * scale);
-            ctx.SetFontSize(fontPixels);
+            CairoFont font = CairoFont.WhiteSmallText().WithFontSize((float)fontPixels);
+            font.SetupContext(ctx);
             while (ctx.TextExtents(text).XAdvance > rightEdge - left && fontPixels > 1)
+            {
                 ctx.SetFontSize(--fontPixels);
+            }
             double x = right ? rightEdge - Math.Round(ctx.TextExtents(text).XAdvance) : left;
             double y = Math.Round(baseline * scale);
             // A one-pixel text shadow keeps strokes distinct over bright scenery.

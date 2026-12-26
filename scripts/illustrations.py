@@ -64,6 +64,12 @@ def resolve(ref,key,value):
 # Models with textures normally bound by the block or item definition.
 # Explicit material choices are part of the illustration, never hash-derived colors.
 def bindings(name,ref):
+    if ref in ('vintagecanvas:block/canvas-landscape','vintagecanvas:block/easel-landscape'):
+        return {'canvasback':'vintagecanvas:block/canvasback','canvas':'vintagecanvas:block/canvas',
+                'painting':'vintagecanvas:block/canvas','wood':'game:block/wood/debarked/oak'}
+    if ref.startswith('vintagecanvas:item/brush-'):
+        return {'wood':'game:block/wood/debarked/oak','metal':'game:block/metal/ingot/iron',
+                'painting':'game:block/hay/bamboo-side','bristles':'game:block/hay/bamboo-side'}
     if ref=='/entity/humanoid/seraph-faceless':return {'seraph':'game:entity/humanoid/seraph-naked-hairless'}
     if ref=='/entity/lore/shiver/surface':return {'skin':'game:entity/lore/shiver/surface1'}
     if ref=='/item/resource/crushed/normal':return {'quartz':('herbalsmokeables:block/ash' if name=='ashes' else 'game:item/resource/crushed/quartz')}
@@ -324,6 +330,24 @@ if __name__=='__main__' and '--audit' in sys.argv:
     if errors:raise SystemExit(1)
 
 angles.update({
+ 'gunsofhistory:item/powderhorn-horn':(25,40,-15),
+ 'gunsofhistory:item/handcannon':(20,35,-25),
+ 'gunsofhistory:item/handcannontube':(20,60,-30),
+ 'gunsofhistory:item/firelance-binding':(20,55,-25),
+ 'herbalmedicinals:block/apothecarybench':(18,22,0),
+ 'herbalmedicinals:item/poppytea':(25,55,-15),
+ 'herbalmedicinals:item/opiumpill':(25,55,-15),
+ 'herbalsmokeables:block/censer':(25,20,0),
+ 'herbalsmokeables:item/incensestick':(15,55,-30),
+ 'vintagecanvas:block/canvas-landscape':(25,20,0),
+ 'vintagecanvas:block/easel-landscape':(25,18,0),
+ 'vintagecanvas:block/paintjar':(20,30,0),
+ 'vintagecanvas:block/easel-portrait':(25,14,0),
+ 'vinconomy:block/register':(35,20,0),
+ 'vinconomy:block/shelf':(18,16,0),
+ 'vinconomy:block/jobboard':(18,18,0),
+ 'vinconomy:block/trademat':(20,20,0),
+ 'vinconomy:item/gachaball':(25,45,-10),
  'yangtransport:minecarts/minecart_engine_primitive':(52,18,0),
  'yangtransport:locomotives/sg_wagon_passenger':(51,16,0),
  'yangtransport:locomotives/sg_locomotive_standard':(51,12,0),

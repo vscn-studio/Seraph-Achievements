@@ -8,11 +8,12 @@ void Check(bool expected, string message)
     if (!expected) throw new Exception(message);
     checks++;
 }
-Check(all.Length == 225 && all.Select(n => n.Chapter).Distinct().Count() == 11, "catalog layout");
+Check(all.Length == 240 && all.Select(n => n.Chapter).Distinct().Count() == 13, "catalog layout");
+Check(all.All(n => File.Exists($"assets/vssamod/textures/gui/achievements/{n.Id}.png")), "every catalog entry has an icon");
 Check(all.GroupBy(n => (n.Chapter,n.Branch)).All(g => g.Count() == 3), "branches");
 Check(all.Select(n => n.Title).Distinct().Count() == all.Length, "titles");
 Check(all.Where(n => n.Gate is not ("" or "!lore")).Select(n => n.Mod).Distinct().Count() == 152, "pack");
-Check(all.Count(n => n.Enabled(_ => false, _ => false, true)) == 56, "vanilla");
+Check(all.Count(n => n.Enabled(_ => false, _ => false, true)) == 59, "vanilla");
 Check(!map["lore"].Enabled(_ => true,_ => true,false), "lore disabled");
 Check(!map["betterhandbook"].Enabled(_ => true,_ => false,true), "client mods");
 Check(map["betterhandbook"].Enabled(_ => false,_ => true,true), "client mod present");
@@ -21,7 +22,7 @@ Check(Catalog.ClientMods.IsSupersetOf(["buildwright", "yangcoifix", "sheydermod"
 Check(!map["buildwrightserver"].Enabled(_ => false, _ => true, true), "blueprint client does not enable server building goals");
 Check(!map["buildwright"].Enabled(_ => true, _ => false, true), "blueprint server does not enable client dialog");
 Check(!map["yttenhancedinteractionfiltering"].Enabled(id => id != "yangtransport", _ => true, true), "interaction patch alone has no trains");
-Check(AchievementSearch.Matches(map["flint"], "点石", "原版游戏"), "search title");
+Check(AchievementSearch.Matches(map["flint"], "金石", "原版游戏"), "search title");
 Check(AchievementSearch.Matches(map["flint"], "燧石", "原版游戏"), "search condition");
 Check(AchievementSearch.Matches(map["flint"], "原版 石上", "原版游戏"), "search chapter and source");
 Check(AchievementSearch.Matches(map["betterhandbook"], "BETTERHandbook", "Better Handbook"), "search case insensitive mod id");

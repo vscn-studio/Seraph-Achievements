@@ -1,6 +1,6 @@
 {
   "flint": {
-    "Title": "点石成刃",
+    "Title": "金石初鸣",
     "Condition": "获得燧石",
     "Materials": [
       {
@@ -45,8 +45,8 @@
     ]
   },
   "knife": {
-    "Title": "开了个好刃",
-    "Condition": "获得燧石刀或刀刃",
+    "Title": "锋芒初试",
+    "Condition": "获得一把燧石刀或刀刃",
     "Materials": [
       {
         "Shape": "game:shapes/item/tool/knife/stone.json",
@@ -93,7 +93,7 @@
   },
   "axe": {
     "Title": "樵夫的行头",
-    "Condition": "获得斧或斧头部件",
+    "Condition": "获得一把斧或斧头部件",
     "Materials": [
       {
         "Shape": "game:shapes/item/tool/axe/stone.json",
@@ -140,7 +140,7 @@
     ]
   },
   "stick": {
-    "Title": "枝繁叶茂",
+    "Title": "棍子快装不下了",
     "Condition": "随身带着 16 根木棍",
     "Materials": [
       {
@@ -280,7 +280,7 @@
     ]
   },
   "straw": {
-    "Title": "草草了事",
+    "Title": "草，真不少",
     "Condition": "随身带着 32 份干草",
     "Materials": [
       {
@@ -326,7 +326,7 @@
     ]
   },
   "chest": {
-    "Title": "家当渐多",
+    "Title": "终于有个箱子",
     "Condition": "放置一只箱子",
     "Materials": [
       {
@@ -372,7 +372,7 @@
     ]
   },
   "bed": {
-    "Title": "一枕黄粱",
+    "Title": "今晚不睡地上",
     "Condition": "放下一张床",
     "Materials": [
       {
@@ -423,7 +423,7 @@
     ]
   },
   "duncansgrass": {
-    "Title": "风吹草低",
+    "Title": "草长莺飞",
     "Condition": "随身带着 64 份干草",
     "Materials": [
       {
@@ -470,7 +470,7 @@
     ]
   },
   "grasstoropes": {
-    "Title": "结草为器",
+    "Title": "草绳还能这样编",
     "Condition": "获得草捆、草篮或草箱",
     "Materials": [
       {
@@ -515,7 +515,7 @@
     ]
   },
   "stonepickaxe": {
-    "Title": "石头碰石头",
+    "Title": "石破天惊",
     "Condition": "获得石镐",
     "Materials": [
       {
@@ -561,7 +561,7 @@
     ]
   },
   "fishbasket": {
-    "Title": "请君入篓",
+    "Title": "鱼篓空着呢？",
     "Condition": "获得捕鱼篓",
     "Materials": [
       {
@@ -606,7 +606,7 @@
     ]
   },
   "angler": {
-    "Title": "年年有鱼",
+    "Title": "愿者上钩",
     "Condition": "获得原始生存的鱼或鱼片",
     "Materials": [
       {
@@ -653,7 +653,7 @@
     ]
   },
   "jerky": {
-    "Title": "有备无荒",
+    "Title": "未雨绸缪",
     "Condition": "获得原始生存的肉干或鱼干",
     "Materials": [
       {
@@ -741,7 +741,7 @@
     ]
   },
   "torch": {
-    "Title": "留盏灯",
+    "Title": "长夜有灯",
     "Condition": "累计插下 5 支火把",
     "Materials": [
       {
@@ -835,8 +835,8 @@
     ]
   },
   "clay": {
-    "Title": "满手是泥",
-    "Condition": "随身带着 16 团粘土",
+    "Title": "抟土成器",
+    "Condition": "随身带着 32 团粘土",
     "Materials": [
       {
         "Shape": "game:shapes/item/resource/clayraw.json",
@@ -879,7 +879,7 @@
     ]
   },
   "bowl": {
-    "Title": "有口饭吃",
+    "Title": "总算能好好吃饭",
     "Condition": "获得陶碗坯或烧好的陶碗",
     "Materials": [
       {
@@ -967,8 +967,8 @@
     ]
   },
   "copper": {
-    "Title": "积少成铜",
-    "Condition": "随身带着 20 粒自然铜",
+    "Title": "积铜成器",
+    "Condition": "随身带着 40 粒自然铜",
     "Materials": [
       {
         "Shape": "game:shapes/item/ore/rich/nativecopper.json",
@@ -1011,7 +1011,7 @@
     ]
   },
   "pick": {
-    "Title": "敲开山门",
+    "Title": "凿山见铜",
     "Condition": "获得铜镐或铜镐头",
     "Materials": [
       {
@@ -1057,7 +1057,7 @@
     ]
   },
   "bronze": {
-    "Title": "青出于铜",
+    "Title": "青铜为证",
     "Condition": "获得青铜锭、青铜镐或青铜砧",
     "Materials": [
       {
@@ -1101,7 +1101,7 @@
     ]
   },
   "anvil": {
-    "Title": "落锤有声",
+    "Title": "百炼成器",
     "Condition": "放置一座砧",
     "Materials": [
       {
@@ -1191,7 +1191,7 @@
     ]
   },
   "steel": {
-    "Title": "炉火纯青",
+    "Title": "百炼成钢",
     "Condition": "获得钢锭",
     "Materials": [
       {
@@ -1282,7 +1282,7 @@
     ]
   },
   "visibleoresandminerals": {
-    "Title": "慧眼识矿",
+    "Title": "矿脉藏不住了",
     "Condition": "累计开采 20 块矿石",
     "Materials": [
       {
@@ -1328,7 +1328,7 @@
     ]
   },
   "meteor": {
-    "Title": "天外来客",
+    "Title": "星陨于野",
     "Condition": "获得陨铁锭或陨铁砧",
     "Materials": [
       {
@@ -1372,7 +1372,7 @@
     ]
   },
   "em": {
-    "Title": "粉身碎骨",
+    "Title": "石头碎成了学问",
     "Condition": "获得扩展物质的碎料或粉末",
     "Materials": [
       {
@@ -1416,7 +1416,7 @@
     ]
   },
   "immersivequicklimefork": {
-    "Title": "白得发烫",
+    "Title": "这灰烫手",
     "Condition": "获得生石灰或拱形炉箅",
     "Materials": [
       {
@@ -1461,7 +1461,7 @@
     ]
   },
   "stonequarryrepckfipil": {
-    "Title": "开山有道",
+    "Title": "山石开了口",
     "Condition": "获得采石楔、碎石锤或采石凿",
     "Materials": [
       {
@@ -1645,7 +1645,7 @@
     ]
   },
   "seeds": {
-    "Title": "四时有种",
+    "Title": "春种一粒",
     "Condition": "同时携带 4 种作物种子",
     "Materials": [
       {
@@ -1738,7 +1738,7 @@
     ]
   },
   "farm": {
-    "Title": "仓廪初实",
+    "Title": "粮仓渐满",
     "Condition": "随身带着 32 份谷物",
     "Materials": [
       {
@@ -1783,8 +1783,8 @@
     ]
   },
   "veg": {
-    "Title": "青黄相接",
-    "Condition": "同时携带 5 种蔬菜",
+    "Title": "五蔬成席",
+    "Condition": "同时携带 7 种蔬菜",
     "Materials": [
       {
         "Shape": "game:shapes/item/food/vegetable/carrot.json",
@@ -1831,8 +1831,8 @@
     ]
   },
   "fruit": {
-    "Title": "果然如此",
-    "Condition": "同时携带 6 种水果",
+    "Title": "水果呢？路上吃了",
+    "Condition": "同时携带 8 种水果",
     "Materials": [
       {
         "Shape": "game:shapes/item/food/fruit/redapple.json",
@@ -1876,8 +1876,8 @@
     ]
   },
   "flowers": {
-    "Title": "拈花一笑",
-    "Condition": "同时携带 8 种鲜花",
+    "Title": "花事正好",
+    "Condition": "同时携带 10 种鲜花",
     "Materials": [
       {
         "Shape": "game:shapes/block/plant/flower/lilyofthevalley.json",
@@ -1931,8 +1931,8 @@
     ]
   },
   "fungus": {
-    "Title": "林下拾珍",
-    "Condition": "同时携带 5 种蘑菇",
+    "Title": "这菌子认识我吗",
+    "Condition": "同时携带 8 种蘑菇",
     "Materials": [
       {
         "Shape": "game:shapes/item/food/mushroom/kingbolete.json",
@@ -2022,7 +2022,7 @@
     ]
   },
   "wax": {
-    "Title": "蜡炬成堆",
+    "Title": "蜜蜂发的年终奖",
     "Condition": "随身带着 32 块蜂蜡",
     "Materials": [
       {
@@ -2112,7 +2112,7 @@
     ]
   },
   "invfarming": {
-    "Title": "让地歇歇",
+    "Title": "让地歇一歇",
     "Condition": "站在休耕土上",
     "Materials": [
       {
@@ -2159,7 +2159,7 @@
     ]
   },
   "farmingrevamped": {
-    "Title": "五谷差一味",
+    "Title": "五谷丰登",
     "Condition": "同时携带 4 种谷物",
     "Materials": [
       {
@@ -2205,7 +2205,7 @@
     ]
   },
   "chinesefarming": {
-    "Title": "田家四宝",
+    "Title": "老农具真有巧思",
     "Condition": "获得曲辕犁、三脚耧、独轮车或扁担",
     "Materials": [
       {
@@ -2256,7 +2256,7 @@
     ]
   },
   "noria": {
-    "Title": "水往高处走",
+    "Title": "筒车引水",
     "Condition": "获得筒车或筒车部件",
     "Materials": [
       {
@@ -2286,7 +2286,7 @@
     ]
   },
   "thetruearchimedesscrew": {
-    "Title": "螺旋升天",
+    "Title": "借个螺旋，把水提上来",
     "Condition": "获得提水螺杆或槽段",
     "Materials": [
       {
@@ -2330,7 +2330,7 @@
     ]
   },
   "wildfarmingfork": {
-    "Title": "野味搬家",
+    "Title": "把野地请回家",
     "Condition": "获得野生种子或蘑菇基质",
     "Materials": [
       {
@@ -2377,7 +2377,7 @@
     ]
   },
   "flowerbeds": {
-    "Title": "一方春色",
+    "Title": "小院春深",
     "Condition": "获得园艺铲或花坛",
     "Materials": [
       {
@@ -2437,7 +2437,7 @@
     ]
   },
   "seasonalflowers": {
-    "Title": "花开有时",
+    "Title": "花开十二候",
     "Condition": "累计种下 12 株花",
     "Materials": [
       {
@@ -2547,7 +2547,7 @@
     ]
   },
   "quern": {
-    "Title": "石来运转",
+    "Title": "磨盘转起来",
     "Condition": "与手磨互动",
     "Materials": [
       {
@@ -2596,7 +2596,7 @@
     ]
   },
   "bread": {
-    "Title": "恰到好处",
+    "Title": "火候正好",
     "Condition": "获得火候正好的面包",
     "Materials": [
       {
@@ -2640,7 +2640,7 @@
     ]
   },
   "crock": {
-    "Title": "封存秋日",
+    "Title": "瓮中藏秋",
     "Condition": "获得陶罐或罐坯",
     "Materials": [
       {
@@ -2686,7 +2686,7 @@
     ]
   },
   "cheese": {
-    "Title": "有点年头",
+    "Title": "陈香自来",
     "Condition": "获得奶酪",
     "Materials": [
       {
@@ -2730,7 +2730,7 @@
     ]
   },
   "honey": {
-    "Title": "甜头不小",
+    "Title": "蜜脾别一路偷吃",
     "Condition": "随身带着 8 块蜜脾",
     "Materials": [
       {
@@ -2776,7 +2776,7 @@
     ]
   },
   "stonebakeoven": {
-    "Title": "石炉生香",
+    "Title": "石头炉子也飘香",
     "Condition": "获得石砌烤炉部件",
     "Materials": [
       {
@@ -2824,7 +2824,7 @@
     ]
   },
   "rusticcookery": {
-    "Title": "粗茶淡饭",
+    "Title": "这一桌，真不简单",
     "Condition": "获得乡野烹饪器具或食材",
     "Materials": [
       {
@@ -2870,7 +2870,7 @@
     ]
   },
   "ovensmoking": {
-    "Title": "烟火入味",
+    "Title": "烟火都入了味",
     "Condition": "获得熏肉或熏鱼",
     "Materials": [
       {
@@ -2915,7 +2915,7 @@
     ]
   },
   "foodshelves": {
-    "Title": "井井有条",
+    "Title": "这回总算摆整齐",
     "Condition": "摆下一件食品架模组的方块",
     "Materials": [
       {
@@ -2960,7 +2960,7 @@
     ]
   },
   "icecycle": {
-    "Title": "藏冰待夏",
+    "Title": "冬天藏一块给夏天",
     "Condition": "获得冰锯或冰锯条",
     "Materials": [
       {
@@ -3006,7 +3006,7 @@
     ]
   },
   "longtermfood": {
-    "Title": "不怕路长",
+    "Title": "路远，干粮够不够",
     "Condition": "获得肉糜饼、营养棒、面包干或腌肉包",
     "Materials": [
       {
@@ -3098,7 +3098,7 @@
     ]
   },
   "foragersgamble": {
-    "Title": "吃前先认字",
+    "Title": "菌可食否？",
     "Condition": "随身带着 3 份蘑菇",
     "Materials": [
       {
@@ -3188,7 +3188,7 @@
     ]
   },
   "tankardsandgoblets": {
-    "Title": "添副杯盏",
+    "Title": "碰一个，别摔杯",
     "Condition": "获得酒杯、酒壶或酒瓶",
     "Materials": [
       {
@@ -3215,7 +3215,7 @@
     ]
   },
   "brew": {
-    "Title": "且听发酵",
+    "Title": "曲水流觞",
     "Condition": "获得酒桶、发酵桶或窖藏瓶",
     "Materials": [
       {
@@ -3262,7 +3262,7 @@
     ]
   },
   "slowtox": {
-    "Title": "微醺正好",
+    "Title": "微醺不乱",
     "Condition": "身上出现醉意",
     "Materials": [
       {
@@ -3308,7 +3308,7 @@
     ]
   },
   "valley": {
-    "Title": "低处有风",
+    "Title": "谷风有信",
     "Condition": "来到海平面以下 25 格",
     "Materials": [
       {
@@ -3373,7 +3373,7 @@
     ]
   },
   "summit": {
-    "Title": "高处不胜寒",
+    "Title": "会当凌绝顶",
     "Condition": "登上海平面以上 50 格",
     "Materials": [
       {
@@ -3482,7 +3482,7 @@
     ]
   },
   "chinesecompass": {
-    "Title": "不问东西",
+    "Title": "司南有度",
     "Condition": "获得司南、罗盘或司南部件",
     "Materials": [
       {
@@ -3578,7 +3578,7 @@
     ]
   },
   "spyglassfork": {
-    "Title": "近在眼前",
+    "Title": "那不是一块石头",
     "Condition": "获得望远镜",
     "Materials": [
       {
@@ -3714,7 +3714,7 @@
     ]
   },
   "fastpackeddirtpaths": {
-    "Title": "脚底生风",
+    "Title": "这路走着挺稳",
     "Condition": "踏上夯土",
     "Materials": [
       {
@@ -3894,7 +3894,7 @@
     ]
   },
   "betterandimprovedweather2": {
-    "Title": "呵气成霜",
+    "Title": "鼻尖结霜了",
     "Condition": "置身零下的气温中",
     "Materials": [
       {
@@ -3941,7 +3941,7 @@
     ]
   },
   "dynamicseasonaltemperature": {
-    "Title": "暑气蒸人",
+    "Title": "今天热得像蒸笼",
     "Condition": "经历 30°C 以上的高温",
     "Materials": [
       {
@@ -3990,7 +3990,7 @@
     ]
   },
   "algernonsterrainsampler": {
-    "Title": "众山小",
+    "Title": "一览众山小",
     "Condition": "登上海平面以上 85 格",
     "Materials": [
       {
@@ -4055,7 +4055,7 @@
     ]
   },
   "ziplines": {
-    "Title": "一线之隔",
+    "Title": "一线天开",
     "Condition": "获得岩钉、攀爬绳、打结绳或绳桥",
     "Materials": [
       {
@@ -4101,7 +4101,7 @@
     ]
   },
   "shipwright": {
-    "Title": "扬帆远航",
+    "Title": "扬帆济海",
     "Condition": "获得造船模组的船桨、前帆、船具或号角",
     "Materials": [
       {
@@ -4145,7 +4145,7 @@
     ]
   },
   "walkableentities": {
-    "Title": "登船之前",
+    "Title": "这船能踩上去吗",
     "Condition": "将准星对准船或筏子",
     "Materials": [
       {
@@ -4214,7 +4214,7 @@
     ]
   },
   "carried": {
-    "Title": "搭把手",
+    "Title": "同舟共济",
     "Condition": "用 Carried 携带同伴或被同伴携带",
     "Materials": [
       {
@@ -4274,7 +4274,7 @@
     ]
   },
   "sheydermod": {
-    "Title": "披着晨光",
+    "Title": "太阳还没醒透",
     "Condition": "清晨 5 至 6 点站在高于海平面的地面上",
     "Materials": [
       {
@@ -4407,7 +4407,7 @@
     ]
   },
   "yttextendedrails": {
-    "Title": "四通八达",
+    "Title": "岔路通到哪儿",
     "Condition": "获得扩展铁轨包的交叉道或分岔",
     "Materials": [
       {
@@ -4435,7 +4435,7 @@
     ]
   },
   "railengine": {
-    "Title": "一肚子蒸汽",
+    "Title": "蒸汽腾云",
     "Condition": "获得一台蒸汽机",
     "Materials": [
       {
@@ -4467,7 +4467,7 @@
     ]
   },
   "railcart": {
-    "Title": "矿道小车",
+    "Title": "小车，跑起来",
     "Condition": "获得平板货车或牵引机车",
     "Materials": [
       {
@@ -4493,7 +4493,7 @@
     ]
   },
   "raillocomotive": {
-    "Title": "长鸣一声",
+    "Title": "长鸣破晓",
     "Condition": "获得标准轨机车",
     "Materials": [
       {
@@ -4522,7 +4522,7 @@
     ]
   },
   "railsignal": {
-    "Title": "红灯停",
+    "Title": "青灯有令",
     "Condition": "获得闭塞、连锁或单向信号",
     "Materials": [
       {
@@ -4555,7 +4555,7 @@
     ]
   },
   "railstation": {
-    "Title": "到站了",
+    "Title": "邮亭候客",
     "Condition": "获得车站标记",
     "Materials": [
       {
@@ -4607,7 +4607,7 @@
     ]
   },
   "railwagon": {
-    "Title": "客货两便",
+    "Title": "客货同舟",
     "Condition": "获得标准轨客车或货车车厢",
     "Materials": [
       {
@@ -4662,7 +4662,7 @@
     ]
   },
   "railtools": {
-    "Title": "环环相扣",
+    "Title": "牵一发，动全车",
     "Condition": "获得连接杆或铁路多功能工具",
     "Materials": [
       {
@@ -4709,7 +4709,7 @@
     ]
   },
   "conductor": {
-    "Title": "谁来查票",
+    "Title": "查票的是蝗虫",
     "Condition": "获得列车长帽或列车长蝗虫",
     "Materials": [
       {
@@ -4754,7 +4754,7 @@
     ]
   },
   "evilinteractionrangehack": {
-    "Title": "隔空招手",
+    "Title": "隔着几步打招呼",
     "Condition": "瞄准距离超过 3 格且不超过 10 格的实体",
     "Materials": [
       {
@@ -4799,7 +4799,7 @@
     ]
   },
   "yttenhancedinteractionfiltering": {
-    "Title": "认准车头",
+    "Title": "车头莫认错",
     "Condition": "将准星对准标准轨机车或牵引机车",
     "Materials": [
       {
@@ -4849,7 +4849,7 @@
     ]
   },
   "railpassenger": {
-    "Title": "靠窗的位子",
+    "Title": "窗外千重山",
     "Condition": "坐上标准轨客运车厢",
     "Materials": [
       {
@@ -4880,7 +4880,7 @@
     ]
   },
   "raildriver": {
-    "Title": "掌车人",
+    "Title": "今日我掌车",
     "Condition": "坐上标准轨机车的驾驶座",
     "Materials": [
       {
@@ -4936,7 +4936,7 @@
     ]
   },
   "spear": {
-    "Title": "一寸长",
+    "Title": "寸长寸险",
     "Condition": "获得长矛",
     "Materials": [
       {
@@ -4983,7 +4983,7 @@
     ]
   },
   "wolf": {
-    "Title": "谁在嚎叫",
+    "Title": "山中谁应声",
     "Condition": "击杀一头狼",
     "Materials": [
       {
@@ -5029,7 +5029,7 @@
     ]
   },
   "bear": {
-    "Title": "山大王",
+    "Title": "山君驾到",
     "Condition": "击杀一头熊",
     "Materials": [
       {
@@ -5075,7 +5075,7 @@
     ]
   },
   "creaturefootsteps": {
-    "Title": "耳听八方",
+    "Title": "草木皆有声",
     "Condition": "瞄准野兔、狐狸或鹿",
     "Materials": [
       {
@@ -5119,7 +5119,7 @@
     ]
   },
   "bloodtrail": {
-    "Title": "循血而行",
+    "Title": "循迹而往",
     "Condition": "猎获鹿、山羊、绵羊或猪",
     "Materials": [
       {
@@ -5165,7 +5165,7 @@
     ]
   },
   "progressivebleeding": {
-    "Title": "伤口还在流血",
+    "Title": "伤未止，莫近",
     "Condition": "瞄准正在持续流血的生物",
     "Materials": [
       {
@@ -5210,7 +5210,7 @@
     ]
   },
   "flocks": {
-    "Title": "雁过留声",
+    "Title": "雁字排云",
     "Condition": "瞄准群鸟模组的鸟",
     "Materials": [
       {
@@ -5254,7 +5254,7 @@
     ]
   },
   "eggs": {
-    "Title": "别放一个篮子",
+    "Title": "覆巢之下？",
     "Condition": "随身带着 32 枚蛋",
     "Materials": [
       {
@@ -5298,7 +5298,7 @@
     ]
   },
   "genelib": {
-    "Title": "小耳朵像谁",
+    "Title": "小小一双耳",
     "Condition": "瞄准幼鸡、幼猪、羊羔或幼兔",
     "Materials": [
       {
@@ -5388,7 +5388,7 @@
     ]
   },
   "butcheringseraphlevelingcompatibility": {
-    "Title": "物尽其用",
+    "Title": "案板上没边角料",
     "Condition": "带着合计 8 份内脏、肌腱或优质肉",
     "Materials": [
       {
@@ -5434,7 +5434,7 @@
     ]
   },
   "hideracks": {
-    "Title": "撑开了说",
+    "Title": "皮子得撑开晾",
     "Condition": "获得制革架",
     "Materials": [
       {
@@ -5480,7 +5480,7 @@
     ]
   },
   "catchlivestock": {
-    "Title": "相中这一只",
+    "Title": "相看两不厌",
     "Condition": "瞄准鸡、猪、绵羊或山羊",
     "Materials": [
       {
@@ -5524,7 +5524,7 @@
     ]
   },
   "equusferus": {
-    "Title": "备好鞍辔",
+    "Title": "鞍辔俱备",
     "Condition": "获得野马模组的马笼头或马鞍",
     "Materials": [
       {
@@ -5618,7 +5618,7 @@
     ]
   },
   "cartwrightscaravan": {
-    "Title": "大车小辆",
+    "Title": "车载半生家",
     "Condition": "获得商队车辆、雪橇或马车部件",
     "Materials": [
       {
@@ -5669,7 +5669,7 @@
     ]
   },
   "cartcarryonpatch": {
-    "Title": "滚桶上路",
+    "Title": "负重也从容",
     "Condition": "用搬运功能扛起木桶或木箱",
     "Materials": [
       {
@@ -5717,7 +5717,7 @@
     ]
   },
   "mountlogoutguard": {
-    "Title": "下马歇脚",
+    "Title": "先下马，歇一会",
     "Condition": "离开马或麋鹿的鞍座",
     "Materials": [
       {
@@ -5816,7 +5816,7 @@
     ]
   },
   "immersivewoodworking": {
-    "Title": "开板有方",
+    "Title": "顺木之纹",
     "Condition": "获得坑锯、锯木机部件、剥皮铲或锯架",
     "Materials": [
       {
@@ -5869,7 +5869,7 @@
     ]
   },
   "planks": {
-    "Title": "木已成板",
+    "Title": "木头终于成板",
     "Condition": "随身带着 64 块木板",
     "Materials": [
       {
@@ -5915,7 +5915,7 @@
     ]
   },
   "rkncrafting": {
-    "Title": "尚欠一锤",
+    "Title": "这件还差最后一锤",
     "Condition": "获得制作台或半成品",
     "Materials": [
       {
@@ -5961,7 +5961,7 @@
     ]
   },
   "spinningwheel": {
-    "Title": "牵丝引线",
+    "Title": "抽丝成缕",
     "Condition": "获得纺织器具、纤维或部件",
     "Materials": [
       {
@@ -6010,7 +6010,7 @@
     ]
   },
   "cottageindustry": {
-    "Title": "自家作坊",
+    "Title": "作坊也有机器了",
     "Condition": "获得家庭工业模组的物品或方块",
     "Materials": [
       {
@@ -6107,7 +6107,7 @@
     ]
   },
   "glazedpots": {
-    "Title": "釉里乾坤",
+    "Title": "釉色初成",
     "Condition": "获得花器釉料或上釉陶器",
     "Materials": [
       {
@@ -6152,7 +6152,7 @@
     ]
   },
   "bricklayers": {
-    "Title": "锦上添花",
+    "Title": "瓷光照眼",
     "Condition": "获得釉制品、瓷器或彩陶",
     "Materials": [
       {
@@ -6200,7 +6200,7 @@
     ]
   },
   "wind": {
-    "Title": "万事俱备",
+    "Title": "候风而作",
     "Condition": "获得风车转子",
     "Materials": [
       {
@@ -6226,7 +6226,7 @@
     ]
   },
   "waterwheel": {
-    "Title": "流水不腐",
+    "Title": "水转不息",
     "Condition": "放下一座水轮",
     "Materials": [
       {
@@ -6252,7 +6252,7 @@
     ]
   },
   "tandemwaterwheelfix": {
-    "Title": "好事成双",
+    "Title": "双轮并转",
     "Condition": "累计放置两座水轮",
     "Materials": [
       {
@@ -6394,7 +6394,7 @@
     ]
   },
   "tranqarrows": {
-    "Title": "睡个好觉",
+    "Title": "睡一觉再说",
     "Condition": "获得麻醉箭",
     "Materials": [
       {
@@ -6441,7 +6441,7 @@
     ]
   },
   "brickyard": {
-    "Title": "有模有样",
+    "Title": "一砖一瓦，先成形",
     "Condition": "获得砖场模具、泥坯或铺层",
     "Materials": [
       {
@@ -6486,7 +6486,7 @@
     ]
   },
   "easybuilding": {
-    "Title": "平地起高楼",
+    "Title": "平地起楼",
     "Condition": "累计放置 64 块圆石、石砖或木板方块",
     "Materials": [
       {
@@ -6530,7 +6530,7 @@
     ]
   },
   "survivalcomplements": {
-    "Title": "房梁有靠",
+    "Title": "抬头看看房梁",
     "Condition": "获得支撑链、屋梁或光面木门",
     "Materials": [
       {
@@ -6575,7 +6575,7 @@
     ]
   },
   "buildwright": {
-    "Title": "胸中有屋",
+    "Title": "胸中有丘壑",
     "Condition": "打开 Buildwright 蓝图界面",
     "Materials": [
       {
@@ -6664,7 +6664,7 @@
     ]
   },
   "collisionflowfields": {
-    "Title": "敞开大门",
+    "Title": "门开得真宽",
     "Condition": "放置一扇原版大型木门",
     "Materials": [
       {
@@ -6690,7 +6690,7 @@
     ]
   },
   "scaffolding": {
-    "Title": "步步登高",
+    "Title": "够得着那块了",
     "Condition": "获得脚手架",
     "Materials": [
       {
@@ -6716,7 +6716,7 @@
     ]
   },
   "vsroofing": {
-    "Title": "片瓦遮身",
+    "Title": "雨总算淋不到头了",
     "Condition": "铺下一片屋顶",
     "Materials": [
       {
@@ -6741,7 +6741,7 @@
     ]
   },
   "portcullis": {
-    "Title": "开关自如",
+    "Title": "城门启闭",
     "Condition": "获得吊闸、吊桥、城门或其部件",
     "Materials": [
       {
@@ -6767,7 +6767,7 @@
     ]
   },
   "chiseltools": {
-    "Title": "精雕细琢",
+    "Title": "鬼斧神工",
     "Condition": "获得雕刻工具模组的物品或方块",
     "Materials": [
       {
@@ -6812,7 +6812,7 @@
     ]
   },
   "cbr": {
-    "Title": "方寸之间",
+    "Title": "方寸见匠心",
     "Condition": "获得凿子或雕刻方块",
     "Materials": [
       {
@@ -6857,7 +6857,7 @@
     ]
   },
   "chiseledwallmounting": {
-    "Title": "墙上生辉",
+    "Title": "灯都挂上墙了",
     "Condition": "累计安放 16 支火把或提灯",
     "Materials": [
       {
@@ -6906,7 +6906,7 @@
     ]
   },
   "kevinsfurniture": {
-    "Title": "乔迁之喜",
+    "Title": "椅子终于不用自己做",
     "Condition": "获得凯文家具模组的物品",
     "Materials": [
       {
@@ -7097,7 +7097,7 @@
     ]
   },
   "purposefulstorage": {
-    "Title": "各归其位",
+    "Title": "各有各的地方",
     "Condition": "获得专用收纳架、展示件或储物柜",
     "Materials": [
       {
@@ -7142,7 +7142,7 @@
     ]
   },
   "storagetweaks": {
-    "Title": "家徒八箱",
+    "Title": "第九个柜子放什么",
     "Condition": "累计放置 8 只箱柜",
     "Materials": [
       {
@@ -7237,7 +7237,7 @@
     ]
   },
   "oillampsanywhere": {
-    "Title": "一灯如豆",
+    "Title": "墙角添盏油灯",
     "Condition": "放置一盏油灯",
     "Materials": [
       {
@@ -7358,7 +7358,7 @@
     ]
   },
   "realsmoke": {
-    "Title": "烟熏火燎",
+    "Title": "烟飘到眼前了",
     "Condition": "让真实烟雾飘到眼前",
     "Materials": [
       {
@@ -7402,7 +7402,7 @@
     ]
   },
   "realsmokeqppatch": {
-    "Title": "烟有去处",
+    "Title": "烟囱终于有路",
     "Condition": "获得雕刻烟囱、火坑、锻炉或烤炉",
     "Materials": [
       {
@@ -7447,7 +7447,7 @@
     ]
   },
   "herbalinfusions": {
-    "Title": "粗茶也香",
+    "Title": "茶还得再泡一会",
     "Condition": "获得陶茶壶、茶饼、干叶或浸泡器",
     "Materials": [
       {
@@ -7494,7 +7494,7 @@
     ]
   },
   "herbalmedicinals": {
-    "Title": "药杵声声",
+    "Title": "药香入盏",
     "Condition": "获得研钵、药剂台或小药瓶",
     "Materials": [
       {
@@ -7541,7 +7541,7 @@
     ]
   },
   "herbalsmokeables": {
-    "Title": "一缕青烟",
+    "Title": "一缕青烟，满屋都知道",
     "Condition": "获得香具、熏炉或烟斗",
     "Materials": [
       {
@@ -7550,8 +7550,8 @@
           "metal": "game:textures/block/metal/plate/copper.png"
         },
         "View": [
-          152,
-          24,
+          25,
+          20,
           0
         ],
         "Layout": [
@@ -7571,9 +7571,9 @@
           "wood": "game:textures/block/wood/planks/oak1.png"
         },
         "View": [
-          152,
-          24,
-          0
+          15,
+          55,
+          -30
         ],
         "Layout": [
           34,
@@ -7636,7 +7636,7 @@
     ]
   },
   "filter": {
-    "Title": "清清白白",
+    "Title": "这碗水清了",
     "Condition": "获得滤水罐或水处理装置",
     "Materials": [
       {
@@ -7662,7 +7662,7 @@
     ]
   },
   "bath": {
-    "Title": "洗尽风尘",
+    "Title": "濯尽风尘",
     "Condition": "获得浴缸或铜浴缸部件",
     "Materials": [
       {
@@ -7687,7 +7687,7 @@
     ]
   },
   "pyrogenesiscontinued": {
-    "Title": "星火留炭",
+    "Title": "火灭了，炭还在",
     "Condition": "随身带着 32 块木炭",
     "Materials": [
       {
@@ -7733,7 +7733,7 @@
     ]
   },
   "ashes": {
-    "Title": "灰头土脸",
+    "Title": "灰也能派上用场",
     "Condition": "获得植物残渣或草木灰",
     "Materials": [
       {
@@ -7779,7 +7779,7 @@
     ]
   },
   "soapandlyecontinued": {
-    "Title": "一皂解千愁",
+    "Title": "一皂涤尘",
     "Condition": "获得一块肥皂",
     "Materials": [
       {
@@ -7827,7 +7827,7 @@
     ]
   },
   "carryon": {
-    "Title": "扛着就走",
+    "Title": "扛起来就走",
     "Condition": "用搬运功能抱起或背起物品",
     "Materials": [
       {
@@ -7873,7 +7873,7 @@
     ]
   },
   "carryonlib": {
-    "Title": "背井离乡",
+    "Title": "背上这点家当",
     "Condition": "用搬运功能把物品背在背上",
     "Materials": [
       {
@@ -7938,7 +7938,7 @@
     ]
   },
   "vsscpmod": {
-    "Title": "车到山前",
+    "Title": "车到山前再说",
     "Condition": "获得文明补丁的车辕",
     "Materials": [
       {
@@ -7985,7 +7985,7 @@
     ]
   },
   "crawlanddive": {
-    "Title": "能屈能伸",
+    "Title": "低一点，再低一点",
     "Condition": "进入匍匐状态",
     "Materials": [
       {
@@ -8124,7 +8124,7 @@
     ]
   },
   "seraphstatushud": {
-    "Title": "有备无患",
+    "Title": "药包总算没白带",
     "Condition": "带着合计 4 份药膏敷料或绷带",
     "Materials": [
       {
@@ -8328,7 +8328,7 @@
     ]
   },
   "commercially": {
-    "Title": "铺面初成",
+    "Title": "摊子刚支起来",
     "Condition": "累计放置 3 个桶或板条箱",
     "Materials": [
       {
@@ -8375,7 +8375,7 @@
     ]
   },
   "vinconomy": {
-    "Title": "开张大吉",
+    "Title": "开张有喜",
     "Condition": "获得商店器具、账本或摊位",
     "Materials": [
       {
@@ -8468,7 +8468,7 @@
     ]
   },
   "envelopes": {
-    "Title": "见字如面",
+    "Title": "尺素传情",
     "Condition": "获得信封、包裹或封缄用品",
     "Materials": [
       {
@@ -8526,7 +8526,7 @@
         },
         "View": [
           25,
-          8,
+          14,
           0
         ],
         "Layout": [
@@ -8561,7 +8561,7 @@
     ]
   },
   "vscngroundworks": {
-    "Title": "脚踏实地",
+    "Title": "踩稳了再走",
     "Condition": "踏上石径或木道",
     "Materials": [
       {
@@ -8605,7 +8605,7 @@
     ]
   },
   "vsscsmod": {
-    "Title": "舆图初绘",
+    "Title": "地图上有了村子",
     "Condition": "获得文明模拟的空白地图、挂图或文明核心",
     "Materials": [
       {
@@ -8652,7 +8652,7 @@
     ]
   },
   "simplevoicechat": {
-    "Title": "隔墙有耳",
+    "Title": "隔墙有人回话",
     "Condition": "与另一名玩家相距不足 6 格",
     "Materials": [
       {
@@ -8696,7 +8696,7 @@
     ]
   },
   "vsinstrumentsredux": {
-    "Title": "知音难觅",
+    "Title": "此曲故乡来",
     "Condition": "获得二胡、长笛、乐谱或留声机物件",
     "Materials": [
       {
@@ -8748,7 +8748,7 @@
     ]
   },
   "vsinstrumentsreduxexpansionc": {
-    "Title": "八音齐鸣",
+    "Title": "这屋里快凑成乐队了",
     "Condition": "获得扩展包的座式乐器、陶笛、班卓琴或手风琴",
     "Materials": [
       {
@@ -8841,7 +8841,7 @@
     ]
   },
   "launchergoauth": {
-    "Title": "又见炊烟",
+    "Title": "炊烟还认得我",
     "Condition": "第二次进入这个世界",
     "Materials": [
       {
@@ -8890,7 +8890,7 @@
     ]
   },
   "serverbridge": {
-    "Title": "常来常往",
+    "Title": "这门槛都踩熟了",
     "Condition": "累计进入这个世界 5 次",
     "Materials": [
       {
@@ -8936,7 +8936,7 @@
     ]
   },
   "precisepickedup": {
-    "Title": "粒粒归仓",
+    "Title": "小东西也得捡干净",
     "Condition": "随身带着 64 粒矿粒",
     "Materials": [
       {
@@ -9028,7 +9028,7 @@
     ]
   },
   "seraphguide": {
-    "Title": "先看自己",
+    "Title": "先认认自己",
     "Condition": "打开角色界面",
     "Materials": [
       {
@@ -9072,7 +9072,7 @@
     ]
   },
   "seraphguidepackage": {
-    "Title": "学以致用",
+    "Title": "看明白再抡",
     "Condition": "手持一件工具时打开生存手册",
     "Materials": [
       {
@@ -9118,7 +9118,7 @@
   },
   "bones": {
     "Title": "旧土藏珍",
-    "Condition": "挖开骨土",
+    "Condition": "累计挖开 10 块骨土",
     "Materials": [
       {
         "Shape": "game:shapes/item/clutter/skull/humanoid.json",
@@ -9234,7 +9234,7 @@
     ]
   },
   "drifter": {
-    "Title": "夜里别敲门",
+    "Title": "夜半莫叩门",
     "Condition": "击杀一只流浪者",
     "Materials": [
       {
@@ -9463,7 +9463,7 @@
     ]
   },
   "komet": {
-    "Title": "一路畅行",
+    "Title": "长路有尽时",
     "Condition": "累计徒步 5000 格",
     "Materials": [
       {
@@ -9509,7 +9509,7 @@
     ]
   },
   "vscnlangpack": {
-    "Title": "乡音入耳",
+    "Title": "原来这就是乡音",
     "Condition": "使用简体中文翻开成就树",
     "Materials": [
       {
@@ -9554,7 +9554,7 @@
     ]
   },
   "pinyinsearch": {
-    "Title": "字音相投",
+    "Title": "这字我会念",
     "Condition": "分 3 次打开生存手册",
     "Materials": [
       {
@@ -9599,7 +9599,7 @@
     ]
   },
   "chineselinebreak": {
-    "Title": "断句有方",
+    "Title": "这句该在这儿停",
     "Condition": "查看 5 次成就卡片详情",
     "Materials": [
       {
@@ -9645,7 +9645,7 @@
     ]
   },
   "fontsettings": {
-    "Title": "字斟句酌",
+    "Title": "字得一个个看",
     "Condition": "查看 10 次成就卡片详情",
     "Materials": [
       {
@@ -9692,7 +9692,7 @@
     ]
   },
   "extrainfo": {
-    "Title": "火眼金睛",
+    "Title": "这石头有点来头",
     "Condition": "瞄准一块矿石",
     "Materials": [
       {
@@ -9737,7 +9737,7 @@
     ]
   },
   "betterentityinteraction": {
-    "Title": "近看分明",
+    "Title": "走近了再看清",
     "Condition": "近距离瞄准一只动物",
     "Materials": [
       {
@@ -9782,7 +9782,7 @@
     ]
   },
   "unbindhotkeys": {
-    "Title": "另辟蹊径",
+    "Title": "换个顺手的键",
     "Condition": "用改绑后的按键打开成就树",
     "Materials": [
       {
@@ -9826,7 +9826,7 @@
     ]
   },
   "vsimgui": {
-    "Title": "翻来覆去",
+    "Title": "再翻一页看看",
     "Condition": "滚动浏览成就列表 6 次",
     "Materials": [
       {
@@ -9871,7 +9871,7 @@
     ]
   },
   "jsonpatcheslib": {
-    "Title": "缀页成册",
+    "Title": "一页一页，快成册了",
     "Condition": "在当前启用的成就中达成 30 项",
     "Materials": [
       {
@@ -9916,7 +9916,7 @@
     ]
   },
   "vssttmod": {
-    "Title": "百工图谱",
+    "Title": "枝杈底下还有枝杈",
     "Condition": "打开炽天使科技树",
     "Materials": [
       {
@@ -10007,7 +10007,7 @@
     ]
   },
   "vscnlangpackupdater": {
-    "Title": "咬文嚼字",
+    "Title": "这词还真得查查",
     "Condition": "用汉字在成就列表中搜到匹配项",
     "Materials": [
       {
@@ -10172,6 +10172,739 @@
           15,
           63,
           5
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "bonewalk": {
+    "Title": "原来脚下是骨土",
+    "Condition": "踏上骨土",
+    "Materials": [
+      {
+        "Shape": "game:shapes/item/clutter/skull/humanoid.json",
+        "Textures": {
+          "human": "game:textures/block/creature/bone/human.png",
+          "human-inside": "game:textures/block/creature/bone/human-inside.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/tool/hammer.json",
+        "Textures": {
+          "metal": "game:textures/block/metal/ingot/iron.png",
+          "wood": "game:textures/item/tool/handle.png"
+        },
+        "View": [
+          175,
+          84,
+          -41
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "lorepages": {
+    "Title": "残卷成册",
+    "Condition": "发现 5 段原版传说",
+    "Materials": [
+      {
+        "Shape": "game:shapes/item/lore/scroll.json",
+        "Textures": {
+          "lore-marked": "game:textures/item/lore/lore-marked.png",
+          "scrolls-rotten": "game:textures/item/lore/scrolls-rotten.png"
+        },
+        "View": [
+          20,
+          53,
+          -25
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/lore/book.json",
+        "Textures": {
+          "book": "game:textures/item/lore/book.png"
+        },
+        "View": [
+          25,
+          48,
+          -12
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/utility/map.json",
+        "Textures": {
+          "utility-map": "game:textures/item/utility/map.png"
+        },
+        "View": [
+          -26,
+          58,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "lorekeeper": {
+    "Title": "故纸有声",
+    "Condition": "发现 10 段原版传说",
+    "Materials": [
+      {
+        "Shape": "game:shapes/item/lore/book.json",
+        "Textures": {
+          "book": "game:textures/item/lore/book.png"
+        },
+        "View": [
+          25,
+          48,
+          -12
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/clutter/hourglass.json",
+        "Textures": {
+          "brass": "game:textures/block/metal/ingot/brass.png",
+          "fire-blue": "game:textures/block/fire-blue.png",
+          "purpleheart": "game:textures/block/wood/debarked/purpleheart.png",
+          "quartz": "game:textures/block/glass/quartz.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/gear-rusty.json",
+        "Textures": {
+          "rusty-iron": "game:textures/block/metal/tarnished/rusty-iron.png"
+        },
+        "View": [
+          20,
+          72,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "powderhorn": {
+    "Title": "火药带足了吗",
+    "Condition": "备齐 8 份火药或火药角",
+    "Materials": [
+      {
+        "Shape": "gunsofhistory:shapes/item/powderhorn-horn.json",
+        "Textures": {
+          "mountain-adult": "game:textures/entity/animal/mammal/hooved/goat/mountain-adult.png",
+          "oak": "game:textures/block/wood/debarked/oak.png"
+        },
+        "View": [
+          25,
+          40,
+          -15
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/tool/spear/stone.json",
+        "Textures": {
+          "handle": "game:textures/item/tool/handle.png",
+          "stone": "game:textures/block/stone/flint.png",
+          "string": "game:textures/item/resource/string.png"
+        },
+        "View": [
+          15,
+          76,
+          -40
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "handcannon": {
+    "Title": "袖里惊雷",
+    "Condition": "获得手炮或火枪",
+    "Materials": [
+      {
+        "Shape": "gunsofhistory:shapes/item/handcannon.json",
+        "Textures": {
+          "pole": "game:textures/block/wood/debarked/oak.png",
+          "tube": "game:textures/block/metal/plate/iron.png"
+        },
+        "View": [
+          20,
+          35,
+          -25
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/tool/firestarter.json",
+        "Textures": {
+          "normal-top": "game:textures/block/hay/normal-top.png",
+          "oak": "game:textures/block/wood/debarked/oak.png",
+          "singlehay2": "game:textures/block/wood/trough/large/singlehay2.png"
+        },
+        "View": [
+          35,
+          68,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "gunsmith": {
+    "Title": "铳管、火药，还差什么",
+    "Condition": "备齐 4 份火器零件",
+    "Materials": [
+      {
+        "Shape": "gunsofhistory:shapes/item/handcannontube.json",
+        "Textures": {
+          "tube": "game:textures/block/metal/plate/iron.png"
+        },
+        "View": [
+          20,
+          60,
+          -30
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "gunsofhistory:shapes/item/firelance-binding.json",
+        "Textures": {
+          "binding": "game:textures/item/resource/string.png"
+        },
+        "View": [
+          20,
+          55,
+          -25
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "herbalbench": {
+    "Title": "药香从这张桌上来",
+    "Condition": "备好一张药剂工作台",
+    "Materials": [
+      {
+        "Shape": "herbalmedicinals:shapes/block/apothecarybench.json",
+        "Textures": {
+          "jar0": "herbalmedicinals:textures/block/clay.png",
+          "jar1": "herbalmedicinals:textures/block/glass.png",
+          "jar2": "herbalmedicinals:textures/block/laudanum.png",
+          "wood": "game:textures/block/wood/planks/oak1.png"
+        },
+        "View": [
+          18,
+          22,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/tool/hammer.json",
+        "Textures": {
+          "metal": "game:textures/block/metal/ingot/iron.png",
+          "wood": "game:textures/item/tool/handle.png"
+        },
+        "View": [
+          175,
+          84,
+          -41
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "herbalremedy": {
+    "Title": "一剂安神",
+    "Condition": "备下 3 份草药制剂",
+    "Materials": [
+      {
+        "Shape": "herbalmedicinals:shapes/item/poppytea.json",
+        "Textures": {
+          "clay": "herbalmedicinals:textures/block/clay.png",
+          "liquid": "herbalmedicinals:textures/block/poppytea.png"
+        },
+        "View": [
+          25,
+          55,
+          -15
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "herbalmedicinals:shapes/item/opiumpill.json",
+        "Textures": {
+          "pill": "herbalmedicinals:textures/block/pill.png"
+        },
+        "View": [
+          25,
+          55,
+          -15
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "incense": {
+    "Title": "炉香袅袅",
+    "Condition": "备下熏香与香具",
+    "Materials": [
+      {
+        "Shape": "herbalsmokeables:shapes/block/incensestand.json",
+        "Textures": {
+          "stone": "game:textures/block/stone/rock/granite1.png",
+          "wood": "game:textures/block/wood/planks/oak1.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "herbalsmokeables:shapes/item/incensestick.json",
+        "Textures": {
+          "flower": "herbalsmokeables:textures/block/paper.png",
+          "leaf": "herbalsmokeables:textures/block/chew.png",
+          "wood": "game:textures/block/wood/planks/oak1.png"
+        },
+        "View": [
+          15,
+          55,
+          -30
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "canvas": {
+    "Title": "落笔成景",
+    "Condition": "备好画布与大画布",
+    "Materials": [
+      {
+        "Shape": "vintagecanvas:shapes/block/canvas-landscape.json",
+        "Textures": {
+          "canvasback": "vintagecanvas:textures/block/canvasback.png",
+          "painting": "vintagecanvas:textures/block/canvas.png"
+        },
+        "View": [
+          25,
+          20,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "vintagecanvas:shapes/block/easel-landscape.json",
+        "Textures": {
+          "canvasback": "vintagecanvas:textures/block/canvasback.png",
+          "painting": "vintagecanvas:textures/block/canvas.png",
+          "wood": "game:textures/block/wood/debarked/oak.png"
+        },
+        "View": [
+          25,
+          18,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "pigments": {
+    "Title": "颜色还差一笔",
+    "Condition": "备齐 8 份颜料或色料",
+    "Materials": [
+      {
+        "Shape": "vintagecanvas:shapes/item/brush-medium.json",
+        "Textures": {
+          "bristles": "game:textures/block/hay/bamboo-side.png",
+          "metal": "game:textures/block/metal/ingot/iron.png",
+          "painting": "game:textures/block/hay/bamboo-side.png",
+          "wood": "game:textures/block/wood/debarked/oak.png"
+        },
+        "View": [
+          152,
+          24,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/tool/inkandquill.json",
+        "Textures": {
+          "bituminous": "game:textures/block/coal/bituminous.png",
+          "brass": "game:textures/block/metal/ingot/silver.png",
+          "feather": "game:textures/item/tool/feather.png",
+          "quartz": "game:textures/block/glass/quartz.png"
+        },
+        "View": [
+          25,
+          55,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "gallery": {
+    "Title": "开卷见山",
+    "Condition": "备好画架或壁画材料",
+    "Materials": [
+      {
+        "Shape": "vintagecanvas:shapes/block/easel-portrait.json",
+        "Textures": {
+          "canvasback": "vintagecanvas:textures/block/canvasback.png",
+          "painting": "vintagecanvas:textures/block/canvas.png",
+          "wood": "game:textures/block/wood/planks/oak1.png"
+        },
+        "View": [
+          25,
+          14,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "game:shapes/item/lore/scroll.json",
+        "Textures": {
+          "lore-marked": "game:textures/item/lore/lore-marked.png",
+          "scrolls-rotten": "game:textures/item/lore/scrolls-rotten.png"
+        },
+        "View": [
+          20,
+          53,
+          -25
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "shop": {
+    "Title": "柜上有货",
+    "Condition": "备好 3 件商铺器具",
+    "Materials": [
+      {
+        "Shape": "vinconomy:shapes/block/register.json",
+        "Textures": {
+          "primary": "game:textures/block/metal/plate/steel.png",
+          "secondary": "game:textures/block/wood/crate/oak-inside.png"
+        },
+        "View": [
+          35,
+          20,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "vinconomy:shapes/block/shelf.json",
+        "Textures": {
+          "primary": "game:textures/block/wood/planks/oak1.png"
+        },
+        "View": [
+          18,
+          16,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "ledger": {
+    "Title": "账本翻到新页",
+    "Condition": "获得账簿或商品目录",
+    "Materials": [
+      {
+        "Shape": "game:shapes/item/lore/book.json",
+        "Textures": {
+          "book": "game:textures/item/lore/book.png"
+        },
+        "View": [
+          25,
+          48,
+          -12
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "vinconomy:shapes/block/jobboard.json",
+        "Textures": {
+          "aged": "game:textures/block/wood/bark/aged.png",
+          "bottom": "game:textures/block/wood/workbench/bottom.png"
+        },
+        "View": [
+          18,
+          18,
+          0
+        ],
+        "Layout": [
+          34,
+          34,
+          22
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      }
+    ]
+  },
+  "trade": {
+    "Title": "童叟无欺",
+    "Condition": "备下 8 张票券或抽奖球",
+    "Materials": [
+      {
+        "Shape": "vinconomy:shapes/block/trademat.json",
+        "Textures": {
+          "primary": "game:textures/block/cloth/linen/white.png"
+        },
+        "View": [
+          20,
+          20,
+          0
+        ],
+        "Layout": [
+          21,
+          22,
+          38
+        ],
+        "Pose": null,
+        "RedrawnContour": null,
+        "FoliageTint": null
+      },
+      {
+        "Shape": "vinconomy:shapes/item/gachaball.json",
+        "Textures": {
+          "quartz": "game:textures/block/glass/quartz.png",
+          "redwood1": "game:textures/block/wood/planks/redwood1.png"
+        },
+        "View": [
+          25,
+          45,
+          -10
         ],
         "Layout": [
           34,

@@ -1,5 +1,23 @@
 # 更新日志 / Changelog
 
+## 26.12.6 — 2026-12-26
+
+**中文**
+
+- 修复打开成就窗口时搜索框自动获得焦点的问题。
+- 在原版风格的成就窗口左侧加入跨世界生存统计，记录生存时长、放置与挖掘方块、交互、击败生物、骑乘、死亡、徒步和游泳数据。创造模式不计入。
+- 成就目录扩展至 13 章、80 个分支、240 项，覆盖原版内容和第一轮测试整合包玩法。每项成就都有独立图标。
+- 调整部分成就条件，避免要求随身携带多件工具或在稀少地点大量采集。优化弹出频率，并丰富整合包挑战。
+- 成就名称和趣味文本兼顾诗词意象、传统典故、剧情氛围、问句与口语调侃。
+
+**English**
+
+- Fixed the search field receiving focus as soon as the achievement window opens.
+- Added cross-world survival statistics for survival time, blocks placed and broken, interactions, creatures defeated, rides, deaths, walking and swimming. Creative mode is excluded.
+- Expanded the catalog to 13 chapters, 80 branches and 240 achievements covering the base game and first test pack. Every achievement has a unique illustration.
+- Adjusted requirements to avoid demanding multiple carried tools or large amounts of rare terrain resources. Reduced bursts of early unlocks and expanded pack-specific challenges.
+- Achievement titles and flavor text balance Chinese poetic imagery, traditional references, lore, questions and conversational humor.
+
 ## 26.12.5 — 2026-12-26
 
 **中文**

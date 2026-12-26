@@ -11,10 +11,13 @@ public sealed class AchievementServer : ModSystem
     {
         public readonly IServerPlayer Player = player;
         public readonly Progress Book = progress;
+        public LifetimeStats Stats = new();
+        public bool StatsDirty;
         public readonly Dictionary<string, int> Items = [];
         public EntityPos? Last;
         public double Walk, Swim;
         public bool Dirty = true;
+        public double SurvivalSeconds;
     }
     private readonly Dictionary<string, Session> sessions = [];
     private readonly HashSet<string> ready = [];
@@ -23,11 +26,15 @@ public sealed class AchievementServer : ModSystem
     private long tick;
     private int cycle;
     private bool smokeWarning;
+    private Dictionary<string, LifetimeStats> lifetime = [];
 
     public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
     public override void StartServerSide(ICoreServerAPI server)
     {
         api = server;
+        lifetime = api.LoadModConfig<Dictionary<string, LifetimeStats>>("vssamod-lifetime-stats.json") ?? [];
+        foreach (var entry in lifetime.Values)
+            if (entry.Values.Length != LifetimeStats.Count) entry.Values = new int[LifetimeStats.Count];
         channel = api.Network.RegisterChannel("vssamod").RegisterMessageType<Activity>()
             .RegisterMessageType<Snapshot>().SetMessageHandler<Activity>(Receive);
         api.Event.PlayerReady += Ready;
@@ -57,6 +64,8 @@ public sealed class AchievementServer : ModSystem
                 var data = Journal.Read(p.GetModdata(Key));
                 var book = new Progress(data, Catalog.All.Where(n => n.Enabled(api.ModLoader.IsModEnabled, mods.Contains, lore)));
                 sessions.Add(p.PlayerUID, session = new(p, book));
+                if (lifetime.TryGetValue(p.PlayerUID, out var stats)) session.Stats = stats;
+                else lifetime[p.PlayerUID] = session.Stats;
                 book.Signal("visit", ++data.Visits);
                 ScanInventory(session, true);
                 if (data.Visits > 1 && session.Items.Keys.Any(x => x.StartsWith("game:bread-"))) book.Signal("returnfood");
@@ -84,16 +93,17 @@ public sealed class AchievementServer : ModSystem
     private void Sync(Session s, bool full = false)
     {
         var b = s.Book;
-        if (!full && b.Changed.Count == 0) return;
+        if (!full && b.Changed.Count == 0 && !s.StatsDirty) return;
         if (b.Awards.Count > 0) b.Milestones();
         IEnumerable<Node> nodes = full ? b.Active : b.Changed.Select(i => Catalog.All[i]);
         int[] values = nodes.SelectMany(n => new[] { n.Index, b.Value(n) }).ToArray();
         channel.SendPacket(new Snapshot
         {
-            Initial = full, Values = values, Awards = b.Awards.Select(n => n.Index).ToArray()
+            Initial = full, Values = values, Awards = b.Awards.Select(n => n.Index).ToArray(), Stats = s.Stats.Values
         }, s.Player);
         s.Dirty = true;
         if (full || b.Awards.Count > 0) Save(s);
+        s.StatsDirty = false;
         b.Changed.Clear();
         b.Awards.Clear();
     }
@@ -106,13 +116,22 @@ public sealed class AchievementServer : ModSystem
     private void WorldSave()
     {
         foreach (var s in sessions.Values) { s.Book.Signal("save"); Save(s); }
+        SaveLifetime();
     }
     private void Leave(IServerPlayer p)
     {
         ready.Remove(p.PlayerUID);
         if (sessions.Remove(p.PlayerUID, out var s)) Save(s);
+        SaveLifetime();
     }
     private Progress? Book(IServerPlayer? p) => p == null ? null : sessions.GetValueOrDefault(p.PlayerUID)?.Book;
+    private void Record(IServerPlayer? player, int stat, int amount = 1)
+    {
+        if (player == null || player.WorldData.CurrentGameMode != EnumGameMode.Survival ||
+            !sessions.TryGetValue(player.PlayerUID, out var session)) return;
+        session.StatsDirty |= session.Stats.Add(stat, amount);
+    }
+    private void SaveLifetime() => api.StoreModConfig(lifetime, "vssamod-lifetime-stats.json");
     private void Respawn(IServerPlayer p)
     {
         if (sessions.TryGetValue(p.PlayerUID, out var s)) { s.Last = null; s.Book.Signal("respawn"); }
@@ -121,25 +140,26 @@ public sealed class AchievementServer : ModSystem
     {
         var code = api.World.BlockAccessor.GetBlock(sel.Position)?.Code;
         if (code == null || code.Path == "air") code = stack?.Collectible?.Code;
-        if (code != null) Book(p)?.Event("place", code.ToString());
+        if (code != null) { Book(p)?.Event("place", code.ToString()); Record(p, 1); }
     }
     private void Break(IServerPlayer p, int oldId, BlockSelection sel)
     {
-        if (api.World.GetBlock(oldId)?.Code is { } code) Book(p)?.Event("break", code.ToString());
+        if (api.World.GetBlock(oldId)?.Code is { } code) { Book(p)?.Event("break", code.ToString()); Record(p, 2); }
     }
     private void Use(IServerPlayer p, BlockSelection sel)
     {
-        if (api.World.BlockAccessor.GetBlock(sel.Position)?.Code is { } code) Book(p)?.Event("use", code.ToString());
+        if (api.World.BlockAccessor.GetBlock(sel.Position)?.Code is { } code) { Book(p)?.Event("use", code.ToString()); Record(p, 3); }
     }
     private void Death(Entity entity, DamageSource source)
     {
+        if (entity is EntityPlayer victim) Record(victim.Player as IServerPlayer, 6);
         if (source?.GetCauseEntity() is EntityPlayer killer && entity.Code != null)
-            Book(killer.Player as IServerPlayer)?.Event("kill", entity.Code.ToString());
+        { Book(killer.Player as IServerPlayer)?.Event("kill", entity.Code.ToString()); Record(killer.Player as IServerPlayer, 4); }
     }
     private void Mount(EntityAgent rider, IMountableSeat seat)
     {
         if (rider is EntityPlayer e && seat?.MountSupplier?.OnEntity?.Code is { } code)
-            Book(e.Player as IServerPlayer)?.Event("ride", code.ToString());
+        { Book(e.Player as IServerPlayer)?.Event("ride", code.ToString()); Record(e.Player as IServerPlayer, 5); }
     }
     private void Dismount(EntityAgent rider, IMountableSeat seat)
     {
@@ -171,6 +191,12 @@ public sealed class AchievementServer : ModSystem
         foreach (var s in sessions.Values)
         {
             if (s.Player.Entity is not { } e) continue;
+            if (s.Player.WorldData.CurrentGameMode == EnumGameMode.Survival)
+            {
+                s.SurvivalSeconds += dt / 1000.0;
+                int wholeSeconds = (int)s.SurvivalSeconds;
+                if (wholeSeconds > 0) { s.SurvivalSeconds -= wholeSeconds; Record(s.Player, 0, wholeSeconds); }
+            }
             if (e.Alive)
             {
                 Observe(s, e);
@@ -180,6 +206,7 @@ public sealed class AchievementServer : ModSystem
             Sync(s);
             if (cycle % 20 == 0) Save(s);
         }
+        if (cycle % 20 == 0) SaveLifetime();
     }
     private void Observe(Session s, EntityPlayer e)
     {
@@ -195,8 +222,8 @@ public sealed class AchievementServer : ModSystem
                 {
                     if (e.Swimming) s.Swim += distance;
                     else if (e.OnGround) s.Walk += distance;
-                    if (s.Walk >= 1) { b.Signal("walk", (int)s.Walk); s.Walk %= 1; }
-                    if (s.Swim >= 1) { b.Signal("swim", (int)s.Swim); s.Swim %= 1; }
+                    if (s.Walk >= 1) { int walked = (int)s.Walk; b.Signal("walk", walked); Record(s.Player, 7, walked); s.Walk %= 1; }
+                    if (s.Swim >= 1) { int swum = (int)s.Swim; b.Signal("swim", swum); Record(s.Player, 8, swum); s.Swim %= 1; }
                 }
             }
             s.Last = pos.Copy();

@@ -70,6 +70,11 @@ public sealed class AchievementClient : ModSystem
         }
         for (int i = 0; i + 1 < packet.Values.Length; i += 2)
             values[packet.Values[i]] = packet.Values[i + 1];
+        if (packet.Stats.Length == LifetimeStats.Count)
+        {
+            dialog ??= new TreeDialog(api, values, Report);
+            dialog.SetStatistics(packet.Stats);
+        }
         dialog?.Refresh();
         if (AchievementChat.Links(packet.Awards) is { } links)
         {

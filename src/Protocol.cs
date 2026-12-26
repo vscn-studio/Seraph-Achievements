@@ -19,5 +19,20 @@ public sealed class Snapshot
     [ProtoMember(2)] public int[] Values { get; set; } = [];
     // Only fresh unlocks, including ones earned during the initial inventory scan.
     [ProtoMember(3)] public int[] Awards { get; set; } = [];
+    [ProtoMember(4)] public int[] Stats { get; set; } = [];
+}
+
+internal sealed class LifetimeStats
+{
+    public const int Count = 9;
+    public int[] Values { get; set; } = new int[Count];
+    public bool Add(int index, int amount = 1)
+    {
+        if (amount <= 0 || index < 0 || index >= Count) return false;
+        int next = (int)Math.Min(int.MaxValue, (long)Values[index] + amount);
+        if (next == Values[index]) return false;
+        Values[index] = next;
+        return true;
+    }
 }
 

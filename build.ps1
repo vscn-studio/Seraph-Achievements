@@ -34,7 +34,7 @@ try {
     $icons = Get-ChildItem -LiteralPath $iconDir -Filter '*.png' -File
     $ids = @(Get-Content -LiteralPath src/achievements.txt | Where-Object { $_.Contains('|') } | ForEach-Object { $_.Split('|')[0] })
     $sources = Get-Content -Raw -LiteralPath icons/achievement-sources.json | ConvertFrom-Json -AsHashtable
-    if ($ids.Count -ne 225 -or (Compare-Object $ids $icons.BaseName -CaseSensitive) -or
+    if ($ids.Count -ne 240 -or (Compare-Object $ids $icons.BaseName -CaseSensitive) -or
         (Compare-Object $ids @($sources.Keys) -CaseSensitive)) {
         throw 'The achievement catalog, PNG names and source records must match'
     }

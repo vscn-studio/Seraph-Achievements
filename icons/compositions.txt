@@ -225,3 +225,18 @@ vscnlangpackupdater /item/lore/scroll spyglassfork:item/spyglass
 stories /item/lore/book /item/gear-rusty
 half /item/gear-rusty-pile /item/lore/book
 complete /item/lore/book /item/gear-temporal
+powderhorn gunsofhistory:item/powderhorn-horn /item/tool/spear/stone
+handcannon gunsofhistory:item/handcannon /item/tool/firestarter
+gunsmith gunsofhistory:item/handcannontube gunsofhistory:item/firelance-binding
+herbalbench herbalmedicinals:block/apothecarybench /item/tool/hammer
+herbalremedy herbalmedicinals:item/poppytea herbalmedicinals:item/opiumpill
+incense herbalsmokeables:block/incensestand herbalsmokeables:item/incensestick
+canvas vintagecanvas:block/canvas-landscape vintagecanvas:block/easel-landscape
+pigments vintagecanvas:item/brush-medium /item/tool/inkandquill
+gallery vintagecanvas:block/easel-portrait /item/lore/scroll
+shop vinconomy:block/register vinconomy:block/shelf
+ledger /item/lore/book vinconomy:block/jobboard
+trade vinconomy:block/trademat vinconomy:item/gachaball
+lorepages /item/lore/scroll /item/lore/book /item/utility/map
+bonewalk /item/clutter/skull/humanoid /item/tool/hammer
+lorekeeper /item/lore/book /item/clutter/hourglass /item/gear-rusty
