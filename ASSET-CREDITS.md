@@ -1,6 +1,6 @@
 # 素材与许可范围 / Asset credits and licensing
 
-[项目 MIT 许可证](LICENSE)仅适用于 HansJack 自有的代码和文档。PNG 图标、SVG 图稿、游戏与模组素材及其衍生内容均不在本项目的 MIT 授权范围内。各项权利归原权利人所有。
+HansJack 自有代码和文档保留所有权利，未经 HansJack 事先书面许可不得再次分发。PNG 图标、SVG 图稿、游戏与模组素材及其衍生内容仍归各自权利人所有。
 
 [逐项来源记录](icons/achievement-sources.json)以成就 ID 为键，列出模型、贴图、视角和构图参数。[模组来源索引](THIRD-PARTY-NOTICES/SOURCES.txt)列出提供素材的模组包及署名。图标制作包含模型渲染、重新构图、调色、描边和局部轮廓重绘。原始游戏模型、贴图包和游戏 DLL 不随成就模组打包。
 
@@ -17,7 +17,7 @@
 
 ## English
 
-The project MIT grant covers only HansJack's own code and documentation. It excludes PNG icons, SVG artwork, game and mod assets and their derivatives. The per-achievement manifest records source shapes, textures and composition. The source index lists contributing archives and authors. Icons were rendered, recomposed, recolored and outlined, with some contours redrawn.
+HansJack's original code and documentation are all rights reserved and may not be redistributed without prior written permission. PNG icons, SVG artwork, game and mod assets and their derivatives remain subject to their respective rights. The per-achievement manifest records source shapes, textures and composition. The source index lists contributing archives and authors. Icons were rendered, recomposed, recolored and outlined, with some contours redrawn.
 
 Vintage Story assets belong to Anego Studios. Cottage Industry requires written permission for asset reuse. CaptainOats reserves all rights to Butchering assets. The permission recorded for buzidao9's water filter model covers Seraph Living Survival Simulation only. This repository contains no separate authorization for these uses in `cottageindustry`, `ovensmoking`, `butchering` or `filter`.
 

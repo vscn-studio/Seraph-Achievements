@@ -43,4 +43,4 @@ Run `python -X utf8 scripts/coverage.py <mod-zip-directory>` to compare the refe
 
 ## License
 
-The [MIT License](LICENSE) covers only HansJack's own code and documentation. Artwork, game assets, third-party materials and derived assets are excluded. Review the [asset credits](ASSET-CREDITS.md) and [source index](THIRD-PARTY-NOTICES/SOURCES.txt) before redistribution.
+Copyright (c) 2026 HansJack. All rights reserved. HansJack's original code and documentation may not be redistributed without prior written permission. Artwork, game assets and third-party materials remain subject to their respective rights and notices. Review the [asset credits](ASSET-CREDITS.md) and [source index](THIRD-PARTY-NOTICES/SOURCES.txt).

@@ -19,4 +19,4 @@ python -X utf8 scripts/preview.py
 
 可通过 `VS_GAME` 和 `VS_PACK` 指定游戏与模组目录。素材生成需要 Pillow。检查会验证每枚图标的透明留白、图层边界、独立图案，以及 PNG、SVG 和来源记录与脚本的一致性。
 
-预览脚本使用 Windows 的微软雅黑和 Consolas。更换素材时，同步核对[素材声明](../ASSET-CREDITS.md)和[来源索引](../THIRD-PARTY-NOTICES/SOURCES.txt)。图稿和图标不在本项目 MIT 授权范围内。
+预览脚本使用 Windows 的微软雅黑和 Consolas。更换素材时，同步核对[素材声明](../ASSET-CREDITS.md)和[来源索引](../THIRD-PARTY-NOTICES/SOURCES.txt)。图稿和图标仍归各自权利人所有。

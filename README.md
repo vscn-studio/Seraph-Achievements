@@ -45,4 +45,4 @@ dotnet run --project tests/Gui.Tests -c Release
 
 ## 许可
 
-[MIT 许可证](LICENSE)仅适用于 HansJack 自有的代码和文档。图标、图稿、游戏和第三方素材及其衍生内容不在此范围。再分发前请查阅[素材声明](ASSET-CREDITS.md)和[来源索引](THIRD-PARTY-NOTICES/SOURCES.txt)。
+Copyright (c) 2026 HansJack。自有代码和文档保留所有权利，未经 HansJack 事先书面许可不得再次分发。图标、图稿、游戏和第三方素材及其衍生内容仍归各自权利人所有。请查阅[素材声明](ASSET-CREDITS.md)和[来源索引](THIRD-PARTY-NOTICES/SOURCES.txt)。
