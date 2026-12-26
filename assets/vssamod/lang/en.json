@@ -28,7 +28,7 @@
   "stats-label-12": "Deaths",
   "stats-label-13": "Rides",
   "stats-label-14": "Lore discoveries",
-  "stats-value-0": "{0} h {1} min",
+  "stats-value-0": "{0} h {1} min {2} s",
   "stats-value-1": "{0} days",
   "stats-value-2": "{0}",
   "stats-value-3": "{0}",

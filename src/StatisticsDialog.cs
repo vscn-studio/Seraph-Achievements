@@ -5,7 +5,7 @@ namespace SeraphAchievements;
 
 internal static class AchievementWindowLayout
 {
-    public const double StatsWidth = 480, TreeWidth = 816, Gap = 28;
+    public const double StatsWidth = 480, TreeWidth = 816, Gap = 64;
     public static (double Fit, double Height, double Pad, double Top) Measure(ICoreClientAPI api)
     {
         double pad = GuiStyle.ElementToDialogPadding;
@@ -21,7 +21,7 @@ internal static class AchievementWindowLayout
 
 internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : GuiDialog(api)
 {
-    private const double ListTop = 48;
+    private const double ListTop = 4;
     private int[] values = new int[LifetimeStats.Count];
     private (int Width, int Height, float Scale) screen;
     private ElementBounds viewport = null!;
@@ -68,6 +68,8 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
         statList = SingleComposer.GetConfigList("stats-list");
         statList.leftWidthRel = .59;
         statList.rightWidthRel = .37;
+        statList.stdFont = Font(18);
+        statList.titleFont = statList.stdFont.Clone().WithWeight(Cairo.FontWeight.Bold);
         statList.Refresh();
         UpdateScrollbar();
     }
@@ -82,7 +84,7 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
     }
     private static string Distance(int value) => Lang.Get("vssamod:stats-distance", value.ToString("N0"));
     private string[] ValuesText() => [
-        Lang.Get("vssamod:stats-value-0", values[0] / 3600, values[0] / 60 % 60),
+        Lang.Get("vssamod:stats-value-0", values[0] / 3600, values[0] / 60 % 60, values[0] % 60),
         Lang.Get("vssamod:stats-value-1", values[10].ToString("N0")),
         Lang.Get("vssamod:stats-value-2", Distance(values[7])),
         Lang.Get("vssamod:stats-value-3", Distance(values[8])),
@@ -108,7 +110,12 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
     private void UpdateScrollbar()
     {
         statList.Autoheight();
-        scrollbar.SetHeights((float)viewport.InnerHeight, (float)statList.innerBounds.InnerHeight);
+        float visible = (float)viewport.InnerHeight;
+        float total = (float)statList.innerBounds.InnerHeight;
+        bool needsScroll = total > visible + 1;
+        scrollbar.Bounds.fixedWidth = needsScroll ? 20 * fit : 0;
+        scrollbar.Bounds.CalcWorldBounds();
+        scrollbar.SetHeights(visible, total);
     }
     private void Scroll(float pixels)
     {

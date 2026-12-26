@@ -28,7 +28,7 @@
   "stats-label-12": "死亡次数",
   "stats-label-13": "骑乘次数",
   "stats-label-14": "传说发现",
-  "stats-value-0": "{0} 小时 {1} 分",
+  "stats-value-0": "{0} 小时 {1} 分 {2} 秒",
   "stats-value-1": "{0} 天",
   "stats-value-2": "{0}",
   "stats-value-3": "{0}",

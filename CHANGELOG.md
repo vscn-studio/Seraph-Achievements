@@ -10,6 +10,8 @@
 - 移除成就窗口顶部的完成数量文本，保留简洁的搜索区域。
 - 修正统计条目在裁剪区域中的坐标，避免内容整体向下偏移并确保滚动列表正确显示。
 - 移除成就搜索框上方为旧标题预留的空白，并同步上移列表区域。
+- 增加两个窗口的实际间距，放大统计文字，并仅在统计内容超出可视区域时显示滚动条。
+- 修复放置、开采、交互和骑乘等事件因代码解析失败而不累计的问题，生存时长现在显示到秒。
 
 **English**
 
@@ -19,6 +21,8 @@
 - Removed the completion count from the top of the achievement window to keep the search area uncluttered.
 - Corrected the statistics row coordinates inside the clip area so the list no longer shifts downward and scrolling displays the proper rows.
 - Removed the space above the achievement search field that was reserved for the old title and moved the list up with it.
+- Increased the physical gap between the windows, enlarged statistics text and only show the scrollbar when the statistics exceed the visible area.
+- Fixed placement, mining, interaction and riding events being skipped when their codes could not be resolved. Survival time now displays seconds.
 
 ## 26.12.7 — 2026-12-26
 

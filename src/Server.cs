@@ -155,15 +155,18 @@ public sealed class AchievementServer : ModSystem
     {
         var code = api.World.BlockAccessor.GetBlock(sel.Position)?.Code;
         if (code == null || code.Path == "air") code = stack?.Collectible?.Code;
-        if (code != null) { Book(p)?.Event("place", code.ToString()); Record(p, 1); }
+        if (code != null) Book(p)?.Event("place", code.ToString());
+        Record(p, 1);
     }
     private void Break(IServerPlayer p, int oldId, BlockSelection sel)
     {
-        if (api.World.GetBlock(oldId)?.Code is { } code) { Book(p)?.Event("break", code.ToString()); Record(p, 2); }
+        if (api.World.GetBlock(oldId)?.Code is { } code) Book(p)?.Event("break", code.ToString());
+        Record(p, 2);
     }
     private void Use(IServerPlayer p, BlockSelection sel)
     {
-        if (api.World.BlockAccessor.GetBlock(sel.Position)?.Code is { } code) { Book(p)?.Event("use", code.ToString()); Record(p, 3); }
+        if (api.World.BlockAccessor.GetBlock(sel.Position)?.Code is { } code) Book(p)?.Event("use", code.ToString());
+        Record(p, 3);
     }
     private void Death(Entity entity, DamageSource source)
     {
@@ -173,8 +176,11 @@ public sealed class AchievementServer : ModSystem
     }
     private void Mount(EntityAgent rider, IMountableSeat seat)
     {
-        if (rider is EntityPlayer e && seat?.MountSupplier?.OnEntity?.Code is { } code)
-        { Book(e.Player as IServerPlayer)?.Event("ride", code.ToString()); Record(e.Player as IServerPlayer, 5); }
+        if (rider is EntityPlayer e && e.Player is IServerPlayer player)
+        {
+            if (seat?.MountSupplier?.OnEntity?.Code is { } code) Book(player)?.Event("ride", code.ToString());
+            Record(player, 5);
+        }
     }
     private void Dismount(EntityAgent rider, IMountableSeat seat)
     {
