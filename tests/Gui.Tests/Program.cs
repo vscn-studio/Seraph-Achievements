@@ -47,6 +47,12 @@ foreach (float scale in new[] { 1f, 1.5f, 2f })
 }
 Console.WriteLine($"{checks} native GUI list checks passed");
 LanguageChecks.Run(Check);
+foreach (double fit in new[] { .25, .5, 1.0 })
+{
+    double statsRight = AchievementWindowLayout.StatsCenter(fit) + AchievementWindowLayout.StatsWidth * fit / 2;
+    double treeLeft = AchievementWindowLayout.TreeCenter(fit) - AchievementWindowLayout.TreeWidth * fit / 2;
+    Check(treeLeft - statsRight >= AchievementWindowLayout.Gap * fit - .01, "achievement windows do not overlap");
+}
 HotkeyChecks.Run(Check);
 HudChecks.Run(Check);
 if (args.Contains("--preview"))

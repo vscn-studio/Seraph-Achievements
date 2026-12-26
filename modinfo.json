@@ -2,7 +2,7 @@
   "type": "Code",
   "name": "炽天使：成就",
   "modid": "vssamod",
-  "version": "26.12.7",
+  "version": "26.12.8",
   "authors": ["HansJack"],
   "description": "在成就树上记录采集、营造、远行和同伴间的故事。按 L 翻阅。",
   "side": "Universal",
