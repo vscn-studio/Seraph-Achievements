@@ -1,6 +1,6 @@
 {
   "hotkey": "Open Achievement Journal",
-  "title": "Seraph Achievements",
+  "title": "Achievements",
   "chat": "<font color=\"#E8CE9A\">Achievement </font><font color=\"#ACD69B\">unlocked </font>{0}",
   "chat-separator": "   ·   ",
   "achieved": "Achieved",

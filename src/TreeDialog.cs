@@ -72,7 +72,7 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
         if (selected == null || !active.Contains(selected)) selected = active.FirstOrDefault();
         var gui = capi.Gui.CreateCompo("vssamod-tree", root)
             .AddShadedDialogBG(ElementBounds.Fixed(0,0,width,outerHeight))
-            .AddDialogTitleBar("", () => TryClose());
+            .AddDialogTitleBar(Lang.Get("vssamod:title"), () => TryClose());
         if (active.Length == 0)
         {
             SingleComposer = gui.AddStaticText(Lang.Get("vssamod:syncing"), Font(20), EnumTextOrientation.Center,

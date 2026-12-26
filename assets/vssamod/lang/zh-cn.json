@@ -1,6 +1,6 @@
 {
   "hotkey": "打开成就记录",
-  "title": "炽天使：成就记录",
+  "title": "成就记录",
   "chat": "<font color=\"#E8CE9A\">炽天使成就 </font><font color=\"#ACD69B\">已达成 </font>{0}",
   "chat-separator": "   、   ",
   "achieved": "已达成",

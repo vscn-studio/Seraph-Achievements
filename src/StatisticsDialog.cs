@@ -54,13 +54,13 @@ internal sealed class StatisticsDialog(ICoreClientAPI api, Action closeOther) : 
 
         viewport = Box(12, ListTop, 432, height - ListTop - 8);
         items = BuildItems();
-        var listBounds = ElementBounds.Fixed(0, 0, viewport.fixedWidth, viewport.fixedHeight);
+        var listBounds = ElementBounds.Fixed(16 * fit, 0, 400 * fit, viewport.fixedHeight);
         var gui = capi.Gui.CreateCompo("vssamod-survival-stats", root)
             .AddShadedDialogBG(ElementBounds.Fixed(0, 0, width, outerHeight))
             .AddDialogTitleBar(Lang.Get("vssamod:stats-title"), () => TryClose())
             .AddInset(viewport, 3, .85f)
             .BeginClip(viewport)
-            .AddConfigList(items, (_, _) => { }, Font(14), listBounds, "stats-list")
+            .AddConfigList(items, (_, _) => { }, Font(18), listBounds, "stats-list")
             .EndClip();
         scrollbar = new GuiElementScrollbar(capi, Scroll, Box(450, ListTop - 5, 20, height - ListTop + 1));
         gui.AddInteractiveElement(scrollbar, "scroll");
