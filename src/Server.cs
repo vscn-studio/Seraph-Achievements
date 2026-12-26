@@ -214,7 +214,8 @@ public sealed class AchievementServer : ModSystem
             if (s.Player.Entity is not { } e) continue;
             if (s.Player.WorldData.CurrentGameMode == EnumGameMode.Survival)
             {
-                s.SurvivalSeconds += dt / 1000.0;
+                // RegisterGameTickListener supplies elapsed seconds, not milliseconds.
+                s.SurvivalSeconds += dt;
                 int wholeSeconds = (int)s.SurvivalSeconds;
                 if (wholeSeconds > 0) { s.SurvivalSeconds -= wholeSeconds; Record(s.Player, 0, wholeSeconds); }
                 int day = (int)Math.Floor(api.World.Calendar.TotalDays);
