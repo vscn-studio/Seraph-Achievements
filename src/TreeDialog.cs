@@ -53,7 +53,6 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
 
     private bool Done(Node n) => values[n.Index] >= n.Goal;
     private string State(Node n) => Done(n) ? Lang.Get("vssamod:achieved") : n.Goal == 1 ? Lang.Get("vssamod:not-yet-achieved") : $"{values[n.Index]} / {n.Goal}";
-    private string Summary => Lang.Get("vssamod:completion-summary", active.Count(Done), active.Length);
     private CairoFont Font(double size) => CairoFont.WhiteSmallText().WithFontSize((float)(size * fit));
 
     private void Compose()
@@ -66,15 +65,14 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
         fit = newFit;
         double width = AchievementWindowLayout.TreeWidth * fit + 2 * pad;
         double outerHeight = AchievementWindowLayout.OuterHeight(fit, height, pad);
-        double x = (AchievementWindowLayout.StatsWidth + AchievementWindowLayout.Gap) / 2 * fit;
-        var root = ElementBounds.Fixed(EnumDialogArea.CenterMiddle, x, 0, width, outerHeight);
+        var root = ElementBounds.Fixed(EnumDialogArea.CenterMiddle, AchievementWindowLayout.TreeCenter(fit), 0, width, outerHeight);
         ElementBounds Box(double x, double y, double w, double h) =>
             ElementBounds.Fixed(pad + x * fit, top + y * fit, w * fit, h * fit);
         active = Catalog.All.Where(n => values.ContainsKey(n.Index)).ToArray();
         if (selected == null || !active.Contains(selected)) selected = active.FirstOrDefault();
         var gui = capi.Gui.CreateCompo("vssamod-tree", root)
             .AddShadedDialogBG(ElementBounds.Fixed(0,0,width,outerHeight))
-            .AddDialogTitleBar(Lang.Get("vssamod:title"), () => TryClose());
+            .AddDialogTitleBar("", () => TryClose());
         if (active.Length == 0)
         {
             SingleComposer = gui.AddStaticText(Lang.Get("vssamod:syncing"), Font(20), EnumTextOrientation.Center,
@@ -97,9 +95,7 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
         double size = extra >= 104 ? 144 : 96;
         ElementBounds Detail(double y, double h) => Box(462,y,342,h);
         CairoFont Center(double size) => Font(size).WithOrientation(EnumTextOrientation.Center);
-        SingleComposer = gui.AddStaticText(Lang.Get("vssamod:title"),Font(20),Box(0,0,164,32))
-            .AddDynamicText(Summary,Font(16).WithOrientation(EnumTextOrientation.Right),Box(166,4,638,29),"summary")
-            .AddTextInput(Box(0,36,430,32), Search, Font(16), "search")
+        SingleComposer = gui.AddTextInput(Box(0,36,430,32), Search, Font(16), "search")
             .AddInset(Box(0,78,404,height-78),3,.85f)
             .BeginClip(viewport)
                 .AddInteractiveElement(list,"list")
@@ -181,7 +177,6 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
             Compose();
         if (dirty && active.Length > 0)
         {
-            SingleComposer.GetDynamicText("summary").SetNewText(Summary);
             if (selected != null) ShowDetails(selected);
         }
         dirty = false;
