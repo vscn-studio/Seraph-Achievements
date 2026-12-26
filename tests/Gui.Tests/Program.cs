@@ -44,7 +44,11 @@ foreach (float scale in new[] { 1f, 1.5f, 2f })
 Console.WriteLine($"{checks} native GUI list checks passed");
 HotkeyChecks.Run(Check);
 HudChecks.Run(Check);
-if (args.Contains("--preview")) HudChecks.Preview();
+if (args.Contains("--preview"))
+{
+    HudChecks.Preview();
+    ChatChecks.Preview(Check);
+}
 Console.WriteLine($"{checks} total GUI checks passed");
 sealed class Cell(Node node, ElementBounds bounds) : IGuiElementCell
 {

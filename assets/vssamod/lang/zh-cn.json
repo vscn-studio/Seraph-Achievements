@@ -1,7 +1,7 @@
 {
   "hotkey": "打开成就树",
   "title": "炽天使：成就",
-  "chat": "<font color=\"#A8E6BC\">获得成就</font> <font color=\"#FFDA85\"><strong>「{0}」</strong></font> <font color=\"#EFE6D5\">{1}</font>",
+  "chat": "<font color=\"#E8CE9A\">【成就】</font><font color=\"#ACD69B\">已达成　</font>{0}",
   "earned": "成就达成",
   "view": "点击查看 ›"
 }

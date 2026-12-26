@@ -53,7 +53,7 @@ internal sealed class AwardQueue
 
 internal sealed class AchievementHud(ICoreClientAPI api, Action<Node> open) : HudElement(api)
 {
-    internal const int Width = 464, Height = 112;
+    internal const int Width = 360, Height = 80;
     private const int Gap = 8, Margin = 16;
     private readonly AwardQueue awards = new();
     private AwardQueue.Entry? pressed;
@@ -138,8 +138,8 @@ internal sealed class AchievementHud(ICoreClientAPI api, Action<Node> open) : Hu
     {
         ctx.Save();
         ctx.Scale(scale, scale);
-        ctx.Translate(18, 24);
-        ctx.Scale(64.0 / icon.Width, 64.0 / icon.Height);
+        ctx.Translate(12, 16);
+        ctx.Scale(48.0 / icon.Width, 48.0 / icon.Height);
         using var pixels = new SurfacePattern(icon) { Filter = Filter.Nearest };
         ctx.SetSource(pixels);
         ctx.Paint();
@@ -148,11 +148,10 @@ internal sealed class AchievementHud(ICoreClientAPI api, Action<Node> open) : Hu
         // Align text to physical pixels and avoid thin strokes on light font presets.
         using var options = new FontOptions { Antialias = Antialias.Gray, HintMetrics = HintMetrics.On, HintStyle = HintStyle.Full };
         ctx.FontOptions = options;
-        double left = Math.Round(98 * scale), rightEdge = Math.Round((Width - 16) * scale);
-        // The pack uses a separate YaHei Light face that stays thin even with Bold.
+        double left = Math.Round(70 * scale), rightEdge = Math.Round((Width - 12) * scale);
         string font = GuiStyle.StandardFontName;
         if (font.Equals("Microsoft YaHei Light", StringComparison.OrdinalIgnoreCase)) font = "Microsoft YaHei";
-        ctx.SelectFontFace(font, FontSlant.Normal, FontWeight.Bold);
+        ctx.SelectFontFace(font, FontSlant.Normal, FontWeight.Normal);
         void Line(string text, double baseline, double size, string color, bool right = false)
         {
             double fontPixels = Math.Round(size * scale);
@@ -169,10 +168,10 @@ internal sealed class AchievementHud(ICoreClientAPI api, Action<Node> open) : Hu
             ctx.MoveTo(x, y);
             ctx.ShowText(text);
         }
-        Line(earned, 28, 17, "#FFFFFF");
-        Line(view, 28, 17, "#FFF5DE", right: true);
-        Line(node.Title, 63, 26, "#FFE299");
-        Line(node.Description, 94, 18, "#FFFFFF");
+        Line(earned, 19, 14, "#FFFFFF");
+        Line(view, 19, 14, "#FFF5DE", right: true);
+        Line(node.Title, 44, 20, "#FFE299");
+        Line(node.Description, 68, 15, "#FFFFFF");
     }
 
     public override bool ShouldReceiveMouseEvents() => IsOpened() && !capi.HideGuis && !capi.Input.MouseGrabbed;

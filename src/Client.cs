@@ -5,6 +5,33 @@ using Vintagestory.API.Datastructures;
 
 namespace SeraphAchievements;
 
+internal static class AchievementChat
+{
+    public const string Protocol = "vssamod";
+    private const string Prefix = Protocol + "://";
+
+    public static string? Links(int[] awards)
+    {
+        if (awards.Length == 0) return null;
+        var links = new List<string>(awards.Length);
+        foreach (int index in awards)
+        {
+            if ((uint)index >= Catalog.All.Length) continue;
+            var node = Catalog.All[index];
+            string title = node.Title.Replace("<", "&lt;").Replace(">", "&gt;");
+            links.Add($"<a href=\"{Prefix}{node.Id}\">{title}</a>");
+        }
+        return links.Count == 0 ? null : string.Join("、", links);
+    }
+
+    public static Node? Resolve(string? href)
+    {
+        if (href == null || !href.StartsWith(Prefix, StringComparison.Ordinal)) return null;
+        string id = href[Prefix.Length..];
+        return Array.Find(Catalog.All, n => n.Id == id);
+    }
+}
+
 public sealed class AchievementClient : ModSystem
 {
     internal const string Key = "vssamod-tree";
@@ -29,6 +56,7 @@ public sealed class AchievementClient : ModSystem
         if (api.Input.GetHotKeyByCode(Key) == null)
             api.Input.RegisterHotKeyFirst(Key, Lang.Get("vssamod:hotkey"), GlKeys.L, HotkeyType.GUIOrOtherControls);
         api.Input.SetHotKeyHandler(Key, Toggle);
+        api.RegisterLinkProtocol(AchievementChat.Protocol, OpenChatLink);
         api.Event.InGameDiscovery += Discovery;
         tick = api.Event.RegisterGameTickListener(Tick, 200);
     }
@@ -43,12 +71,18 @@ public sealed class AchievementClient : ModSystem
         for (int i = 0; i + 1 < packet.Values.Length; i += 2)
             values[packet.Values[i]] = packet.Values[i + 1];
         dialog?.Refresh();
-        if (packet.Awards.Length > 0)
+        if (AchievementChat.Links(packet.Awards) is { } links)
         {
+            api.ShowChatMessage(Lang.Get("vssamod:chat", links));
             hud ??= new AchievementHud(api, ShowAward);
             hud.Enqueue(packet.Awards);
         }
         if (packet.Initial && dialog?.IsOpened() == true) OpenEvents();
+    }
+    private void OpenChatLink(LinkTextComponent link)
+    {
+        if (api.World?.Player != null && AchievementChat.Resolve(link.Href) is { } node)
+            ShowAward(node);
     }
     private void ShowAward(Node node)
     {
@@ -153,6 +187,8 @@ public sealed class AchievementClient : ModSystem
     public override void Dispose()
     {
         if (api == null) return;
+        if (api.LinkProtocols.TryGetValue(AchievementChat.Protocol, out var handler) && handler == OpenChatLink)
+            api.LinkProtocols.Remove(AchievementChat.Protocol);
         api.Event.InGameDiscovery -= Discovery;
         api.Event.UnregisterGameTickListener(tick);
         hud?.TryClose();

@@ -2,11 +2,11 @@
 
 [简体中文](README.md) · [Changelog](CHANGELOG.md) · [Asset credits](ASSET-CREDITS.md)
 
-A Vintage Story mod by HansJack. Mod ID `vssamod`, version `26.12.4`. The in-game journal and achievement descriptions are in Chinese.
+A Vintage Story mod by HansJack. Mod ID `vssamod`, version `26.12.5`. The in-game journal and achievement descriptions are in Chinese.
 
 ## Installation and play
 
-Place `vssamod-26.12.4.zip` in the game data directory's `Mods` folder. Multiplayer requires the same version on the server and clients. The minimum declared game version is 1.22.7. Development uses 1.22.8.
+Place `vssamod-26.12.5.zip` in the game data directory's `Mods` folder. Multiplayer requires the same version on the server and clients. The minimum declared game version is 1.22.7. Development uses 1.22.8.
 
 Press **L** in a world. Scroll through the cards on the left and select one to see its requirements, progress, flavor text and source. Search by title, condition, flavor text, chapter, branch, achievement ID, mod ID or mod name. Separate terms with spaces to require every term.
 
@@ -16,7 +16,7 @@ Rail challenges cover track, engines, rolling stock, signals and tools. Acquisit
 
 Unlocks appear in the lower right with an icon, title and condition. Up to three cards appear at once, with the rest queued in order. Each stays fully visible for five seconds, then fades over half a second. Each batch plays the game's tutorial success sound once. Hold **Alt** if the mouse is locked and left-click a card to open the journal, clear the search and jump to that achievement.
 
-Chat uses green for the unlock notice, gold for the title and ivory for the condition. The server saves progress per player in the world's `vssamod:journal` mod data. Syncing existing progress does not replay notifications or sounds.
+Achievements unlocked together share one chat message. Click any title to open its journal entry and see the requirements. The server saves progress per player in the world's `vssamod:journal` mod data. Syncing existing progress does not replay chat messages, notifications or sounds.
 
 ## Build and verify
 
@@ -30,7 +30,7 @@ dotnet run --project tests/Gui.Tests -c Release
 ./build.ps1
 ```
 
-For packaging alone, run `./build.ps1 -VsGamePath $env:VS_GAME`. The script uses existing PNGs and writes `artifacts/vssamod-26.12.4.zip` without deploying it.
+For packaging alone, run `./build.ps1 -VsGamePath $env:VS_GAME`. The script uses existing PNGs and writes `artifacts/vssamod-26.12.5.zip` without deploying it.
 
 - `src/` contains the client, server, protocol and [catalog](src/achievements.txt).
 - `assets/vssamod/` contains the runtime language files and icons.

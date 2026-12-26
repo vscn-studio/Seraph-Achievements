@@ -1,5 +1,19 @@
 # 更新日志 / Changelog
 
+## 26.12.5 — 2026-12-26
+
+**中文**
+
+- 修复聊天栏中成就提示的富文本显示。同批达成的成就合并为一条消息，点击任意成就名即可在成就记录中查看对应条目。
+- 右下角 HUD 从 464 × 112 缩小到 360 × 80，图标恢复为 48 × 48，文字改用常规字重。保留原版新手教程背景和 5 秒停留时间。
+- 成就聊天提示改由客户端显示。多人游戏请同步更新客户端和服务端，避免提示重复或缺失。
+
+**English**
+
+- Fixed rich text formatting in achievement chat notifications. Achievements unlocked together share one message. Click any title to open its journal entry.
+- Reduced the lower-right HUD from 464 × 112 to 360 × 80, restored 48 × 48 icons and switched to regular-weight text. The vanilla tutorial background and five-second display time remain unchanged.
+- The client now displays achievement chat messages. In multiplayer, update both the server and clients to avoid missing or duplicate notifications.
+
 ## 26.12.4 — 2026-12-26
 
 **中文**

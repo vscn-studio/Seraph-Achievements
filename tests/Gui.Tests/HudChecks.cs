@@ -65,7 +65,7 @@ internal static class HudChecks
             for (int y = 0; y < height; y++)
             {
                 var line = data.AsSpan(y * surface.Stride, width * 4);
-                if (line[..((int)(90 * scale) * 4)].ContainsAnyExcept((byte)0) ||
+                if (line[..((int)(64 * scale) * 4)].ContainsAnyExcept((byte)0) ||
                     line[^32..].ContainsAnyExcept((byte)0))
                     throw new Exception($"Unexpected drawing in icon area or right margin for {node.Id}");
                 bool ink = line.ContainsAnyExcept((byte)0);

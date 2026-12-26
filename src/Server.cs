@@ -1,6 +1,5 @@
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
-using Vintagestory.API.Config;
 using Vintagestory.API.Server;
 
 namespace SeraphAchievements;
@@ -93,8 +92,6 @@ public sealed class AchievementServer : ModSystem
         {
             Initial = full, Values = values, Awards = b.Awards.Select(n => n.Index).ToArray()
         }, s.Player);
-        foreach (var n in b.Awards)
-            s.Player.SendLocalisedMessage(GlobalConstants.GeneralChatGroup, "vssamod:chat", n.Title, n.Description);
         s.Dirty = true;
         if (full || b.Awards.Count > 0) Save(s);
         b.Changed.Clear();
