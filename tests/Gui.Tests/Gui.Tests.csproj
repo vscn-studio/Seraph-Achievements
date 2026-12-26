@@ -11,7 +11,7 @@
     <None Include="$(VsGamePath)/Lib/glfw3.dll" Link="glfw3.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(VsGamePath)/Lib/glfw3.dll')" />
     <None Include="$(VsGamePath)/Lib/libcairo-2.dll" Link="libcairo-2.dll" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(VsGamePath)/Lib/libcairo-2.dll')" />
     <Compile Include="../../src/Rules.cs" Link="Rules.cs" />
-    <Compile Include="../../src/Client.cs;../../src/TreeDialog.cs;../../src/Protocol.cs;../../src/AchievementHud.cs" />
+    <Compile Include="../../src/Client.cs;../../src/TreeDialog.cs;../../src/StatisticsDialog.cs;../../src/Protocol.cs;../../src/AchievementHud.cs" />
     <EmbeddedResource Include="../../src/achievements.txt" LogicalName="achievements" />
   </ItemGroup>
 </Project>

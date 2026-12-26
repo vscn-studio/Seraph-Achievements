@@ -1,11 +1,24 @@
 # 更新日志 / Changelog
 
+## 26.12.7 — 2026-12-26
+
+**中文**
+
+- 聊天成就提示改用原生 VTML 字体与宽度排版，彩色前缀和可点击成就名沿用科技树通知的排版方式，并调整分隔空隙以避免自定义字体下文字相撞。
+- 补齐简体中文与英文语言键，成就窗口、搜索提示、通知和生存统计界面均可随游戏语言切换。成就名称与说明仍以中文呈现。
+
+**English**
+
+- Achievement chat notices now use native VTML font and width layout, following the technology tree's colored labels and clickable links. Spacing prevents text collisions with custom fonts.
+- Completed Simplified Chinese and English language keys for journal controls, search hints, notifications and survival statistics. Achievement titles and descriptions remain in Chinese.
+
 ## 26.12.6 — 2026-12-26
 
 **中文**
 
 - 修复打开成就窗口时搜索框自动获得焦点的问题。
-- 在原版风格的成就窗口左侧加入跨世界生存统计，记录生存时长、放置与挖掘方块、交互、击败生物、骑乘、死亡、徒步和游泳数据。创造模式不计入。
+- 将统计与成就记录拆为左右并列的原版风格窗口。统计窗口记录跨世界生存时长、经历天数、步行、游泳、骑乘路程、离出生点最远距离、最高与最深位置，以及放置和开采方块、交互、击败生物、死亡、骑乘和传说发现次数。创造模式不计入。
+- 统一成就详情图标与控件的坐标，修复详情面板错位。聊天提示使用统一字体排版，避免自定义字体下文字重叠，同时保留成就名称链接。
 - 成就目录扩展至 13 章、80 个分支、240 项，覆盖原版内容和第一轮测试整合包玩法。每项成就都有独立图标。
 - 调整部分成就条件，避免要求随身携带多件工具或在稀少地点大量采集。优化弹出频率，并丰富整合包挑战。
 - 成就名称和趣味文本兼顾诗词意象、传统典故、剧情氛围、问句与口语调侃。
@@ -13,7 +26,8 @@
 **English**
 
 - Fixed the search field receiving focus as soon as the achievement window opens.
-- Added cross-world survival statistics for survival time, blocks placed and broken, interactions, creatures defeated, rides, deaths, walking and swimming. Creative mode is excluded.
+- Split statistics and achievement records into side-by-side windows using the game's native style. Statistics include cross-world survival time, days experienced, walking, swimming and riding distance, furthest distance from spawn, highest and deepest points, blocks placed and mined, interactions, creatures defeated, deaths, rides and lore discoveries. Creative mode is excluded.
+- Aligned achievement detail illustrations and controls. Chat notifications use consistent font layout to prevent overlap with custom fonts while keeping clickable achievement links.
 - Expanded the catalog to 13 chapters, 80 branches and 240 achievements covering the base game and first test pack. Every achievement has a unique illustration.
 - Adjusted requirements to avoid demanding multiple carried tools or large amounts of rare terrain resources. Reduced bursts of early unlocks and expanded pack-specific challenges.
 - Achievement titles and flavor text balance Chinese poetic imagery, traditional references, lore, questions and conversational humor.

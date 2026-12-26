@@ -10,7 +10,7 @@ internal static class AchievementChat
     public const string Protocol = "vssamod";
     private const string Prefix = Protocol + "://";
 
-    public static string? Links(int[] awards)
+    public static string? Links(int[] awards, string separator = " 、 ")
     {
         if (awards.Length == 0) return null;
         var links = new List<string>(awards.Length);
@@ -21,7 +21,7 @@ internal static class AchievementChat
             string title = node.Title.Replace("<", "&lt;").Replace(">", "&gt;");
             links.Add($"<a href=\"{Prefix}{node.Id}\">{title}</a>");
         }
-        return links.Count == 0 ? null : string.Join("、", links);
+        return links.Count == 0 ? null : string.Join(separator, links);
     }
 
     public static Node? Resolve(string? href)
@@ -38,6 +38,8 @@ public sealed class AchievementClient : ModSystem
     private ICoreClientAPI api = null!;
     private IClientNetworkChannel channel = null!;
     private TreeDialog? dialog;
+    private StatisticsDialog? statistics;
+    private int[] lifetimeStats = new int[LifetimeStats.Count];
     private readonly Dictionary<int,int> values = [];
     private readonly HashSet<string> sent = [];
     private AchievementHud? hud;
@@ -72,11 +74,11 @@ public sealed class AchievementClient : ModSystem
             values[packet.Values[i]] = packet.Values[i + 1];
         if (packet.Stats.Length == LifetimeStats.Count)
         {
-            dialog ??= new TreeDialog(api, values, Report);
-            dialog.SetStatistics(packet.Stats);
+            lifetimeStats = (int[])packet.Stats.Clone();
+            statistics?.SetStatistics(lifetimeStats);
         }
         dialog?.Refresh();
-        if (AchievementChat.Links(packet.Awards) is { } links)
+        if (AchievementChat.Links(packet.Awards, Lang.Get("vssamod:chat-separator")) is { } links)
         {
             api.ShowChatMessage(Lang.Get("vssamod:chat", links));
             hud ??= new AchievementHud(api, ShowAward);
@@ -92,8 +94,8 @@ public sealed class AchievementClient : ModSystem
     private void ShowAward(Node node)
     {
         if (!values.ContainsKey(node.Index)) return;
-        dialog ??= new TreeDialog(api, values, Report);
-        if (dialog.Reveal(node))
+        EnsureDialogs();
+        if (OpenWindows() && dialog!.Reveal(node))
         {
             if (Lang.CurrentLocale == "zh-cn") Once("chinese");
             Report("detail");
@@ -103,10 +105,37 @@ public sealed class AchievementClient : ModSystem
     {
         // Let the native text input receive L when a mod name is being typed.
         if (dialog?.SearchFocused == true) return false;
-        dialog ??= new TreeDialog(api, values, Report);
-        if (dialog.IsOpened()) return dialog.TryClose();
-        if (!TryOpenFromHotkey(dialog, keys)) return false;
+        EnsureDialogs();
+        if (dialog!.IsOpened() || statistics!.IsOpened())
+        {
+            dialog.TryClose();
+            statistics!.TryClose();
+            return true;
+        }
+        if (!statistics.TryOpen()) return false;
+        statistics.SetStatistics(lifetimeStats);
+        if (!TryOpenFromHotkey(dialog, keys))
+        {
+            statistics.TryClose();
+            return false;
+        }
         OpenEvents();
+        return true;
+    }
+    private void EnsureDialogs()
+    {
+        statistics ??= new StatisticsDialog(api, () => dialog?.TryClose());
+        dialog ??= new TreeDialog(api, values, Report, () => statistics?.TryClose());
+    }
+    private bool OpenWindows()
+    {
+        if (!statistics!.IsOpened() && !statistics.TryOpen()) return false;
+        statistics.SetStatistics(lifetimeStats);
+        if (!dialog!.IsOpened() && !dialog.TryOpen())
+        {
+            statistics.TryClose();
+            return false;
+        }
         return true;
     }
     internal static bool TryOpenFromHotkey(GuiDialog target, KeyCombination keys)
@@ -134,7 +163,11 @@ public sealed class AchievementClient : ModSystem
     }
     private void Discovery(object sender, string code, string text)
     {
-        if (code?.StartsWith("lore-", StringComparison.Ordinal) == true) Once("lore");
+        if (code?.StartsWith("lore-", StringComparison.Ordinal) == true)
+        {
+            Once("lore");
+            Report("statlore");
+        }
     }
     private void Tick(float dt)
     {
@@ -200,5 +233,7 @@ public sealed class AchievementClient : ModSystem
         hud?.Dispose();
         dialog?.TryClose();
         dialog?.Dispose();
+        statistics?.TryClose();
+        statistics?.Dispose();
     }
 }

@@ -2,17 +2,17 @@
 
 [简体中文](README.md) · [Changelog](CHANGELOG.md) · [Asset credits](ASSET-CREDITS.md)
 
-A Vintage Story mod by HansJack. Mod ID `vssamod`, version `26.12.6`. The in-game journal and achievement descriptions are in Chinese.
+A Vintage Story mod by HansJack. Mod ID `vssamod`, version `26.12.7`. Journal controls, statistics and notifications support English and Simplified Chinese. Achievement titles and descriptions are currently in Chinese.
 
 ## Installation and play
 
-Place `vssamod-26.12.6.zip` in the game data directory's `Mods` folder. Multiplayer requires the same version on the server and clients. The minimum declared game version is 1.22.7. Development uses 1.22.8.
+Place `vssamod-26.12.7.zip` in the game data directory's `Mods` folder. Multiplayer requires the same version on the server and clients. The minimum declared game version is 1.22.7. Development uses 1.22.8.
 
 Press **L** in a world. Scroll through the cards on the left and select one to see its requirements, progress, flavor text and source. Search by title, condition, flavor text, chapter, branch, achievement ID, mod ID or mod name. Separate terms with spaces to require every term.
 
 The catalog spans 13 chapters, 80 branches and 240 achievements, covering the base game and 152 mods in the reference pack. Every achievement has its own illustration. Titles use varied forms, including short phrases, questions, conversational lines and idioms. Optional mods can be installed individually. Enabled client and server mods and the world's lore setting determine which entries appear. The final milestone counts only the other active achievements.
 
-The panel on the left tracks each player's survival time, blocks placed and broken, interactions, creatures defeated, rides, deaths, walking and swimming across worlds. The server stores these statistics in its mod configuration. Creative mode is excluded.
+Press **L** to open two side-by-side windows in the game's native style. The left window tracks each player's survival time, days experienced, walking, swimming and riding distance, furthest distance from spawn, highest and deepest points, blocks placed and mined, interactions, creatures defeated, deaths, rides and lore discoveries across worlds. The server stores these statistics in its mod configuration. Creative mode is excluded.
 
 Rail challenges cover track, engines, rolling stock, signals and tools. Acquisition goals check inventory, so traded or found items count. For utility mods, follow the activity described on the card. Replace the old package on both sides when upgrading. Existing unlocks retain their original IDs.
 
@@ -32,7 +32,7 @@ dotnet run --project tests/Gui.Tests -c Release
 ./build.ps1
 ```
 
-For packaging alone, run `./build.ps1 -VsGamePath $env:VS_GAME`. The script uses existing PNGs and writes `artifacts/vssamod-26.12.6.zip` without deploying it.
+For packaging alone, run `./build.ps1 -VsGamePath $env:VS_GAME`. The script uses existing PNGs and writes `artifacts/vssamod-26.12.7.zip` without deploying it.
 
 - `src/` contains the client, server, protocol and [catalog](src/achievements.txt).
 - `assets/vssamod/` contains the runtime language files and icons.

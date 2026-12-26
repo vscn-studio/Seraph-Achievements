@@ -4,7 +4,7 @@ using Vintagestory.API.Config;
 
 namespace SeraphAchievements;
 
-internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progress, Action<string> onActivity) : GuiDialog(api)
+internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progress, Action<string> onActivity, Action closeOther) : GuiDialog(api)
 {
     private readonly Dictionary<int,int> values = progress;
     private readonly Action<string> report = onActivity;
@@ -19,7 +19,6 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
     private (int Width,int Height,float Scale) screen;
     private bool dirty, reportedHanSearch;
     private double offset, fit;
-    private int[] stats = new int[LifetimeStats.Count];
     public override string ToggleKeyCombinationCode => AchievementClient.Key;
     public override void OnGuiOpened() => Compose();
     public void Refresh() => dirty = true;
@@ -53,8 +52,8 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
         (float)Math.Clamp(row.fixedY * RuntimeEnv.GUIScale + (row.OuterHeight - height) / 2, 0, Math.Max(0, total - height));
 
     private bool Done(Node n) => values[n.Index] >= n.Goal;
-    private string State(Node n) => Done(n) ? "已达成" : n.Goal == 1 ? "尚未达成" : $"{values[n.Index]} / {n.Goal}";
-    private string Summary => $"已达成  {active.Count(Done)} / {active.Length}";
+    private string State(Node n) => Done(n) ? Lang.Get("vssamod:achieved") : n.Goal == 1 ? Lang.Get("vssamod:not-yet-achieved") : $"{values[n.Index]} / {n.Goal}";
+    private string Summary => Lang.Get("vssamod:completion-summary", active.Count(Done), active.Length);
     private CairoFont Font(double size) => CairoFont.WhiteSmallText().WithFontSize((float)(size * fit));
 
     private void Compose()
@@ -63,17 +62,14 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
         searchInput = null;
         dirty = false;
         screen = (capi.Render.FrameWidth, capi.Render.FrameHeight, RuntimeEnv.GUIScale);
-        double pad = GuiStyle.ElementToDialogPadding;
-        double available = screen.Height / screen.Scale - 2 * pad - 64;
-        const double statsWidth = 250, gap = 12, contentWidth = 816;
-        double totalWidth = statsWidth + gap + contentWidth;
-        fit = Math.Clamp(Math.Min((screen.Width / screen.Scale - 4 * pad) / totalWidth, available / 432), .25, 1);
-        double height = Math.Clamp(available / fit, 432, 576);
-        double top = 43, width = totalWidth * fit + 2 * pad, outerHeight = top + height * fit + pad;
-        var root = ElementBounds.Fixed(EnumDialogArea.CenterMiddle, 0, 0, width, outerHeight);
+        var (newFit, height, pad, top) = AchievementWindowLayout.Measure(capi);
+        fit = newFit;
+        double width = AchievementWindowLayout.TreeWidth * fit + 2 * pad;
+        double outerHeight = AchievementWindowLayout.OuterHeight(fit, height, pad);
+        double x = (AchievementWindowLayout.StatsWidth + AchievementWindowLayout.Gap) / 2 * fit;
+        var root = ElementBounds.Fixed(EnumDialogArea.CenterMiddle, x, 0, width, outerHeight);
         ElementBounds Box(double x, double y, double w, double h) =>
             ElementBounds.Fixed(pad + x * fit, top + y * fit, w * fit, h * fit);
-        ElementBounds BookBox(double x, double y, double w, double h) => Box(262 + x, y, w, h);
         active = Catalog.All.Where(n => values.ContainsKey(n.Index)).ToArray();
         if (selected == null || !active.Contains(selected)) selected = active.FirstOrDefault();
         var gui = capi.Gui.CreateCompo("vssamod-tree", root)
@@ -81,14 +77,14 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
             .AddDialogTitleBar(Lang.Get("vssamod:title"), () => TryClose());
         if (active.Length == 0)
         {
-            SingleComposer = gui.AddStaticText("正在同步成就记录……", Font(20), EnumTextOrientation.Center,
-                BookBox(0,height/2-15,816,32)).Compose();
+            SingleComposer = gui.AddStaticText(Lang.Get("vssamod:syncing"), Font(20), EnumTextOrientation.Center,
+                Box(0,height/2-15,816,32)).Compose();
             SingleComposer.UnfocusOwnElements();
             return;
         }
 
         // The cell list and its images share the handbook's native clip and scroll coordinates.
-        viewport = BookBox(5, 83, 394, height - 88);
+        viewport = Box(5, 83, 394, height - 88);
         list = new GuiElementCellList<Node>(capi, ElementBounds.Fixed(0, 0, viewport.fixedWidth, 0),
             (node, bounds) => new Card(this, node, bounds), active)
         {
@@ -96,28 +92,15 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
             UnscaledCellVerPadding = (int)Math.Round(5 * fit),
             UnscaledCellHorPadding = (int)Math.Round(13 * fit)
         };
-        scrollbar = new GuiElementScrollbar(capi, Scroll, BookBox(410,78,20,height-78));
+        scrollbar = new GuiElementScrollbar(capi, Scroll, Box(410,78,20,height-78));
         double extra = height - 432;
         double size = extra >= 104 ? 144 : 96;
-        ElementBounds Detail(double y, double h) => BookBox(462,y,342,h);
+        ElementBounds Detail(double y, double h) => Box(462,y,342,h);
         CairoFont Center(double size) => Font(size).WithOrientation(EnumTextOrientation.Center);
-        SingleComposer = gui.AddStaticText("生存统计",Font(20),Box(12,0,238,32))
-            .AddInset(Box(0,36,250,height-36),3,.85f)
-            .AddStaticText("仅累计生存模式",Font(14),Box(12,48,226,26))
-            .AddDynamicText("",Font(16),Box(16,86,218,30),"stat-time")
-            .AddDynamicText("",Font(16),Box(16,121,218,30),"stat-placed")
-            .AddDynamicText("",Font(16),Box(16,156,218,30),"stat-broken")
-            .AddDynamicText("",Font(16),Box(16,191,218,30),"stat-used")
-            .AddDynamicText("",Font(16),Box(16,226,218,30),"stat-kills")
-            .AddDynamicText("",Font(16),Box(16,261,218,30),"stat-rides")
-            .AddDynamicText("",Font(16),Box(16,296,218,30),"stat-deaths")
-            .AddDynamicText("",Font(16),Box(16,331,218,30),"stat-walk")
-            .AddDynamicText("",Font(16),Box(16,366,218,30),"stat-swim")
-            .AddStaticText("累计数值跨世界保存",Font(13),Box(16,height-44,218,28))
-            .AddStaticText("成就记录",Font(20),BookBox(0,0,164,32))
-            .AddDynamicText(Summary,Font(16).WithOrientation(EnumTextOrientation.Right),BookBox(166,4,238,29),"summary")
-            .AddTextInput(BookBox(0,36,430,32), Search, Font(16), "search")
-            .AddInset(BookBox(0,78,404,height-78),3,.85f)
+        SingleComposer = gui.AddStaticText(Lang.Get("vssamod:title"),Font(20),Box(0,0,164,32))
+            .AddDynamicText(Summary,Font(16).WithOrientation(EnumTextOrientation.Right),Box(166,4,638,29),"summary")
+            .AddTextInput(Box(0,36,430,32), Search, Font(16), "search")
+            .AddInset(Box(0,78,404,height-78),3,.85f)
             .BeginClip(viewport)
                 .AddInteractiveElement(list,"list")
             .EndClip()
@@ -133,30 +116,13 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
             .AddDynamicText("",Center(14),Detail(height-46,46),"source")
             .Compose();
         searchInput = SingleComposer.GetTextInput("search");
-        searchInput.SetPlaceHolderText("搜索成就、条件或模组……");
+        searchInput.SetPlaceHolderText(Lang.Get("vssamod:search-placeholder"));
         searchInput.SetValue(query, false);
         FilterList(false);
-        UpdateStatistics();
         SingleComposer.UnfocusOwnElements();
     }
 
-    public void SetStatistics(int[] values)
-    {
-        stats = values.Length == LifetimeStats.Count ? values : new int[LifetimeStats.Count];
-        if (IsOpened() && active.Length > 0) UpdateStatistics();
-    }
-    private void UpdateStatistics()
-    {
-        string[] keys = ["stat-time", "stat-placed", "stat-broken", "stat-used", "stat-kills", "stat-rides", "stat-deaths", "stat-walk", "stat-swim"];
-        string[] labels = [
-            $"生存时长　{stats[0] / 3600} 小时 {stats[0] / 60 % 60} 分",
-            $"放置方块　{stats[1]:N0}", $"挖掘方块　{stats[2]:N0}", $"交互次数　{stats[3]:N0}",
-            $"击败生物　{stats[4]:N0}", $"骑乘次数　{stats[5]:N0}", $"死亡次数　{stats[6]:N0}",
-            $"徒步距离　{stats[7]:N0} 格", $"游泳距离　{stats[8]:N0} 格"];
-        for (int i = 0; i < keys.Length; i++) SingleComposer.GetDynamicText(keys[i]).SetNewText(labels[i]);
-    }
-
-    private string Source(Node n) => n.Gate is "" or "!lore" ? "原版游戏" : capi.ModLoader.GetMod(n.Mod)?.Info.Name ?? n.Mod;
+    private string Source(Node n) => n.Gate is "" or "!lore" ? Lang.Get("vssamod:source-base") : capi.ModLoader.GetMod(n.Mod)?.Info.Name ?? n.Mod;
     private void Search(string text)
     {
         query = text;
@@ -173,7 +139,7 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
         var included = matches.ToHashSet();
         list.FilterCells(cell => cell is Card card && included.Contains(card.Node));
         if (selected == null || !matches.Contains(selected)) selected = matches.FirstOrDefault();
-        SingleComposer.GetDynamicText("empty").SetNewText(matches.Length == 0 ? "没有找到匹配的成就" : "");
+        SingleComposer.GetDynamicText("empty").SetNewText(matches.Length == 0 ? Lang.Get("vssamod:no-results") : "");
         if (selected != null) ShowDetails(selected);
         else foreach (string key in new[] { "branch", "name", "state", "condition", "flavor", "source" })
             SingleComposer.GetDynamicText(key).SetNewText("");
@@ -225,6 +191,10 @@ internal sealed class TreeDialog(ICoreClientAPI api, Dictionary<int,int> progres
     {
         if (!args.IsHandled && SingleComposer.Bounds.PointInside(capi.Input.MouseX,capi.Input.MouseY))
             base.OnMouseWheel(args);
+    }
+    public override void OnGuiClosed()
+    {
+        closeOther();
     }
 
     private void DrawIcon(Node node, double x, double y, double size)

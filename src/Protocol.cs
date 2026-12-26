@@ -24,7 +24,7 @@ public sealed class Snapshot
 
 internal sealed class LifetimeStats
 {
-    public const int Count = 9;
+    public const int Count = 15;
     public int[] Values { get; set; } = new int[Count];
     public bool Add(int index, int amount = 1)
     {
@@ -32,6 +32,12 @@ internal sealed class LifetimeStats
         int next = (int)Math.Min(int.MaxValue, (long)Values[index] + amount);
         if (next == Values[index]) return false;
         Values[index] = next;
+        return true;
+    }
+    public bool Max(int index, int value)
+    {
+        if (index < 0 || index >= Count || value <= Values[index]) return false;
+        Values[index] = value;
         return true;
     }
 }

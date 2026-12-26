@@ -3,6 +3,10 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Config;
 int checks = 0;
 void Check(bool b, string text) { if (!b) throw new Exception(text); checks++; }
+var stats = new LifetimeStats();
+Check(stats.Values.Length == 15, "survival statistics schema includes all tracked values");
+Check(stats.Add(1, 7) && stats.Values[1] == 7 && !stats.Add(1, 0), "statistics add positive amounts");
+Check(stats.Max(11, 120) && stats.Values[11] == 120 && !stats.Max(11, 80), "maximum statistics only increase");
 foreach (float scale in new[] { 1f, 1.5f, 2f })
 {
     RuntimeEnv.GUIScale = scale;
@@ -42,6 +46,7 @@ foreach (float scale in new[] { 1f, 1.5f, 2f })
     }
 }
 Console.WriteLine($"{checks} native GUI list checks passed");
+LanguageChecks.Run(Check);
 HotkeyChecks.Run(Check);
 HudChecks.Run(Check);
 if (args.Contains("--preview"))

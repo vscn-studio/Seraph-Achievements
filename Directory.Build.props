@@ -7,7 +7,7 @@
     <Deterministic>true</Deterministic>
     <Authors>HansJack</Authors>
     <Copyright>Copyright (c) 2026 HansJack</Copyright>
-    <Version>26.12.6</Version>
+    <Version>26.12.7</Version>
     <VsGamePath Condition="'$(VsGamePath)' == ''">$(VS_GAME)</VsGamePath>
     <VsGamePath Condition="'$(VsGamePath)' == ''">D:/MVL/Release/1.22.8</VsGamePath>
   </PropertyGroup>

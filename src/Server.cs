@@ -15,7 +15,10 @@ public sealed class AchievementServer : ModSystem
         public bool StatsDirty;
         public readonly Dictionary<string, int> Items = [];
         public EntityPos? Last;
+        public EntityPos? LastMounted;
         public double Walk, Swim;
+        public double RideDistance;
+        public int? LastDay;
         public bool Dirty = true;
         public double SurvivalSeconds;
     }
@@ -34,7 +37,12 @@ public sealed class AchievementServer : ModSystem
         api = server;
         lifetime = api.LoadModConfig<Dictionary<string, LifetimeStats>>("vssamod-lifetime-stats.json") ?? [];
         foreach (var entry in lifetime.Values)
-            if (entry.Values.Length != LifetimeStats.Count) entry.Values = new int[LifetimeStats.Count];
+            if (entry.Values.Length != LifetimeStats.Count)
+            {
+                var migrated = new int[LifetimeStats.Count];
+                Array.Copy(entry.Values, migrated, Math.Min(entry.Values.Length, migrated.Length));
+                entry.Values = migrated;
+            }
         channel = api.Network.RegisterChannel("vssamod").RegisterMessageType<Activity>()
             .RegisterMessageType<Snapshot>().SetMessageHandler<Activity>(Receive);
         api.Event.PlayerReady += Ready;
@@ -75,6 +83,7 @@ public sealed class AchievementServer : ModSystem
             return;
         }
         if (!sessions.TryGetValue(p.PlayerUID, out var s)) return;
+        if (packet.Kind == "statlore") { Record(p, 14); return; }
         if (packet.Kind == "look")
         {
             // Aiming without interacting does not update ServerPlayer.CurrentEntitySelection.
@@ -130,6 +139,12 @@ public sealed class AchievementServer : ModSystem
         if (player == null || player.WorldData.CurrentGameMode != EnumGameMode.Survival ||
             !sessions.TryGetValue(player.PlayerUID, out var session)) return;
         session.StatsDirty |= session.Stats.Add(stat, amount);
+    }
+    private void RecordMaximum(IServerPlayer? player, int stat, int value)
+    {
+        if (player == null || player.WorldData.CurrentGameMode != EnumGameMode.Survival ||
+            !sessions.TryGetValue(player.PlayerUID, out var session)) return;
+        session.StatsDirty |= session.Stats.Max(stat, value);
     }
     private void SaveLifetime() => api.StoreModConfig(lifetime, "vssamod-lifetime-stats.json");
     private void Respawn(IServerPlayer p)
@@ -196,10 +211,16 @@ public sealed class AchievementServer : ModSystem
                 s.SurvivalSeconds += dt / 1000.0;
                 int wholeSeconds = (int)s.SurvivalSeconds;
                 if (wholeSeconds > 0) { s.SurvivalSeconds -= wholeSeconds; Record(s.Player, 0, wholeSeconds); }
+                int day = (int)Math.Floor(api.World.Calendar.TotalDays);
+                if (s.LastDay is { } prior && day > prior) Record(s.Player, 10, day - prior);
+                s.LastDay = day;
             }
+            else s.LastDay = (int)Math.Floor(api.World.Calendar.TotalDays);
             if (e.Alive)
             {
                 Observe(s, e);
+                if (s.Player.WorldData.CurrentGameMode != EnumGameMode.Survival)
+                    s.Walk = s.Swim = s.RideDistance = 0;
                 ScanInventory(s);
             }
             else s.Last = null;
@@ -213,6 +234,25 @@ public sealed class AchievementServer : ModSystem
         var b = s.Book;
         var world = api.World;
         var pos = e.Pos;
+        if (e.MountedOn != null && !s.Player.WorldData.FreeMove)
+        {
+            if (s.Player.WorldData.CurrentGameMode == EnumGameMode.Survival && s.LastMounted is { } oldRide && oldRide.Dimension == pos.Dimension)
+            {
+                double ridden = Math.Sqrt(Math.Pow(pos.X - oldRide.X, 2) + Math.Pow(pos.Z - oldRide.Z, 2));
+                if (ridden <= 8)
+                {
+                    s.RideDistance += ridden;
+                    if (s.RideDistance >= 1)
+                    {
+                        int distance = (int)s.RideDistance;
+                        Record(s.Player, 9, distance);
+                        s.RideDistance %= 1;
+                    }
+                }
+            }
+            s.LastMounted = pos.Copy();
+        }
+        else s.LastMounted = null;
         if (e.MountedOn == null && !s.Player.WorldData.FreeMove)
         {
             if (s.Last is { } old && old.Dimension == pos.Dimension)
@@ -248,8 +288,12 @@ public sealed class AchievementServer : ModSystem
         }
         if (pos.Dimension != 0) return;
         var spawn = world.DefaultSpawnPosition;
-        b.Signal("range", (int)Math.Sqrt(Math.Pow(spawn.X - pos.X, 2) + Math.Pow(spawn.Z - pos.Z, 2)));
+        int range = (int)Math.Sqrt(Math.Pow(spawn.X - pos.X, 2) + Math.Pow(spawn.Z - pos.Z, 2));
+        b.Signal("range", range);
+        RecordMaximum(s.Player, 11, range);
         double height = pos.Y - world.SeaLevel;
+        RecordMaximum(s.Player, 12, Math.Max(0, (int)Math.Floor(height)));
+        RecordMaximum(s.Player, 13, Math.Max(0, (int)Math.Floor(-height)));
         if (height <= -25) b.Signal("valley");
         if (height >= 50) b.Signal("summit");
         if (height >= 85) b.Signal("summit2");
