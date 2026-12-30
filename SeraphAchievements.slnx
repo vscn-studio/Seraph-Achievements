@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SeraphAchievements.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Rules.Tests/Rules.Tests.csproj" />
+    <Project Path="tests/Gui.Tests/Gui.Tests.csproj" />
+    <Project Path="tests/RegistryProbe/RegistryProbe.csproj" />
+  </Folder>
+</Solution>
