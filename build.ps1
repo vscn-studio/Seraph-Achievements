@@ -18,7 +18,7 @@ try {
         throw 'Package version mismatch'
     }
     $files = [ordered]@{ 'modinfo.json' = "$PSScriptRoot\modinfo.json"; "$($info.modid).dll" = $dll }
-    foreach ($key in 'LICENSE','CHANGELOG.md','ASSET-CREDITS.md') {
+    foreach ($key in 'LICENSE','ASSET-CREDITS.md') {
         $files[$key] = (Resolve-Path -LiteralPath $key).Path
     }
     foreach ($lang in 'zh-cn','en') {

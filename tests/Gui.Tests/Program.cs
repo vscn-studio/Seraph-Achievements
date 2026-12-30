@@ -15,7 +15,7 @@ foreach (string path in args.Where(a => a.EndsWith(".zip", StringComparison.Ordi
 {
     using var zip = ZipFile.OpenRead(path);
     Check(zip.Entries.Select(e => e.FullName).Order().SequenceEqual(new[] {
-        "modinfo.json", "vssamod.dll", "LICENSE", "CHANGELOG.md", "ASSET-CREDITS.md",
+        "modinfo.json", "vssamod.dll", "LICENSE", "ASSET-CREDITS.md",
         "assets/vssamod/lang/en.json", "assets/vssamod/lang/zh-cn.json"
     }.Order()), "package includes only the mod, translations and notices");
     using var dll = zip.GetEntry("vssamod.dll")!.Open();
