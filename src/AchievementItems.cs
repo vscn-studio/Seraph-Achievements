@@ -24,7 +24,7 @@ internal sealed class AchievementItems(ICoreClientAPI api)
         }
         if (slots.TryGetValue(node.Index, out var slot)) return slot;
         var stack = Find(node.Icon);
-        if (stack == null && node.Icon != node.Target && node.Action is "have" or "kinds" or "place" or "break" or "stand" or "use")
+        if (stack == null && node.Icon != node.Target && node.Action is "have" or "kinds" or "groups" or "place" or "break" or "stand" or "use" or "aim")
             stack = Find(node.Target);
         stack ??= Find("game:gear-temporal");
         return slots[node.Index] = stack == null ? null : new DummySlot(stack);

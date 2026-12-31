@@ -2,13 +2,13 @@
 
 [简体中文](README.md) · [Changelog](CHANGELOG.md) · [Asset credits](ASSET-CREDITS.md) · [Copyright](LICENSE)
 
-Press **L** to see your survival statistics and achievement journal side by side. The journal covers 240 achievements in 13 chapters, from picking up flint to driving a locomotive. Your enabled mods and the world’s lore setting determine which entries appear. You can play with just the base game.
+Press **L** to see your survival statistics and achievement journal side by side. The journal covers 276 achievements in 13 chapters, from picking up flint to driving a locomotive. Your enabled mods and the world’s lore setting determine which entries appear. You can play with just the base game.
 
 [Browse achievements by chapter](docs/achievements_en.md) · [View the table sorted by mod ID (CSV)](docs/achievements.csv)
 
 ## Installation
 
-Requires Vintage Story 1.22.3 or later. Place `vssamod-26.12.0.zip` in the `Mods` folder of your game data directory. Leave it zipped and remove any previous copy of the mod. In multiplayer, the server and every client need the same version.
+Requires Vintage Story 1.22.3 or later. Place `vssamod-27.1.0.zip` in the `Mods` folder of your game data directory. Leave it zipped and remove any previous copy of the mod. In multiplayer, the server and every client need the same version.
 
 ## Using the journal
 
@@ -30,7 +30,7 @@ Use PowerShell 7 and the .NET 10 SDK in the repository root. Set `VS_GAME` to th
 $env:VS_GAME = 'D:\MVL\Release\1.22.3'
 ./build.ps1
 dotnet run --project tests/Rules.Tests -c Release
-dotnet run --project tests/Gui.Tests -c Release -- artifacts/vssamod-26.12.0.zip
+dotnet run --project tests/Gui.Tests -c Release -- artifacts/vssamod-27.1.0.zip
 ```
 
 The build script writes the ZIP to `artifacts/`. Installation is manual.

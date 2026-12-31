@@ -2,6 +2,7 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
+using Vintagestory.GameContent;
 
 namespace SeraphAchievements;
 
@@ -67,6 +68,12 @@ public sealed class AchievementClient : ModSystem
     private string[] statKeys = [];
     private readonly Dictionary<int,int> values = [];
     private readonly HashSet<string> sent = [];
+    private Node[] aimGoals = [];
+    private Block? lastBlock;
+    private long nextBlockCheck;
+    private ModSystemTutorial? tutorials;
+    private bool checkFirstSteps, checkFieldCourse;
+    private long nextTutorialCheck;
     private AchievementHud? hud;
     private bool synced, reading, character, blueprintOpen, techOpen;
     private long tick, lastEntity, lastReport;
@@ -99,6 +106,15 @@ public sealed class AchievementClient : ModSystem
         }
         for (int i = 0; i + 1 < packet.Values.Length; i += 2)
             values[packet.Values[i]] = packet.Values[i + 1];
+        if (packet.Initial)
+        {
+            var pending = Catalog.All.Where(n => values.TryGetValue(n.Index, out int value) && value < n.Goal);
+            aimGoals = pending.Where(n => n.Action == "aim").ToArray();
+            checkFirstSteps = pending.Any(n => n.Id == "firststeps");
+            checkFieldCourse = pending.Any(n => n.Id == "fieldcourse");
+            if (checkFirstSteps || checkFieldCourse)
+                tutorials = api.ModLoader.GetModSystem<ModSystemTutorial>();
+        }
         if (packet.Stats.Length == LifetimeStats.BaseCount + statKeys.Length)
         {
             lifetimeStats = packet.Stats;
@@ -191,7 +207,8 @@ public sealed class AchievementClient : ModSystem
     {
         if (code?.StartsWith("lore-", StringComparison.Ordinal) == true)
         {
-            Once("lore");
+            // The journal emits a discovery only for new chapters. Several can share a lore code.
+            Report("lore");
             Report("statlore");
         }
     }
@@ -208,6 +225,11 @@ public sealed class AchievementClient : ModSystem
             return;
         }
         var p = api.World.Player;
+        if (tutorials != null && api.ElapsedMilliseconds >= nextTutorialCheck)
+        {
+            nextTutorialCheck = api.ElapsedMilliseconds + 1000;
+            CheckTutorials(tutorials);
+        }
         bool book = false, stats = false, blueprint = false, tech = false;
         foreach (var gui in api.Gui.OpenedGuis)
         {
@@ -218,6 +240,13 @@ public sealed class AchievementClient : ModSystem
             // These optional dialogs have no dedicated toggle key code.
             switch (gui.GetType().FullName)
             {
+                case "CookUi.RecipeWindow":
+                    Once("cookui");
+                    break;
+                case "SeraphCivilizationSimulation.CivilizationCoreHud":
+                    // The slot stays visible. Only the expanded menu accepts keyboard events.
+                    if (gui.ShouldReceiveKeyboardEvents()) Once("civilization");
+                    break;
                 case "Buildwright.Client.BuildwrightWorkspaceDialog":
                     blueprint = true;
                     break;
@@ -238,10 +267,9 @@ public sealed class AchievementClient : ModSystem
             if (p.InventoryManager.ActiveHotbarSlot?.Itemstack?.Collectible.Tool != null) Once("study");
         }
         if (stats && !character) Once("character");
-        if (book && !reading) Once("detail");
         reading = book;
         character = stats;
-        if (p.CurrentBlockSelection?.Block?.Code is { Domain: "game" } block && block.Path.StartsWith("ore-")) Once("ore");
+        ObserveBlock(p.CurrentBlockSelection);
         var target = p.CurrentEntitySelection?.Entity;
         if (target == null) { lastEntity = 0; return; }
         if (target.Tags.Overlaps(animals) && p.Entity.Pos.SquareDistanceTo(target.Pos) <= 36) Once("animal");
@@ -250,6 +278,37 @@ public sealed class AchievementClient : ModSystem
             lastEntity = target.EntityId;
             lastReport = api.World.ElapsedMilliseconds;
             channel.SendPacket(new Activity { Kind = "look", Target = lastEntity });
+        }
+    }
+    private void CheckTutorials(ModSystemTutorial system)
+    {
+        if (checkFirstSteps && system.Tutorials.TryGetValue("firststeps", out var first) && first.Complete)
+        {
+            Report("firststeps");
+            checkFirstSteps = false;
+        }
+        if (checkFieldCourse && system.Tutorials.Any(entry =>
+            entry.Key.StartsWith("seraph-", StringComparison.Ordinal) && entry.Value.Complete))
+        {
+            Report("fieldcourse");
+            checkFieldCourse = false;
+        }
+        if (!checkFirstSteps && !checkFieldCourse) tutorials = null;
+    }
+    private void ObserveBlock(BlockSelection? selection)
+    {
+        var block = selection?.Block;
+        if (block == lastBlock && api.ElapsedMilliseconds < nextBlockCheck) return;
+        lastBlock = block;
+        nextBlockCheck = api.ElapsedMilliseconds + 1000;
+        if (block?.Code is not { } code || selection?.Position == null) return;
+        if (code.Domain == "game" && code.Path.StartsWith("ore-")) Once("ore");
+        string? name = null;
+        foreach (var goal in aimGoals)
+        {
+            if (values[goal.Index] >= goal.Goal || !goal.Matches(name ??= code.ToString())) continue;
+            channel.SendPacket(new Activity { Kind = "aim", Target = block.Id, Position = selection.Position.Copy() });
+            break;
         }
     }
     public override void Dispose()

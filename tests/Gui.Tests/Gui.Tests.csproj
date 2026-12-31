@@ -4,6 +4,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="$(VsGamePath)/VintagestoryAPI.dll" />
+    <Reference Include="$(VsGamePath)/Mods/VSEssentials.dll" />
+    <Reference Include="$(VsGamePath)/Mods/VSSurvivalMod.dll" />
     <Reference Include="$(VsGamePath)/Lib/cairo-sharp.dll" />
     <Reference Include="$(VsGamePath)/Lib/Newtonsoft.Json.dll" />
     <Reference Include="$(VsGamePath)/Lib/protobuf-net.dll" />

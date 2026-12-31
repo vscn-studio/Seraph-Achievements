@@ -1,6 +1,7 @@
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Server;
+using Vintagestory.GameContent;
 
 namespace SeraphAchievements;
 
@@ -17,6 +18,8 @@ public sealed class AchievementServer : ModSystem
         public readonly Dictionary<string, int> Items = [];
         public EntityPos? Last;
         public EntityPos? LastMounted;
+        public BlockSelection? TorchSelection;
+        public AssetLocation? TorchCode;
         public double Walk, Swim;
         public double RideDistance;
         public int? LastDay;
@@ -53,6 +56,7 @@ public sealed class AchievementServer : ModSystem
         api.Event.GameWorldSave += WorldSave;
         api.Event.DidPlaceBlock += Place;
         api.Event.DidBreakBlock += Break;
+        if (api.ModLoader.IsModEnabled("clickuptorches")) api.Event.CanUseBlock += BeforeUse;
         api.Event.DidUseBlock += Use;
         api.Event.OnEntityDeath += Death;
         api.Event.EntityMounted += Mount;
@@ -91,7 +95,14 @@ public sealed class AchievementServer : ModSystem
         }
         if (!sessions.TryGetValue(p.PlayerUID, out var s)) return;
         if (packet.Kind == "statlore") { Record(p, 14); return; }
-        if (packet.Kind == "look")
+        if (packet.Kind == "aim")
+        {
+            if (packet.Position is not { } pos || pos.dimension != p.Entity.Pos.Dimension) return;
+            if (p.Entity.Pos.SquareDistanceTo(pos.X + 0.5, pos.InternalY + 0.5, pos.Z + 0.5) > 100) return;
+            var block = api.World.BlockAccessor.GetBlock(pos);
+            if (block?.Code != null && block.Id == packet.Target) s.Book.Event("aim", block.Code.ToString());
+        }
+        else if (packet.Kind == "look")
         {
             // Aiming without interacting does not update ServerPlayer.CurrentEntitySelection.
             var target = api.World.GetEntityById(packet.Target);
@@ -99,6 +110,16 @@ public sealed class AchievementServer : ModSystem
             double distanceSquared = target.Pos.SquareDistanceTo(p.Entity.Pos);
             if (distanceSquared > 100) return;
             s.Book.Event("look", target.Code.ToString());
+            if (target.Code.Domain == "cartwrightscaravan" && !s.Book.Data.Done.Contains("cartcargo") &&
+                target.GetBehavior<EntityBehaviorAttachable>()?.Inventory is { } cargo)
+            {
+                foreach (ItemSlot slot in cargo)
+                {
+                    if (slot.Itemstack?.Collectible?.Code is not { Domain: "game", Path: "barrel" or "crate" }) continue;
+                    s.Book.Signal("cartcargo");
+                    break;
+                }
+            }
             if (distanceSquared > 9) s.Book.Signal("farlook");
             if (target.Attributes.GetBool("progressivebleeding:active")) s.Book.Signal("bleed");
         }
@@ -187,9 +208,28 @@ public sealed class AchievementServer : ModSystem
         if (api.World.GetBlock(oldId)?.Code is { } code) ActivityEvent(p, "break", code);
         Record(p, 2);
     }
+    // RightClickPickup removes the torch before DidUseBlock. Match the same interaction
+    // so a permission check alone cannot count as a pickup.
+    private bool BeforeUse(IServerPlayer p, BlockSelection sel)
+    {
+        if (p != null && sessions.TryGetValue(p.PlayerUID, out var s) && !s.Book.Data.Done.Contains("clickuptorches") &&
+            api.World.BlockAccessor.GetBlock(sel.Position)?.Code is { Domain: "game" } code && code.Path.StartsWith("torch-"))
+        {
+            s.TorchSelection = sel;
+            s.TorchCode = code;
+        }
+        return true;
+    }
     private void Use(IServerPlayer p, BlockSelection sel)
     {
-        if (api.World.BlockAccessor.GetBlock(sel.Position)?.Code is { } code) ActivityEvent(p, "use", code);
+        var block = api.World.BlockAccessor.GetBlock(sel.Position);
+        if (sessions.TryGetValue(p.PlayerUID, out var s) && s.TorchSelection == sel)
+        {
+            if (block?.Id == 0 && s.TorchCode != null) s.Book.Event("break", s.TorchCode.ToString());
+            s.TorchSelection = null;
+            s.TorchCode = null;
+        }
+        if (block?.Code is { } code) ActivityEvent(p, "use", code);
         Record(p, 3);
     }
     private void Death(Entity entity, DamageSource source)
@@ -228,6 +268,9 @@ public sealed class AchievementServer : ModSystem
             foreach (ItemSlot slot in inv)
             {
                 if (slot?.Itemstack?.Collectible?.Code is not { } code) continue;
+                if (code is { Domain: "immersivemaps", Path: "map-papyrus" or "map-parchment" } &&
+                    slot.Itemstack.Attributes.HasAttribute("mapPositionX") && slot.Itemstack.Attributes.HasAttribute("mapPositionZ"))
+                    s.Book.Signal("charted");
                 string name = code.ToString();
                 s.Items[name] = s.Items.GetValueOrDefault(name) + slot.StackSize;
             }
@@ -325,8 +368,9 @@ public sealed class AchievementServer : ModSystem
                 carrying = true;
                 b.Signal("carry");
                 if (side == "Back") b.Signal("back");
-                var path = stack.Collectible?.Code?.Path ?? world.GetBlock(stack.Id)?.Code?.Path;
-                if (path != null && (path.StartsWith("barrel") || path.StartsWith("chest"))) b.Signal("barrel");
+                var code = stack.Collectible?.Code ?? world.GetBlock(stack.Id)?.Code;
+                if (code is { Domain: "game" } && (code.Path is "crate" or "barrel" || code.Path.StartsWith("chest-")))
+                    b.Signal("barrel");
             }
         }
         s.StatsDirty |= s.Tracker.Observe(s.Stats, s.Player.WorldData.CurrentGameMode == EnumGameMode.Survival,
@@ -387,6 +431,7 @@ public sealed class AchievementServer : ModSystem
         api.Event.GameWorldSave -= WorldSave;
         api.Event.DidPlaceBlock -= Place;
         api.Event.DidBreakBlock -= Break;
+        api.Event.CanUseBlock -= BeforeUse;
         api.Event.DidUseBlock -= Use;
         api.Event.OnEntityDeath -= Death;
         api.Event.EntityMounted -= Mount;

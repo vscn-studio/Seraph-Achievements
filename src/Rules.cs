@@ -14,12 +14,27 @@ internal sealed record Node(int Index, string Chapter, string Branch, string Id,
         "!lore" => lore,
         // The interaction patch does not declare the mod that supplies its locomotives.
         "~yttenhancedinteractionfiltering" => server(Mod) && server("yangtransport"),
+        "~cartcarryonpatch" => server(Mod) && server("cartwrightscaravan") && server("carryon"),
         _ when Gate[0] == '@' => client(Mod),
         _ when Gate[0] == '~' => server(Mod),
         _ => server(Gate)
     };
     private readonly string[] patterns = Target.Split(',').Select(x => x.Contains(':') ? x : "game:" + x).ToArray();
     public bool Matches(string code) => patterns.Any(x => FileSystemName.MatchesSimpleExpression(x, code, false));
+
+    // Each pattern represents one category, independent of material, size or stack count.
+    public int CountGroups(Dictionary<string, int> items)
+    {
+        int count = 0;
+        foreach (string pattern in patterns)
+        foreach (var (code, quantity) in items)
+        {
+            if (quantity <= 0 || !FileSystemName.MatchesSimpleExpression(pattern, code, false)) continue;
+            count++;
+            break;
+        }
+        return count;
+    }
 }
 
 internal static class AchievementSearch
@@ -61,7 +76,7 @@ internal static class Catalog
                 throw new InvalidDataException(line);
             var t = f[2].Split(' ');
             var goal = t.Length == 3 ? int.Parse(t[2]) : 1;
-            if (goal < 1 || t.Length is < 2 or > 3 || t[0] is not ("have" or "kinds" or "signal" or "client" or "use" or "kill" or "look" or "stand" or "place" or "break" or "ride"))
+            if (goal < 1 || t.Length is < 2 or > 3 || t[0] is not ("have" or "kinds" or "groups" or "signal" or "client" or "use" or "kill" or "look" or "aim" or "stand" or "place" or "break" or "ride"))
                 throw new InvalidDataException(line);
             // Use the first achievement in each section as its translation key, even when hidden.
             chapterId ??= f[0];
@@ -126,6 +141,8 @@ internal sealed class Progress
             Set(n, inventory[n.Index]);
         }
         foreach (var n in events["kinds"]) Set(n, inventory[n.Index]);
+        foreach (var n in events["groups"])
+            if (!Data.Done.Contains(n.Id)) Set(n, n.CountGroups(items));
     }
     public void Event(string action, string code)
     {

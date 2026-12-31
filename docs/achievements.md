@@ -1,12 +1,12 @@
-# 炽天使：成就清单 · 26.12.0
+# 炽天使：成就清单 · 27.1.0
 
 [返回说明](../README.md) · [English](achievements_en.md) · [按模组 ID 排序的 CSV 表格](achievements.csv)
 
-共 240 项，其中原版 59 项，152 个可选模组对应 181 项。下表按游戏章节排列。用浏览器搜索模组 ID 可以查到同一模组在不同章节的成就。
+共 276 项，其中原版 59 项，160 个可选模组对应 217 项。下表按游戏章节排列。用浏览器搜索模组 ID 可以查到同一模组在不同章节的成就。
 
 「成就介绍」收录游戏中的趣味文本。解锁时请看「达成条件」。部分条目需要开启世界传说或启用对应模组，具体要求见 CSV 的「显示条件」列。
 
-[荒野初醒 (18)](#荒野初醒) · [泥火与金石 (18)](#泥火与金石) · [田畴与花木 (18)](#田畴与花木) · [百味人间 (18)](#百味人间) · [山川与行旅 (36)](#山川与行旅) · [山林百兽 (18)](#山林百兽) · [匠心百作 (18)](#匠心百作) · [营造与灯火 (21)](#营造与灯火) · [烟火与药香 (18)](#烟火与药香) · [聚落与人情 (18)](#聚落与人情) · [时光与旧闻 (24)](#时光与旧闻) · [旧世残响 (3)](#旧世残响) · [第一轮试炼 (12)](#第一轮试炼)
+[荒野初醒 (18)](#荒野初醒) · [泥火与金石 (18)](#泥火与金石) · [田畴与花木 (18)](#田畴与花木) · [百味人间 (21)](#百味人间) · [山川与行旅 (45)](#山川与行旅) · [山林百兽 (21)](#山林百兽) · [匠心百作 (24)](#匠心百作) · [营造与灯火 (27)](#营造与灯火) · [烟火与药香 (24)](#烟火与药香) · [聚落与人情 (21)](#聚落与人情) · [时光与旧闻 (24)](#时光与旧闻) · [旧世残响 (3)](#旧世残响) · [第一轮试炼 (12)](#第一轮试炼)
 
 ## 荒野初醒
 
@@ -20,7 +20,7 @@
 | Vintage Story | `game` | 围炉夜话 | 有了火，荒野就有了灶间。 | 与篝火互动 | `hearth` |
 | Vintage Story | `game` | 草，真不少 | 屋顶、床铺、柴火，哪样都缺不了它。 | 随身带着 32 份干草 | `straw` |
 | Vintage Story | `game` | 终于有个箱子 | 此后找东西，多了一道工序。 | 放置一只箱子 | `chest` |
-| Vintage Story | `game` | 今晚不睡地上 | 天作被，地作床的日子到头了。 | 放下一张床 | `bed` |
+| Vintage Story | `game` | 今晚不睡地上 | 天作被，地作床的日子到头了。 | 放下一张床或床卷 | `bed` |
 | Duncan's Grass' | `duncansgrass` | 草长莺飞 | 牛羊没见着，草倒割了两捆。 | 随身带着 64 份干草 | `duncansgrass` |
 | Grass to Ropes | `grasstoropes` | 草绳还能这样编 | 一把草软，拧成绳就有了主意。 | 获得草捆、草篮或草箱 | `grasstoropes` |
 | Stone pickaxe | `stonepickaxe` | 石破天惊 | 这回轮到山头喊疼了。 | 获得石镐 | `stonepickaxe` |
@@ -51,7 +51,7 @@
 | Immersive Quicklime Fork | `immersivequicklimefork` | 这灰烫手 | 这一把白粉，可经不起泼冷水。 | 获得生石灰或拱形炉箅 | `immersivequicklimefork` |
 | Stone Quarry | `stonequarryrepckfipil` | 山石开了口 | 找到石头的脾气，一敲就开。 | 获得采石楔、碎石锤或采石凿 | `stonequarryrepckfipil` |
 | Better Nails | `betternails` | 板上钉钉 | 这回木板总该老实了。 | 随身带着 4 份金属钉与箍条 | `betternails` |
-| SmithingPlus | `smithingplusplus` | 趁手的家伙 | 锤子顺手，看什么都像钉子。 | 获得铁锤、钢锤或锻造增强的锤 | `smithingplusplus` |
+| SmithingPlus | `smithingplusplus` | 趁手的家伙 | 锤子顺手，看什么都像钉子。 | 获得铁锤或钢锤 | `smithingplusplus` |
 | Toolsmith | `toolsmith` | 磨刀不误 | 先把手艺磨亮，再去砍柴。 | 获得磨刀石、砂轮或工具工作台 | `toolsmith` |
 
 ## 田畴与花木
@@ -70,7 +70,7 @@
 | Natural Fertilizer | `naturalfertilizer` | 肥水不外流 | 庄稼认得好东西，鼻子另有看法。 | 获得粪肥或天然肥料 | `naturalfertilizer` |
 | Involved Farming | `invfarming` | 让地歇一歇 | 忙完这一茬，地也该放个假。 | 站在休耕土上 | `invfarming` |
 | FarmingRevamped | `farmingrevamped` | 五谷丰登 | 明年再开一垄，凑个齐整。 | 同时携带 4 种谷物 | `farmingrevamped` |
-| 中国农耕 | `chinesefarming` | 老农具真有巧思 | 老把式有老把式的巧劲。 | 获得曲辕犁、三脚耧、独轮车或扁担 | `chinesefarming` |
+| 中国农耕 | `chinesefarming` | 老农具真有巧思 | 老把式有老把式的巧劲。 | 获得曲辕犁、三脚耧或竹扁担 | `chinesefarming` |
 | 中国农耕 | `chinesefarming` | 筒车引水 | 河水自己转着圈上了岸。 | 获得筒车或筒车部件 | `noria` |
 | Archimedes Screw | `thetruearchimedesscrew` | 借个螺旋，把水提上来 | 谁说水只能往低处流？ | 获得提水螺杆或槽段 | `thetruearchimedesscrew` |
 | Wild Farming Fork | `wildfarmingfork` | 把野地请回家 | 林子太远，干脆请它住进院子。 | 获得野生种子或蘑菇基质 | `wildfarmingfork` |
@@ -84,6 +84,9 @@
 | Vintage Story | `game` | 大锅饭 | 一人添把柴，满屋都是香。 | 获得烹饪锅或锅坯 | `pot` |
 | Vintage Story | `game` | 磨盘转起来 | 磨盘转一圈，面包近一步。 | 与手磨互动 | `quern` |
 | Vintage Story | `game` | 火候正好 | 再晚一步，早餐就能拿去烧炭了。 | 获得火候正好的面包 | `bread` |
+| Better Bonfires | `betterbonfires` | 围石成灶 | 石头围了一圈，锅终于坐稳了。 | 与围石篝火互动 | `stonefire` |
+| Better Bonfires | `betterbonfires` | 火光照四邻 | 隔着半座山，邻居也知道开饭了。 | 瞄准一堆正在燃烧的大篝火 | `bonfire` |
+| Cook UI | `cookui` | 锅里还缺什么 | 锅里缺一根胡萝卜，地里缺一场雨。 | 查看 Cook UI 的烹饪配方面板 | `cookui` |
 | Vintage Story | `game` | 瓮中藏秋 | 把秋天装起来，留到雪夜开封。 | 获得陶罐或罐坯 | `crock` |
 | Vintage Story | `game` | 陈香自来 | 牛奶换了个模样，倒更耐人寻味。 | 获得奶酪 | `cheese` |
 | Vintage Story | `game` | 蜜脾别一路偷吃 | 好在蜜蜂没学会算账。 | 随身带着 8 块蜜脾 | `honey` |
@@ -110,6 +113,9 @@
 | Chinese Compass — Sinan and Mariner's Compass | `chinesecompass` | 司南有度 | 总算知道自己往哪边走错了。 | 获得司南、罗盘或司南部件 | `chinesecompass` |
 | Immersive Maps | `immersivemaps` | 纸上山河 | 这一折是山，那一折是河。 | 获得一张沉浸地图 | `immersivemaps` |
 | Spyglass Fork | `spyglassfork` | 那不是一块石头 | 原来山坡上那块会动的石头是熊。 | 获得望远镜 | `spyglassfork` |
+| Immersive Maps | `immersivemaps` | 炭笔问路 | 先画家门口那棵歪脖子树。 | 获得一支制图用的木炭铅笔 | `mappencil` |
+| Immersive Maps API | `immersivemapsapi` | 第一笔落在家门口 | 河拐了三道弯，手指上也多了三道黑印。 | 随身携带一张已绘制的普通沉浸地图 | `charted` |
+| Immersive Maps API | `immersivemapsapi` | 江山入室 | 走了十天的路，从床头到床尾就量完了。 | 瞄准一张挂好的沉浸地图 | `wallmap` |
 | Footprints | `footprints` | 足下生尘 | 回头一望，地上全是来时的脚印。 | 累计徒步 500 格 | `footprints` |
 | Desire Paths | `desirepaths` | 走的人多了 | 第一个人过河，第二个人问路。 | 踏上踩出来的土径 | `desirepaths` |
 | Fast Packed Dirt Paths | `fastpackeddirtpaths` | 这路走着挺稳 | 路面紧实，脚步也轻快了。 | 踏上夯土 | `fastpackeddirtpaths` |
@@ -120,11 +126,17 @@
 | Dynamic Seasonal Temperature | `dynamicseasonaltemperature` | 今天热得像蒸笼 | 这时候就想念地窖那张凉席。 | 经历 30°C 以上的高温 | `dynamicseasonaltemperature` |
 | Algernons Terrain Sampler | `algernonsterrainsampler` | 一览众山小 | 山顶倒是平整，够放一张凳子。 | 登上海平面以上 85 格 | `algernonsterrainsampler` |
 | Ziplines and More | `ziplines` | 一线天开 | 悬崖那头，总算有了着落。 | 获得岩钉、攀爬绳、打结绳或绳桥 | `ziplines` |
-| Shipwright: Vessels of Distant Shores | `shipwright` | 扬帆济海 | 一声长鸣，码头又矮了三分。 | 获得造船模组的船桨、前帆、船具或号角 | `shipwright` |
+| Shipwright: Vessels of Distant Shores | `shipwright` | 扬帆济海 | 船灯刚亮，岸上的灯火已经远了。 | 获得造船模组的船桨、前帆、船具或船灯 | `shipwright` |
 | Walkable Entities | `walkableentities` | 这船能踩上去吗 | 先看脚下，再看风向。 | 将准星对准船或筏子 | `walkableentities` |
 | Clientside Drinkable Interaction Ordering Patch | `yangcoifix` | 路上慢慢喝 | 出门前灌满一壶，走过村口就少了半壶。 | 获得一只烧好的陶壶 | `yangcoifix` |
 | Carried | `carried` | 同舟共济 | 两个人出门，只留下一行脚印。 | 用 Carried 携带同伴或被同伴携带 | `carried` |
 | SheyderMod | `sheydermod` | 太阳还没醒透 | 太阳才露了个头，影子已经走到山脚了。 | 清晨 5 至 6 点站在高于海平面的地面上 | `sheydermod` |
+| AstraTerra | `astraterra` | 掌上星河 | 手一翻，天就亮了。 | 获得烧好的陶制天象盘或金属天象盘 | `skydisc` |
+| AstraTerra | `astraterra` | 天有几尺高 | 量完星星的高度，再猜猜脚下是哪儿。 | 获得一把六分仪 | `sextant` |
+| AstraTerra | `astraterra` | 星星凑近了 | 镜头擦了三遍，那团雾还在天上。 | 获得黄铜望远镜或精密望远镜 | `telescope` |
+| AstraTerra | `astraterra` | 一夜未眠 | 说好只看一颗星，怎么鸡就叫了？ | 架设一台深空望远镜 | `deepsky` |
+| Cataclysm | `cataclysm` | 天上掉下块石头 | 昨夜那道白光，今天硌了脚。 | 获得一块天灾模组的陨石碎片 | `meteorfragment` |
+| Cataclysm | `cataclysm` | 同天不同石 | 这一块沉些，包里的午饭只好先吃了。 | 同时携带两种不同成分的陨石碎片 | `meteorcollection` |
 | Yang's Transport Tycoon | `yangtransport` | 铁道初成 | 先铺到矿口，再想想怎么拐弯。 | 随身带着合计 16 段矿车或标准轨直轨 | `yangtransport` |
 | Yang's Transport Tycoon | `yangtransport` | 峰回路转 | 山不肯让路，铁轨就绕了个弯。 | 获得标准轨弯道、坡道、横移段或分岔 | `railbend` |
 | Extended Rail Set : For YTT | `yttextendedrails` | 岔路通到哪儿 | 图上多画了一笔，扳道工多了半天活。 | 获得扩展铁轨包的交叉道或分岔 | `yttextendedrails` |
@@ -161,17 +173,20 @@
 | Equus: Wild Horses 2.0 | `equusferus` | 鞍辔俱备 | 马还没点头，行头先置齐了。 | 获得野马模组的马笼头或马鞍 | `equusferus` |
 | Jaunt: Extended Riding System | `jaunt` | 得得马蹄 | 耳边有风，脚下有蹄声。 | 骑上马或麋鹿 | `jaunt` |
 | Cartwrights Caravan | `cartwrightscaravan` | 车载半生家 | 车轮一响，半个家都跟着上路。 | 获得商队车辆、雪橇或马车部件 | `cartwrightscaravan` |
-| Cartwrights Caravan and CarryOn Patch | `cartcarryonpatch` | 负重也从容 | 走到车边就能歇肩了。 | 用搬运功能扛起木桶或木箱 | `cartcarryonpatch` |
+| Cartwrights Caravan and CarryOn Patch | `cartcarryonpatch` | 负重也从容 | 走到车边就能歇肩了。 | 用搬运功能扛起木桶、木箱或板条箱 | `cartcarryonpatch` |
 | Mount Logout Guard | `mountlogoutguard` | 先下马，歇一会 | 拴好坐骑，再去客栈过夜。 | 离开马或麋鹿的鞍座 | `mountlogoutguard` |
+| Cartwrights Caravan | `cartwrightscaravan` | 车轮画得圆 | 纸上的轮子转得最轻快。 | 获得卡特赖特的手推车蓝图 | `cartplans` |
+| Cartwrights Caravan | `cartwrightscaravan` | 一篷风雨 | 货物有了遮蔽，赶车的还得找件蓑衣。 | 获得商队车辆的顶棚 | `cartcanopy` |
+| Cartwrights Caravan and CarryOn Patch | `cartcarryonpatch` | 装车启程 | 临走又数了一回，少的那只桶正坐在身下。 | 瞄准装有木桶或板条箱的商队车辆或货摊 | `cartcargo` |
 
 ## 匠心百作
 
 | 模组名称 | 模组 ID | 成就名称 | 成就介绍 | 达成条件 | 成就 ID |
 | --- | --- | --- | --- | --- | --- |
-| Logging Expanded | `loggingmod` | 伐木丁丁 | 树倒了，活儿才刚开始。 | 获得伐木模组的锯架、吊索或劈木墩 | `loggingmod` |
+| Logging Expanded | `loggingmod` | 伐木丁丁 | 树倒了，活儿才刚开始。 | 与伐木模组的锯架、吊索或劈木墩互动 | `loggingmod` |
 | ImmersiveWoodworking | `immersivewoodworking` | 顺木之纹 | 顺着木纹走，少跟木头较劲。 | 获得坑锯、锯木机部件、剥皮铲或锯架 | `immersivewoodworking` |
 | Vintage Story | `game` | 木头终于成板 | 树荫少了一片，屋檐多了一截。 | 随身带着 64 块木板 | `planks` |
-| RKN Generic Crafting | `rkncrafting` | 这件还差最后一锤 | 先搁这儿，明天接着干。 | 获得制作台或半成品 | `rkncrafting` |
+| RKN Generic Crafting | `rkncrafting` | 这件还差最后一锤 | 先搁这儿，明天接着干。 | 获得一件 RKN 半成品 | `rkncrafting` |
 | Immersive Fibercraft | `spinningwheel` | 抽丝成缕 | 一头是亚麻，另一头是衣裳。 | 获得纺织器具、纤维或部件 | `spinningwheel` |
 | Cottage Industry | `cottageindustry` | 作坊也有机器了 | 从前是全家出力，如今轮到机器了。 | 获得家庭工业模组的物品或方块 | `cottageindustry` |
 | Potter's Wheel | `potterwheelfork` | 团团转 | 轮子转得快，手可得稳。 | 获得陶轮 | `potterwheelfork` |
@@ -180,9 +195,15 @@
 | Vintage Story | `game` | 候风而作 | 东风不来，西风也成。 | 获得风车转子 | `wind` |
 | Vintage Story | `game` | 水转不息 | 水不停，磨也不用歇了。 | 放下一座水轮 | `waterwheel` |
 | Tandem Waterwheel Fix | `tandemwaterwheelfix` | 双轮并转 | 这回大家朝一个方向使劲。 | 累计放置两座水轮 | `tandemwaterwheelfix` |
+| Cottage Industry | `cottageindustry` | 磨盘转悠悠 | 苹果转了几圈，蜜蜂就循着香味来了。 | 获得家庭工业的石制水果碾磨机 | `stonemill` |
+| Cottage Industry | `cottageindustry` | 粮仓平地起 | 收成还在地里，仓底先打好了。 | 获得谷物筒仓或发酵筒仓底座 | `silobase` |
+| Cottage Industry | `cottageindustry` | 炉火有根 | 打铁的站在炉底，已经在找梯子了。 | 获得高式锻铁炉炉座 | `highbloomery` |
 | Weaponsmith a Toolsmith addon | `toolsmithweapons` | 披坚执锐 | 兵器有锋，握柄也得合手。 | 获得刀剑、铁矛或钢矛 | `toolsmithweapons` |
-| Guns of History | `gunsofhistory` | 火树银花 | 耳朵捂好了再试。 | 获得火药、火枪、手炮或枪械部件 | `gunsofhistory` |
+| Guns of History | `gunsofhistory` | 火树银花 | 耳朵捂好了再试。 | 获得黑火药、火器或枪械部件 | `gunsofhistory` |
 | Tranq Arrows | `tranqarrows` | 睡一觉再说 | 这一箭，送你进梦乡。 | 获得麻醉箭 | `tranqarrows` |
+| Craftable Locusts | `craftablelocusts` | 捡回一堆腿 | 数到一半，好像有条腿动了一下。 | 获得一只破损的蝗虫 | `locustshell` |
+| Craftable Locusts | `craftablelocusts` | 零件别滚走 | 桌上还差一个，低头看看鞋底。 | 同时携带 3 种机械蝗虫零件 | `locustparts` |
+| Craftable Locusts | `craftablelocusts` | 这回跟我走 | 它认得回家的路，偶尔也认得门。 | 获得一只已改装的青铜蝗虫 | `locustfriend` |
 | Brickyard | `brickyard` | 一砖一瓦，先成形 | 一模一样，原来真是一个模子。 | 获得砖场模具、泥坯或铺层 | `brickyard` |
 | Easy Building | `easybuilding` | 平地起楼 | 墙砌得快，别忘了留门。 | 累计放置 64 块圆石、石砖或木板方块 | `easybuilding` |
 | Survival Complements | `survivalcomplements` | 抬头看看房梁 | 抬头看一眼，心里就踏实了。 | 获得支撑链、屋梁或光面木门 | `survivalcomplements` |
@@ -195,7 +216,7 @@
 | Buildwright Server | `buildwrightserver` | 圈出个院子 | 图上方方正正，实地多出一棵树。 | 累计放置 24 段木栅栏 | `buildwrightserver` |
 | Collision Flow Fields | `collisionflowfields` | 门开得真宽 | 这回连车带货都能进院了。 | 放置一扇原版大型木门 | `collisionflowfields` |
 | Scaffolding | `scaffolding` | 够得着那块了 | 站得高，掉下去也更疼。 | 获得脚手架 | `scaffolding` |
-| VS Roofing Mod | `vsroofing` | 雨总算淋不到头了 | 这回总能听着雨声睡觉了。 | 铺下一片屋顶 | `vsroofing` |
+| VS Roofing Mod | `vsroofing` | 雨总算淋不到头了 | 这回总能听着雨声睡觉了。 | 瞄准一片铺好材料的屋面 | `vsroofing` |
 | Portcullis | `portcullis` | 城门启闭 | 城门一落，今天就打烊。 | 获得吊闸、吊桥、城门或其部件 | `portcullis` |
 | chiseltools | `chiseltools` | 鬼斧神工 | 差一小格，今晚怕是睡不着了。 | 获得雕刻工具模组的物品或方块 | `chiseltools` |
 | Chiseled Block Retention | `cbr` | 方寸见匠心 | 看着空了一角，站上去还挺牢靠。 | 获得凿子或雕刻方块 | `cbr` |
@@ -203,6 +224,9 @@
 | kevinsfurniture | `kevinsfurniture` | 椅子终于不用自己做 | 客人来之前，总算有地方坐了。 | 获得凯文家具模组的物品 | `kevinsfurniture` |
 | Comfy Beds | `comfybeds` | 高枕无忧 | 明早若是起晚了，怪床。 | 获得舒适床铺 | `comfybeds` |
 | Mechanical Locks & Keys | `vsmechanicallocks` | 一把开一把 | 记得别把钥匙锁在屋里。 | 获得机械锁的钥匙、钥匙圈或制钥工具 | `vsmechanicallocks` |
+| Modular Beds | `modularbeds` | 床架初成 | 零件齐了，地上还得再睡一晚。 | 获得一副待组装的模块床架 | `bedframe` |
+| Modular Beds | `modularbeds` | 软硬正合适 | 试躺片刻，醒来已是黄昏。 | 获得羽毛床垫、弹簧床垫或双人床垫 | `mattress` |
+| Modular Beds | `modularbeds` | 床的另一边 | 翻个身，终于还有半张床。 | 瞄准一张装好床垫的模块双人床 | `doublebed` |
 | 自由摆放 | `freeplace` | 挂哪儿好呢 | 锤子向左，凿子往右半寸。 | 放下一座工具架 | `freeplace` |
 | PurposefulStorage | `purposefulstorage` | 各有各的地方 | 今天起，找不到东西可怪不了箱子。 | 获得专用收纳架、展示件或储物柜 | `purposefulstorage` |
 | Storage Tweaks | `storagetweaks` | 第九个柜子放什么 | 第九个箱子，专门放前八个的标签。 | 累计放置 8 只箱柜 | `storagetweaks` |
@@ -212,6 +236,9 @@
 | Torches Contribute Heat | `torchesheat` | 掌心一点暖 | 暖和是暖和，别烫了眉毛。 | 在零下手持点燃的火把 | `torchesheat` |
 | Real Smoke | `realsmoke` | 烟飘到眼前了 | 烟囱的事，今天就办。 | 让真实烟雾飘到眼前 | `realsmoke` |
 | Real Smoke QP's Chisel Tools Patch | `realsmokeqppatch` | 烟囱终于有路 | 雕花再好看，也得留个出烟口。 | 获得雕刻烟囱、火坑、锻炉或烤炉 | `realsmokeqppatch` |
+| Chrissis Vintage Fireworks | `vintagefireworks` | 满桌星屑 | 袖口抖一抖，落下半片星空。 | 获得烟花工作台 | `fireworkbench` |
+| Chrissis Vintage Fireworks | `vintagefireworks` | 一箭上青天 | 这一回，大家记得抬头。 | 获得一枚火箭烟花 | `fireworkrocket` |
+| Chrissis Vintage Fireworks | `vintagefireworks` | 今夜不打烊 | 村口的长凳都搬到广场上来了。 | 放置一台生存模式烟花编排机 | `fireworkshow` |
 
 ## 烟火与药香
 
@@ -223,9 +250,15 @@
 | Seraph A Living Survival Simulation | `vsslssmod` | 饮水思源 | 挑水路上少走几步，肩膀先说了谢。 | 获得井口或井壁 | `well` |
 | Seraph A Living Survival Simulation | `vsslssmod` | 这碗水清了 | 清水一碗，也有好几道工序。 | 获得滤水罐或水处理装置 | `filter` |
 | Seraph A Living Survival Simulation | `vsslssmod` | 濯尽风尘 | 这下总算能把昨天的泥留在昨天。 | 获得浴缸或铜浴缸部件 | `bath` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 井上一块石 | 石座安稳了，井绳也快闲下来了。 | 获得压水井石座 | `pumpbase` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 一压一抬 | 三件小东西，省了两肩的力气。 | 同时带着铁套筒、皮活塞和压水井摇杆 | `pumpparts` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 水往低处流 | 锅嘴转对了，鞋里就没水了。 | 获得沉积导流锅 | `drainpot` |
 | Pyrogenesis Continued | `pyrogenesiscontinued` | 火灭了，炭还在 | 火能燎原，也能乖乖待在炭窑里。 | 随身带着 32 块木炭 | `pyrogenesiscontinued` |
 | Valley of Ashes | `ashes` | 灰也能派上用场 | 灰烬扫进簸箕，还能派上用场。 | 获得植物残渣或草木灰 | `ashes` |
 | Soap and Lye Continued | `soapandlyecontinued` | 一皂涤尘 | 泡沫一搓，手心终于露出本色。 | 获得一块肥皂 | `soapandlyecontinued` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 炊烟有去处 | 总算看得清锅里煮的是什么了。 | 获得生存模拟的石制烟囱 | `chimney` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 人有三急 | 门栓留在里面，别再装反了。 | 放置一座旱厕 | `latrine` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 搓出一捧雪 | 洗完袖口，才想起衣裳原来是白的。 | 获得生存模拟的肥皂粉 | `soapflakes` |
 | Carry On | `carryon` | 扛起来就走 | 箱里的东西不用一件件搬了。 | 用搬运功能抱起或背起物品 | `carryon` |
 | CarryOnLib | `carryonlib` | 背上这点家当 | 打包这回事，原来只差一条背带。 | 用搬运功能把物品背在背上 | `carryonlib` |
 | Seraph Civilization Patches | `vsscpmod` | 车到山前再说 | 马和车之间，就差这么一截木头。 | 获得文明补丁的车辕 | `vsscpmod` |
@@ -234,7 +267,7 @@
 | Dead | `dead` | 故地重游 | 醒来第一件事，想想家当落在哪儿。 | 死亡后重生 | `dead` |
 | Seraph Status HUD | `seraphstatushud` | 药包总算没白带 | 先看看伤势，再打开药包。 | 带着合计 4 份药膏敷料或绷带 | `seraphstatushud` |
 | Seraph Leveling | `seraphleveling` | 熟能生巧 | 手上的茧，比镐头还耐用。 | 累计凿开 100 块岩石 | `seraphleveling` |
-| Classes Removed | `classesremoved` | 三百六十行 | 平民的本事，得看他腰上挂了什么。 | 同时带着 5 种斧、锤、锄、锯或镐 | `classesremoved` |
+| Classes Removed | `classesremoved` | 三百六十行 | 平民的本事，得看他腰上挂了什么。 | 同时携带斧、锤、锄、锯、镐各一把 | `classesremoved` |
 
 ## 聚落与人情
 
@@ -247,7 +280,7 @@
 | Envelopes | `envelopes` | 尺素传情 | 路远山长，几句话也得穿件外衣。 | 获得信封、包裹或封缄用品 | `envelopes` |
 | VintageCanvas | `vintagecanvas` | 胸有成竹 | 这座山先别动，让我画完。 | 获得画布、画架、画笔或颜料 | `vintagecanvas` |
 | Ground Works | `vscngroundworks` | 踩稳了再走 | 下雨天，总算不用扛着鞋走路。 | 踏上石径或木道 | `vscngroundworks` |
-| Seraph Civilization Simulation | `vsscsmod` | 地图上有了村子 | 山水有了名字，村子就不再是个小点。 | 获得文明模拟的空白地图、挂图或文明核心 | `vsscsmod` |
+| Seraph Civilization Simulation | `vsscsmod` | 村里那些事 | 一张小小的菜单，装着全村的大小事。 | 展开炽天使文明模拟的文明核心菜单 | `vsscsmod` |
 | Simple Voice Chat | `simplevoicechat` | 隔墙有人回话 | 到这个距离，说悄悄话就够了。 | 与另一名玩家相距不足 6 格 | `simplevoicechat` |
 | VSInstrumentsRedux | `vsinstrumentsredux` | 此曲故乡来 | 调弦调了半天，邻居已经搬好凳子。 | 获得二胡、长笛、乐谱或留声机物件 | `vsinstrumentsredux` |
 | VS Instruments Redux - Expansion B | `vsinstrumentsreduxexpansionc` | 这屋里快凑成乐队了 | 这回院子怕是坐不下了。 | 获得扩展包的座式乐器、陶笛、班卓琴或手风琴 | `vsinstrumentsreduxexpansionc` |
@@ -258,6 +291,9 @@
 | Better Handbook | `betterhandbook` | 开卷有益 | 凡事先翻书，能少走不少冤枉路。 | 打开生存手册 | `betterhandbook` |
 | Seraph Survival Guide | `seraphguide` | 先认认自己 | 认得山川草木，也得认得自己。 | 打开角色界面 | `seraphguide` |
 | Seraph Survival Guide Package | `seraphguidepackage` | 看明白再抡 | 书上说得容易，抡起来才知道轻重。 | 手持一件工具时打开生存手册 | `seraphguidepackage` |
+| Seraph Survival Guide | `seraphguide` | 学会自己走 | 手册合上了，火把还亮着。 | 完成炽天使生存指南的入门教程 | `firststeps` |
+| RKN Generic Crafting | `rkncrafting` | 铺开来做 | 往左挪一格，这下对了。 | 与铺好的 RKN 制作台面互动 | `craftsurface` |
+| Seraph Survival Guide Package | `seraphguidepackage` | 照着做一回 | 翻到磨破的那页，指尖已经记住了。 | 完成生存指南包中的一项实操教程 | `fieldcourse` |
 
 ## 时光与旧闻
 
@@ -301,12 +337,12 @@
 | 模组名称 | 模组 ID | 成就名称 | 成就介绍 | 达成条件 | 成就 ID |
 | --- | --- | --- | --- | --- | --- |
 | Guns of History | `gunsofhistory` | 火药带足了吗 | 火绳未燃，先把耳朵捂好。 | 备齐 8 份火药或火药角 | `powderhorn` |
-| Guns of History | `gunsofhistory` | 袖里惊雷 | 一声惊雷出袖，邻居以为天又变了。 | 获得手炮或火枪 | `handcannon` |
+| Guns of History | `gunsofhistory` | 袖里惊雷 | 一声惊雷出袖，邻居以为天又变了。 | 获得手铳、火矛筒、长枪或手枪 | `handcannon` |
 | Guns of History | `gunsofhistory` | 铳管、火药，还差什么 | 铳管、火药、引火物，少一样都只剩一根铁棍。 | 备齐 4 份火器零件 | `gunsmith` |
 | Herbal Infusions - Medicinals | `herbalmedicinals` | 药香从这张桌上来 | 药炉才起烟，草木先报了名。 | 备好一张药剂工作台 | `herbalbench` |
 | Herbal Infusions - Medicinals | `herbalmedicinals` | 一剂安神 | 良药入口前，先问清这剂是给谁的。 | 备下 3 份草药制剂 | `herbalremedy` |
-| Herbal Infusions - Smokeables | `herbalsmokeables` | 炉香袅袅 | 香烟袅袅，屋里倒像真有闲情了。 | 备下熏香与香具 | `incense` |
-| VintageCanvas | `vintagecanvas` | 落笔成景 | 山河还在原处，先请它住进画里。 | 备好画布与大画布 | `canvas` |
+| Herbal Infusions - Smokeables | `herbalsmokeables` | 炉香袅袅 | 香烟袅袅，屋里倒像真有闲情了。 | 随身带着合计 4 件线香或香炉 | `incense` |
+| VintageCanvas | `vintagecanvas` | 落笔成景 | 山河还在原处，先请它住进画里。 | 随身带着合计 4 幅普通或大画布 | `canvas` |
 | VintageCanvas | `vintagecanvas` | 颜色还差一笔 | 青赤黄白黑，调到最后还是缺一抹天光。 | 备齐 8 份颜料或色料 | `pigments` |
 | VintageCanvas | `vintagecanvas` | 开卷见山 | 墙上多了一座山，屋子忽然有了远方。 | 备好画架或壁画材料 | `gallery` |
 | Vinconomy | `vinconomy` | 柜上有货 | 柜台擦亮了，第一位客人还在路上。 | 备好 3 件商铺器具 | `shop` |

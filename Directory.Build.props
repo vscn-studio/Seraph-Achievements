@@ -7,7 +7,7 @@
     <Deterministic>true</Deterministic>
     <Authors>HansJack</Authors>
     <Copyright>Copyright (c) 2026 HansJack. All rights reserved.</Copyright>
-    <Version>26.12.0</Version>
+    <Version>27.1.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <VsGamePath Condition="'$(VsGamePath)' == ''">$(VS_GAME)</VsGamePath>
     <VsGamePath Condition="'$(VsGamePath)' == '' and Exists('D:/MVL/Release/1.22.3/VintagestoryAPI.dll')">D:/MVL/Release/1.22.3</VsGamePath>

@@ -74,6 +74,8 @@ def visibility(row):
         return "原版"
     if row["mod"] == "yttenhancedinteractionfiltering":
         return "服务端同时启用该模组和 yangtransport"
+    if row["mod"] == "cartcarryonpatch":
+        return "服务端同时启用该模组、cartwrightscaravan 和 carryon"
     return "客户端启用该模组" if row["gate"].startswith("@") else "服务端启用该模组"
 
 
@@ -141,17 +143,26 @@ def check_registry(directory, rows, mods):
         return (directory / (name + ".txt")).read_text(encoding="utf-8-sig").splitlines()
 
     enabled = set(lines("enabled"))
-    items, entities = lines("items"), lines("entities")
+    items, blocks, entities = lines("items"), lines("blocks"), lines("entities")
     print(directory, len(items), len(entities), "absent mods:", sorted(set(mods) - enabled))
     for row in rows:
         op, key, *rest = row["rule"].split()
         if op in ("signal", "client") or row["mod"] not in enabled:
             continue
-        pool = entities if op in ("kill", "ride", "look") else items
+        pool = items
+        if op in ("kill", "ride", "look"):
+            pool = entities
+        elif op in ("place", "use", "break", "stand", "aim"):
+            pool = blocks
         found = set()
         for pattern in key.split(","):
-            found.update(fnmatch.filter(pool, pattern if ":" in pattern else "game:" + pattern))
-        if len(found) < (int(rest[0]) if op == "kinds" else 1):
+            matches = fnmatch.filter(pool, pattern if ":" in pattern else "game:" + pattern)
+            if op == "groups":
+                if matches:
+                    found.add(pattern)
+            else:
+                found.update(matches)
+        if len(found) < (int(rest[0]) if op in ("kinds", "groups") else 1):
             print("unmatched", row["id"], row["rule"], len(found))
 
 

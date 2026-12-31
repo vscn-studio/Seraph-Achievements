@@ -1,6 +1,7 @@
 using Newtonsoft.Json;
 using ProtoBuf;
 using SeraphAchievements;
+using Vintagestory.API.MathTools;
 
 internal static class StatisticsChecks
 {
@@ -48,6 +49,9 @@ internal static class StatisticsChecks
         });
         check(packet.Stats.Length == LifetimeStats.BaseCount + packet.StatKeys.Length &&
             packet.Stats[LifetimeStats.BaseCount + Array.IndexOf(packet.StatKeys, "carry")] == 2, "stat keys and values round trip");
+        var aim = Serializer.DeepClone(new Activity { Kind = "aim", Target = 42, Position = new BlockPos(31, 122, 65, 2) });
+        check(aim.Kind == "aim" && aim.Target == 42 && aim.Position is { X: 31, Y: 122, Z: 65, dimension: 2 },
+            "block selection preserves target, coordinates and dimension");
 
         foreach (string directory in args.Where(Directory.Exists))
         {

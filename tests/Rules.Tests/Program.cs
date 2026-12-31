@@ -8,12 +8,12 @@ void Check(bool expected, string message)
     if (!expected) throw new Exception(message);
     checks++;
 }
-Check(all.Length == 240 && all.Select(n => n.Chapter).Distinct().Count() == 13, "catalog layout");
-Check(all.All(n => n.Icon == n.Target && n.Action is "have" or "kinds" or "place" or "break" or "use" or "stand" ||
+Check(all.Length == 276 && all.Select(n => n.Chapter).Distinct().Count() == 13, "catalog layout");
+Check(all.All(n => n.Icon == n.Target && n.Action is "have" or "kinds" or "groups" or "place" or "break" or "use" or "stand" or "aim" ||
     n.Icon.Split(',').All(code => code.Contains(':'))), "icons use collectible objectives or explicit game/mod codes");
 Check(all.GroupBy(n => (n.Chapter,n.Branch)).All(g => g.Count() == 3), "branches");
 Check(all.Select(n => n.Title).Distinct().Count() == all.Length, "titles");
-Check(all.Where(n => n.Gate is not ("" or "!lore")).Select(n => n.Mod).Distinct().Count() == 152, "pack");
+Check(all.Where(n => n.Gate is not ("" or "!lore")).Select(n => n.Mod).Distinct().Count() == 160, "pack");
 Check(all.Count(n => n.Enabled(_ => false, _ => false, true)) == 59, "vanilla");
 Check(!map["lore"].Enabled(_ => true,_ => true,false), "lore disabled");
 Check(!map["betterhandbook"].Enabled(_ => true,_ => false,true), "client mods");
@@ -23,6 +23,10 @@ Check(Catalog.ClientMods.IsSupersetOf(["buildwright", "yangcoifix", "sheydermod"
 Check(!map["buildwrightserver"].Enabled(_ => false, _ => true, true), "blueprint client does not enable server building goals");
 Check(!map["buildwright"].Enabled(_ => true, _ => false, true), "blueprint server does not enable client dialog");
 Check(!map["yttenhancedinteractionfiltering"].Enabled(id => id != "yangtransport", _ => true, true), "interaction patch alone has no trains");
+Check(!map["cartcargo"].Enabled(id => id != "cartwrightscaravan", _ => true, true), "cargo requires carts");
+Check(!map["cartcarryonpatch"].Enabled(id => id != "carryon", _ => true, true), "carrying requires Carry On");
+Check(map["cookui"].Enabled(_ => false, id => id == "cookui", true) &&
+    !map["cookui"].Enabled(_ => true, _ => false, true), "Cook UI is client-only");
 Check(AchievementSearch.Matches(map["flint"], "金石", "原版游戏"), "search title");
 Check(AchievementSearch.Matches(map["flint"], "燧石", "原版游戏"), "search condition");
 Check(AchievementSearch.Matches(map["flint"], "原版 石上", "原版游戏"), "search chapter and source");
@@ -130,6 +134,55 @@ Expect("vssttmod", 1);
 Expect("integratedmodmanager", 0);
 Check(b.Data.Done.Contains("yangtransport") && !b.Active.Contains(map["yangtransport"]), "hidden pack progress retained");
 
+// Real pack codes: categories ignore material and size, while kinds count distinct collectibles.
+b = new(new Journal(), all);
+b.Inventory(new() { ["game:axe-copper"] = 1, ["game:axe-iron"] = 1, ["game:axe-steel"] = 1,
+    ["game:axe-flint"] = 1, ["game:axe-gold"] = 1, ["cataclysm:meteorfragment-stone-small"] = 3,
+    ["cataclysm:meteorfragment-stone-large"] = 2, ["craftablelocusts:parts-head"] = 3 });
+Expect("classesremoved", 1);
+Expect("meteorfragment", 1);
+Expect("meteorcollection", 1);
+Expect("locustparts", 1);
+b.Inventory(new() { ["game:axe-iron"] = 1, ["game:hammer-iron"] = 1, ["game:hoe-iron"] = 1,
+    ["game:saw-iron"] = 1, ["game:pickaxe-iron"] = 1, ["cataclysm:meteorfragment-stone-small"] = 1,
+    ["cataclysm:meteorfragment-iron-small"] = 1, ["craftablelocusts:parts-head"] = 1,
+    ["craftablelocusts:parts-limbs"] = 3, ["craftablelocusts:parts-lamp"] = 1 });
+Expect("classesremoved", 5);
+Expect("meteorcollection", 2);
+Expect("locustparts", 3);
+b.Inventory(new() { ["cartwrightscaravan:cartschematics-carts"] = 1 });
+Expect("cartplans", 1);
+Expect("cartwrightscaravan", 0);
+b.Inventory(new() { ["cartwrightscaravan:cartsideboard-cloth-blue"] = 1 });
+Expect("cartwrightscaravan", 1);
+b.Event("place", "game:barrelcactus-normal");
+b.Event("place", "game:barrel");
+b.Event("place", "game:crate");
+Expect("commercially", 2);
+b.Inventory(new() { ["game:paperlantern-off"] = 1, ["gunsofhistory:handcannontube-iron"] = 1,
+    ["vintagecanvas:paintjar-blue-raw"] = 1, ["em:ash-inorganic-rock-dry"] = 1, ["game:door-ruined-sleek1"] = 1 });
+Expect("billposting", 0);
+Expect("gunsofhistory", 1);
+Expect("handcannon", 0);
+Expect("vintagecanvas", 0);
+Expect("ashes", 0);
+Expect("survivalcomplements", 0);
+b.Inventory(new() { ["game:paper-parchment"] = 1, ["gunsofhistory:handcannon-iron"] = 1,
+    ["vintagecanvas:largecanvas-landscape-none-oak-north"] = 1, ["em:ash-organic-wood-dry"] = 1,
+    ["game:beam-ridge-oak-free"] = 1, ["game:creature-locust-bronze-hacked"] = 1 });
+foreach (var id in new[] { "billposting", "handcannon", "vintagecanvas", "ashes", "survivalcomplements", "locustfriend" })
+    Expect(id, 1);
+b.Event("aim", "vsroofing:roof-bare-east");
+b.Event("aim", "modularbeds:doublebed-unassembled-left-head-north");
+Expect("vsroofing", 0);
+Expect("doublebed", 0);
+b.Event("aim", "modularbeds:doublebed-feather-left-head-north");
+b.Event("aim", "vsroofing:roof-filled-east");
+b.Event("aim", "immersivemapsapi:mountedmap-papyrus");
+b.Event("use", "loggingmod:sawhorse-east");
+b.Event("client", "civilization");
+foreach (var id in new[] { "doublebed", "vsroofing", "wallmap", "loggingmod", "vsscsmod" }) Expect(id, 1);
+
 foreach (var n in all.Where(n => n.Target is not ("total" or "complete")))
 {
     b = new(new Journal(),all);
@@ -138,7 +191,12 @@ foreach (var n in all.Where(n => n.Target is not ("total" or "complete")))
     switch (n.Action)
     {
         case "have": b.Inventory(new(){[code]=n.Goal}); break;
-        case "kinds": b.Inventory(Enumerable.Range(1,n.Goal).ToDictionary(i => code + i, _ => 1)); break;
+        case "kinds" when !n.Target.Contains(','):
+            b.Inventory(Enumerable.Range(1,n.Goal).ToDictionary(i => code + i, _ => 1)); break;
+        case "groups":
+        case "kinds":
+            b.Inventory(n.Target.Split(',').Select(p => p.Contains(':') ? p : "game:" + p)
+                .ToDictionary(p => p.Replace("*", "example"), _ => 1)); break;
         case "signal": b.Signal(n.Target,n.Goal); break;
         default: for(int i=0;i<n.Goal;i++) b.Event(n.Action,n.Action=="client" ? n.Target : code); break;
     }

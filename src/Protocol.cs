@@ -1,4 +1,5 @@
 using ProtoBuf;
+using Vintagestory.API.MathTools;
 
 namespace SeraphAchievements;
 
@@ -9,6 +10,7 @@ public sealed class Activity
     [ProtoMember(2)] public string[] Mods { get; set; } = [];
     // Field 3 formerly held redundant catalog indices. The server selects active rules.
     [ProtoMember(4)] public long Target { get; set; }
+    [ProtoMember(5)] public BlockPos? Position { get; set; }
 }
 
 [ProtoContract]

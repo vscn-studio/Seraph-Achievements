@@ -1,12 +1,12 @@
-# Seraph Achievements · 26.12.0
+# Seraph Achievements · 27.1.0
 
 [Back to README](../README_en.md) · [简体中文](achievements.md) · [CSV sorted by mod ID](achievements.csv)
 
-The journal contains 240 achievements, including 59 for the base game and 181 across 152 optional mods. Search for a mod ID to find its entries across chapters.
+The journal contains 276 achievements, including 59 for the base game and 217 across 160 optional mods. Search for a mod ID to find its entries across chapters.
 
 The description is the flavor text shown in the journal. The requirement tells you how to unlock the achievement. Some entries depend on world lore settings or enabled mods.
 
-[Wild Awakening (18)](#wild-awakening) · [Clay and Metal (18)](#clay-and-metal) · [Fields in Bloom (18)](#fields-in-bloom) · [At the Table (18)](#at-the-table) · [On the Road (36)](#on-the-road) · [Wild Neighbors (18)](#wild-neighbors) · [The Workshop (18)](#the-workshop) · [Hearth and Home (21)](#hearth-and-home) · [Herbs and Health (18)](#herbs-and-health) · [Village Life (18)](#village-life) · [Time and Tales (24)](#time-and-tales) · [Old Echoes (3)](#old-echoes) · [First Trials (12)](#first-trials)
+[Wild Awakening (18)](#wild-awakening) · [Clay and Metal (18)](#clay-and-metal) · [Fields in Bloom (18)](#fields-in-bloom) · [At the Table (21)](#at-the-table) · [On the Road (45)](#on-the-road) · [Wild Neighbors (21)](#wild-neighbors) · [The Workshop (24)](#the-workshop) · [Hearth and Home (27)](#hearth-and-home) · [Herbs and Health (24)](#herbs-and-health) · [Village Life (21)](#village-life) · [Time and Tales (24)](#time-and-tales) · [Old Echoes (3)](#old-echoes) · [First Trials (12)](#first-trials)
 
 ## Wild Awakening
 
@@ -20,7 +20,7 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Vintage Story | `game` | Fireside Tales | A little fire turns the wilderness into a kitchen. | Use a firepit | `hearth` |
 | Vintage Story | `game` | Hay There | A roof, a bed, a fire. It all starts with grass. | Carry 32 pieces of dry grass | `straw` |
 | Vintage Story | `game` | At Last, a Chest | Now there’s one more place to look for things. | Place a chest | `chest` |
-| Vintage Story | `game` | Off the Ground | The earth can keep its stones tonight. | Place a bed | `bed` |
+| Vintage Story | `game` | Off the Ground | The earth can keep its stones tonight. | Place a bed or bedroll | `bed` |
 | Duncan's Grass' | `duncansgrass` | A Cut Above | Two bundles of fodder and no sheep in sight. | Carry 64 pieces of dry grass | `duncansgrass` |
 | Grass to Ropes | `grasstoropes` | Twist and Weave | Give a handful of grass a twist and it holds fast. | Obtain a grass bundle, basket or chest | `grasstoropes` |
 | Stone pickaxe | `stonepickaxe` | Rock Meets Rock | This time it’s the mountain’s turn to wince. | Obtain a stone pickaxe | `stonepickaxe` |
@@ -51,7 +51,7 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Immersive Quicklime Fork | `immersivequicklimefork` | Hot Stuff | Mind the splash. This powder bites back. | Obtain quicklime or a domed grate | `immersivequicklimefork` |
 | Stone Quarry | `stonequarryrepckfipil` | Split Decision | Find the grain and a single tap will do. | Obtain a quarry wedge, rubble hammer or chisel | `stonequarryrepckfipil` |
 | Better Nails | `betternails` | Nailed It | That plank is staying put. | Carry 4 sets of metal nails and strips | `betternails` |
-| SmithingPlus | `smithingplusplus` | Hammer Time | Suddenly everything looks like a nail. | Obtain an iron, steel or SmithingPlus hammer | `smithingplusplus` |
+| SmithingPlus | `smithingplusplus` | Hammer Time | Suddenly everything looks like a nail. | Obtain an iron or steel hammer | `smithingplusplus` |
 | Toolsmith | `toolsmith` | Hone Your Craft | A little time at the wheel saves a lot at the stump. | Get a whetstone, grindstone or Toolsmith workbench | `toolsmith` |
 
 ## Fields in Bloom
@@ -70,7 +70,7 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Natural Fertilizer | `naturalfertilizer` | Nothing Wasted | The crops love it. Your nose disagrees. | Obtain manure or natural fertilizer | `naturalfertilizer` |
 | Involved Farming | `invfarming` | A Season Off | After that harvest the field deserves a holiday. | Stand on fallow soil | `invfarming` |
 | FarmingRevamped | `farmingrevamped` | A Bumper Crop | Perhaps there’s room for one more row next year. | Carry 4 kinds of grain at once | `farmingrevamped` |
-| Chinese Farming | `chinesefarming` | Old Farm Wisdom | The old hands know how to spare their backs. | Get a plow, seed drill, wheelbarrow or carrying pole | `chinesefarming` |
+| Chinese Farming | `chinesefarming` | Old Farm Wisdom | The old hands know how to spare their backs. | Obtain a curved plow, seed drill or bamboo carrying pole | `chinesefarming` |
 | Chinese Farming | `chinesefarming` | Round and Round | The river lifts itself onto the bank. | Obtain a noria or one of its parts | `noria` |
 | Archimedes Screw | `thetruearchimedesscrew` | Water Runs Uphill | All it takes is a little twist. | Obtain a water screw or trough section | `thetruearchimedesscrew` |
 | Wild Farming Fork | `wildfarmingfork` | Bring the Wild Home | The woods are far away. Invite them over. | Obtain wild seeds or mushroom substrate | `wildfarmingfork` |
@@ -84,6 +84,9 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Vintage Story | `game` | Enough for All | Everyone adds a stick and the whole house smells good. | Obtain a raw or fired cooking pot | `pot` |
 | Vintage Story | `game` | Daily Grind | Each turn brings you a little closer to bread. | Use a quern | `quern` |
 | Vintage Story | `game` | Just Right | Another minute and breakfast would be charcoal. | Obtain perfectly baked bread | `bread` |
+| Better Bonfires | `betterbonfires` | A Ring of Stone | A few stones and the pot stops rocking. | Interact with a stone firepit | `stonefire` |
+| Better Bonfires | `betterbonfires` | A Beacon for Supper | Across the valley, someone sets out a plate. | Aim at a burning bonfire | `bonfire` |
+| Cook UI | `cookui` | One Carrot Short | The pot needs a carrot. The garden needs rain. | View the Cook UI cooking recipe panel | `cookui` |
 | Vintage Story | `game` | Autumn in a Jar | Seal up autumn and open it on a snowy night. | Obtain a raw or fired crock | `crock` |
 | Vintage Story | `game` | Aged to Perfection | Milk gets more interesting with age. | Obtain cheese | `cheese` |
 | Vintage Story | `game` | Sticky Fingers | Good thing bees never learned to count. | Carry 8 honeycombs | `honey` |
@@ -110,6 +113,9 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Chinese Compass — Sinan and Mariner's Compass | `chinesecompass` | True Bearings | At last you know which way you went wrong. | Obtain a sinan, a compass or a sinan part | `chinesecompass` |
 | Immersive Maps | `immersivemaps` | Folded Lands | A mountain in one fold, a river in the next. | Obtain a map from Immersive Maps | `immersivemaps` |
 | Spyglass Fork | `spyglassfork` | That Rock Moved | The boulder on the hillside is a bear. | Obtain a spyglass | `spyglassfork` |
+| Immersive Maps | `immersivemaps` | A Charcoal Trail | Start with the crooked tree outside your door. | Obtain a charcoal map pencil | `mappencil` |
+| Immersive Maps API | `immersivemapsapi` | The First Stroke | Three bends in the river, three smudges on your hand. | Carry a charted, non-temporal Immersive Map | `charted` |
+| Immersive Maps API | `immersivemapsapi` | The World Indoors | Ten days of walking fit between the bedposts. | Aim at a mounted Immersive Map | `wallmap` |
 | Footprints | `footprints` | Dusty Boots | Look back. Your feet have drawn a map. | Walk a total of 500 blocks | `footprints` |
 | Desire Paths | `desirepaths` | A Path Appears | One traveler takes a shortcut. The next follows. | Step onto a well-trodden dirt path | `desirepaths` |
 | Fast Packed Dirt Paths | `fastpackeddirtpaths` | Firm Footing | A firm road puts a spring in your step. | Step onto packed dirt | `fastpackeddirtpaths` |
@@ -120,11 +126,17 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Dynamic Seasonal Temperature | `dynamicseasonaltemperature` | Baking Out Here | That cool spot in the cellar sounds lovely. | Experience a temperature of 30°C or higher | `dynamicseasonaltemperature` |
 | Algernons Terrain Sampler | `algernonsterrainsampler` | Top of the World | Just enough flat ground for a stool. | Reach 85 blocks above sea level | `algernonsterrainsampler` |
 | Ziplines and More | `ziplines` | Across the Gap | At last, a way to reach the other side. | Get a piton, climbing rope, knotted rope or rope bridge | `ziplines` |
-| Shipwright: Vessels of Distant Shores | `shipwright` | Set Sail | One blast of the horn and the pier starts shrinking. | Get an oar, jib, boat part or horn from Shipwright | `shipwright` |
+| Shipwright: Vessels of Distant Shores | `shipwright` | Set Sail | By lantern light, the lights ashore are fading. | Obtain a Shipwright oar, jib, boat fitting or ship lantern | `shipwright` |
 | Walkable Entities | `walkableentities` | All Aboard? | Check your footing before you check the wind. | Aim at a boat or raft | `walkableentities` |
 | Clientside Drinkable Interaction Ordering Patch | `yangcoifix` | One for the Road | Half empty already and the village is still in sight. | Obtain a fired jug | `yangcoifix` |
 | Carried | `carried` | Two for the Road | Two travelers, one trail of footprints. | Carry another player or be carried with Carried | `carried` |
 | SheyderMod | `sheydermod` | Before Breakfast | The sun’s barely up. Your shadow is halfway downhill. | Stand on land above sea level from 5 to 6 a.m. | `sheydermod` |
+| AstraTerra | `astraterra` | A Palmful of Stars | Turn it over and the sun comes up. | Obtain a fired clay or metal sky disc | `skydisc` |
+| AstraTerra | `astraterra` | How High the Sky | Measure a star to find your feet. | Obtain a sextant | `sextant` |
+| AstraTerra | `astraterra` | A Little Closer | Three cleanings later, the haze is still up there. | Obtain a brass or precision telescope | `telescope` |
+| AstraTerra | `astraterra` | Just One More Star | Was that the rooster already? | Place a deep-sky telescope | `deepsky` |
+| Cataclysm | `cataclysm` | Special Delivery | Last night’s streak of light is in your boot. | Obtain a meteorite fragment from Cataclysm | `meteorfragment` |
+| Cataclysm | `cataclysm` | A Matter of Weight | The heavier one leaves no room for lunch. Eat up. | Carry fragments of 2 different meteorite compositions | `meteorcollection` |
 | Yang's Transport Tycoon | `yangtransport` | On the Right Track | First we reach the mine. Then we figure out turns. | Carry 16 straight wagon or standard gauge rails in total | `yangtransport` |
 | Yang's Transport Tycoon | `yangtransport` | Around the Bend | The hill stood firm, so the railway bent. | Get a standard gauge curve, slope, swerve or fork | `railbend` |
 | Extended Rail Set : For YTT | `yttextendedrails` | Which Way Now? | One more line on the map, half a day at the switches. | Get a crossing or junction from Extended Rails | `yttextendedrails` |
@@ -161,17 +173,20 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Equus: Wild Horses 2.0 | `equusferus` | Saddle Ready | All the gear is ready. Has anyone asked the horse? | Obtain a bridle or saddle from Equus Ferus | `equusferus` |
 | Jaunt: Extended Riding System | `jaunt` | Hoofbeats | Wind in your ears, hooves on the road. | Ride a horse or elk | `jaunt` |
 | Cartwrights Caravan | `cartwrightscaravan` | Home on Wheels | One turn of the wheel and half the house comes along. | Obtain a caravan cart, sled or cart part | `cartwrightscaravan` |
-| Cartwrights Caravan and CarryOn Patch | `cartcarryonpatch` | A Heavy Load | Just a few more steps to the cart. | Pick up a barrel or chest with Carry On | `cartcarryonpatch` |
+| Cartwrights Caravan and CarryOn Patch | `cartcarryonpatch` | A Heavy Load | Just a few more steps to the cart. | Pick up a barrel, chest or crate with Carry On | `cartcarryonpatch` |
 | Mount Logout Guard | `mountlogoutguard` | Out of the Saddle | Tie up your mount before turning in for the night. | Dismount from a horse or elk | `mountlogoutguard` |
+| Cartwrights Caravan | `cartwrightscaravan` | Wheels on Paper | These wheels have yet to meet a rut. | Obtain cart schematics from Cartwright’s Caravan | `cartplans` |
+| Cartwrights Caravan | `cartwrightscaravan` | Under Cover | The cargo is dry. The driver needs a coat. | Obtain a cart canopy | `cartcanopy` |
+| Cartwrights Caravan and CarryOn Patch | `cartcarryonpatch` | All Aboard | You were sitting on the missing barrel. | Aim at a caravan vehicle or stall carrying a barrel or crate | `cartcargo` |
 
 ## The Workshop
 
 | Mod name | Mod ID | Achievement | Description | Requirement | Achievement ID |
 | --- | --- | --- | --- | --- | --- |
-| Logging Expanded | `loggingmod` | Timber! | The tree is down. Now the work begins. | Obtain a sawhorse, trunk sling or splitting log | `loggingmod` |
+| Logging Expanded | `loggingmod` | Timber! | The tree is down. Now the work begins. | Use a Logging Expanded sawhorse, trunk sling or splitting log | `loggingmod` |
 | ImmersiveWoodworking | `immersivewoodworking` | With the Grain | Follow the grain and the wood puts up less of a fight. | Get a pit saw, sawmill part, bark spud or sawhorse | `immersivewoodworking` |
 | Vintage Story | `game` | Board Meeting | A little less shade, a little more roof. | Carry 64 boards | `planks` |
-| RKN Generic Crafting | `rkncrafting` | One Last Tap | Leave it there. I’ll finish it tomorrow. | Obtain a crafting surface or unfinished craft | `rkncrafting` |
+| RKN Generic Crafting | `rkncrafting` | One Last Tap | Leave it there. I’ll finish it tomorrow. | Obtain an unfinished RKN craft | `rkncrafting` |
 | Immersive Fibercraft | `spinningwheel` | A Fine Thread | Flax goes in one end. A shirt comes out the other. | Obtain fiber, gear or parts from Immersive Fibercraft | `spinningwheel` |
 | Cottage Industry | `cottageindustry` | A Helping Hand | The family’s had a long shift. Let the machines take over. | Get an item or block from Cottage Industry | `cottageindustry` |
 | Potter's Wheel | `potterwheelfork` | In a Spin | The wheel turns fast. Keep your hands steady. | Obtain a potter’s wheel | `potterwheelfork` |
@@ -180,9 +195,15 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Vintage Story | `game` | Waiting for Wind | An east wind would be nice. West will do. | Obtain a windmill rotor | `wind` |
 | Vintage Story | `game` | Turn of the Tide | As long as the water runs, the mill can turn. | Place a waterwheel | `waterwheel` |
 | Tandem Waterwheel Fix | `tandemwaterwheelfix` | Better in Tandem | Now everyone’s pulling in the same direction. | Place 2 waterwheels | `tandemwaterwheelfix` |
+| Cottage Industry | `cottageindustry` | As the Mill Turns | A few turns of the apples bring the bees around. | Obtain a Cottage Industry stone fruit mill | `stonemill` |
+| Cottage Industry | `cottageindustry` | Room for the Harvest | The grain is still green. The floor is ready. | Obtain a grain or fermentation silo base | `silobase` |
+| Cottage Industry | `cottageindustry` | From the Hearth Up | The smith is already looking for a ladder. | Obtain a high bloomery hearth | `highbloomery` |
 | Weaponsmith a Toolsmith addon | `toolsmithweapons` | Armed and Ready | A keen edge still needs a comfortable grip. | Obtain a blade or an iron or steel spear | `toolsmithweapons` |
-| Guns of History | `gunsofhistory` | Flash and Bang | Cover your ears before you try it. | Get gunpowder, a firearm, a hand cannon or a gun part | `gunsofhistory` |
+| Guns of History | `gunsofhistory` | Flash and Bang | Cover your ears before you try it. | Obtain black powder, a firearm or a gun part | `gunsofhistory` |
 | Tranq Arrows | `tranqarrows` | Sweet Dreams | This one comes with a nap. | Obtain a tranquilizer arrow | `tranqarrows` |
+| Craftable Locusts | `craftablelocusts` | A Heap of Legs | One twitched halfway through the count. | Obtain a broken locust | `locustshell` |
+| Craftable Locusts | `craftablelocusts` | Spare Parts | One is missing. Check the sole of your boot. | Carry 3 different types of locust components | `locustparts` |
+| Craftable Locusts | `craftablelocusts` | Follow Me | It knows the way home. Sometimes it finds the door. | Obtain a hacked bronze locust | `locustfriend` |
 | Brickyard | `brickyard` | Cast from One Mold | So that’s why they all look alike. | Get a mold, raw brick or layer from Brickyard | `brickyard` |
 | Easy Building | `easybuilding` | Up Go the Walls | Leave a gap for the door! | Place 64 cobblestone, stone brick or plank blocks in total | `easybuilding` |
 | Survival Complements | `survivalcomplements` | Look Up | A glance at those beams puts the mind at ease. | Obtain a support chain, roof beam or sleek wooden door | `survivalcomplements` |
@@ -195,7 +216,7 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Buildwright Server | `buildwrightserver` | Fenced In | The plan was a perfect square. Then there was a tree. | Place 24 wooden fence sections | `buildwrightserver` |
 | Collision Flow Fields | `collisionflowfields` | Open Wide | The cart and its cargo can finally get through. | Place a large wooden gate from the base game | `collisionflowfields` |
 | Scaffolding | `scaffolding` | Within Reach | The higher you stand, the harder you land. | Obtain scaffolding | `scaffolding` |
-| VS Roofing Mod | `vsroofing` | High and Dry | Tonight the rain can sing you to sleep. | Place a roof piece | `vsroofing` |
+| VS Roofing Mod | `vsroofing` | High and Dry | Tonight the rain can sing you to sleep. | Aim at a finished VS Roofing roof piece | `vsroofing` |
 | Portcullis | `portcullis` | Close the Gates | When the gate comes down, we’re closed for the day. | Get a portcullis, drawbridge, gate or one of their parts | `portcullis` |
 | chiseltools | `chiseltools` | A Chisel’s Touch | One tiny cube out of place could cost you a night’s sleep. | Get an item or block from Chisel Tools | `chiseltools` |
 | Chiseled Block Retention | `cbr` | Down to the Last Bit | A corner is missing, but it still holds your weight. | Obtain a chisel or chiseled block | `cbr` |
@@ -203,6 +224,9 @@ The description is the flavor text shown in the journal. The requirement tells y
 | kevinsfurniture | `kevinsfurniture` | Take a Seat | Just in time. The guests are at the door. | Get an item from Kevin’s Furniture | `kevinsfurniture` |
 | Comfy Beds | `comfybeds` | Five More Minutes | If I sleep in tomorrow, blame the bed. | Obtain a comfy bed | `comfybeds` |
 | Mechanical Locks & Keys | `vsmechanicallocks` | Lock and Key | Do try to keep the keys on this side of the door. | Obtain a key, key ring or key-making tool | `vsmechanicallocks` |
+| Modular Beds | `modularbeds` | Some Assembly Required | All the pieces are here. One more night on the floor. | Obtain an unassembled modular bed frame | `bedframe` |
+| Modular Beds | `modularbeds` | A Quick Nap | You lay down to test it. Now it’s dusk. | Obtain a feather, spring or double mattress | `mattress` |
+| Modular Beds | `modularbeds` | Room to Roll Over | You rolled over and there was still bed left. | Aim at a modular double bed fitted with a mattress | `doublebed` |
 | Free Placement | `freeplace` | Where Does This Go? | Hammer to the left. Chisel a hair to the right. | Place a tool rack | `freeplace` |
 | PurposefulStorage | `purposefulstorage` | A Place for Everything | Next time you lose something, spare the chest the blame. | Get a rack, display or cabinet from Purposeful Storage | `purposefulstorage` |
 | Storage Tweaks | `storagetweaks` | What Goes in Nine? | The ninth chest holds the labels for the first eight. | Place 8 chests or trunks in total | `storagetweaks` |
@@ -212,6 +236,9 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Torches Contribute Heat | `torchesheat` | Warm Hands | Warm enough. Mind your eyebrows. | Hold a lit torch below 0°C | `torchesheat` |
 | Real Smoke | `realsmoke` | Smoke in My Eyes | That chimney goes in today. | Let smoke from Real Smoke reach your eyes | `realsmoke` |
 | Real Smoke QP's Chisel Tools Patch | `realsmokeqppatch` | A Way Out | Lovely carving. Did you leave a hole for the smoke? | Get a chiseled chimney, firepit, forge or oven | `realsmokeqppatch` |
+| Chrissis Vintage Fireworks | `vintagefireworks` | Stardust on the Bench | Shake out your cuffs and half the sky falls out. | Obtain a pyrotechnician’s workbench | `fireworkbench` |
+| Chrissis Vintage Fireworks | `vintagefireworks` | Skyward | This time everyone remembers to look up. | Obtain a firework rocket | `fireworkrocket` |
+| Chrissis Vintage Fireworks | `vintagefireworks` | Opening Night | Every bench in the village is in the square. | Place a survival Pyro-Orchestrion | `fireworkshow` |
 
 ## Herbs and Health
 
@@ -223,9 +250,15 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Seraph A Living Survival Simulation | `vsslssmod` | Straight from the Well | A shorter walk for water. Your shoulders thank you. | Obtain a wellhead or well wall | `well` |
 | Seraph A Living Survival Simulation | `vsslssmod` | Crystal Clear | So much work goes into one bowl of clear water. | Obtain a filter pot or water treatment unit | `filter` |
 | Seraph A Living Survival Simulation | `vsslssmod` | Wash It All Away | Yesterday can keep its mud. | Obtain a bathtub or copper bathtub part | `bath` |
+| Seraph A Living Survival Simulation | `vsslssmod` | A Firm Foundation | The well rope is about to retire. | Obtain a stone hand pump base | `pumpbase` |
+| Seraph A Living Survival Simulation | `vsslssmod` | Up and Down | Three small parts save two tired shoulders. | Carry a pump sleeve, leather piston and pump handle together | `pumpparts` |
+| Seraph A Living Survival Simulation | `vsslssmod` | Downhill from Here | Turn the spout around and your boots stay dry. | Obtain a settling and drainage pot | `drainpot` |
 | Pyrogenesis Continued | `pyrogenesiscontinued` | After the Fire | A wild flame can learn to sit quietly in a pit. | Carry 32 pieces of charcoal | `pyrogenesiscontinued` |
 | Valley of Ashes | `ashes` | A Second Life | Even the sweepings have a job to do. | Obtain plant debris or wood ash | `ashes` |
 | Soap and Lye Continued | `soapandlyecontinued` | A Clean Start | So that’s the color of my hands. | Obtain a bar of soap | `soapandlyecontinued` |
+| Seraph A Living Survival Simulation | `vsslssmod` | A Way Out for Smoke | You can finally see what’s in the pot. | Obtain a survival simulation stone chimney | `chimney` |
+| Seraph A Living Survival Simulation | `vsslssmod` | When Nature Calls | Put the latch on the inside this time. | Place a latrine | `latrine` |
+| Seraph A Living Survival Simulation | `vsslssmod` | A Handful of Snow | So that was a white shirt after all. | Obtain soap powder from the survival simulation | `soapflakes` |
 | Carry On | `carryon` | Up and Away | Why empty the chest when you can take the whole thing? | Lift an object by hand or on your back with Carry On | `carryon` |
 | CarryOnLib | `carryonlib` | On My Back | Turns out all I needed was a strap. | Carry an object on your back with Carry On | `carryonlib` |
 | Seraph Civilization Patches | `vsscpmod` | Hitching Up | One bit of wood between a horse and a cart. | Obtain a carriage shaft from the civilization patch | `vsscpmod` |
@@ -234,7 +267,7 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Dead | `dead` | Back Again | First things first. Where did I leave everything? | Respawn after dying | `dead` |
 | Seraph Status HUD | `seraphstatushud` | Just in Case | Check the wound before opening the kit. | Carry 4 poultices or bandages in total | `seraphstatushud` |
 | Seraph Leveling | `seraphleveling` | Practice Pays Off | Those calluses will outlast the pick. | Mine 100 rock blocks | `seraphleveling` |
-| Classes Removed | `classesremoved` | Jack of All Trades | A tool belt tells you a lot about its owner. | Carry 5 kinds of axes, hammers, hoes, saws or picks | `classesremoved` |
+| Classes Removed | `classesremoved` | Jack of All Trades | A tool belt tells you a lot about its owner. | Carry an axe, hammer, hoe, saw and pickaxe together | `classesremoved` |
 
 ## Village Life
 
@@ -247,7 +280,7 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Envelopes | `envelopes` | Sealed and Sent | Even a few words need a coat for the long road. | Obtain an envelope, parcel or sealing supply | `envelopes` |
 | VintageCanvas | `vintagecanvas` | Hold That Pose | Stay right there, mountain. I’m nearly done. | Obtain a canvas, easel, brush or paint | `vintagecanvas` |
 | Ground Works | `vscngroundworks` | On Solid Ground | At last I can wear my shoes in the rain. | Step onto a stone or wooden path | `vscngroundworks` |
-| Seraph Civilization Simulation | `vsscsmod` | A Dot on the Map | Give the place a name and the dot becomes a village. | Obtain a blank map, wall map or civilization core | `vsscsmod` |
+| Seraph Civilization Simulation | `vsscsmod` | Village Affairs | A whole village’s affairs in one little menu. | Open the Civilization Core menu | `vsscsmod` |
 | Simple Voice Chat | `simplevoicechat` | Within Earshot | This close, a whisper will do. | Get within 6 blocks of another player | `simplevoicechat` |
 | VSInstrumentsRedux | `vsinstrumentsredux` | A Tune from Home | Still tuning, and the neighbors have brought chairs. | Obtain an erhu, flute, sheet music or phonograph | `vsinstrumentsredux` |
 | VS Instruments Redux - Expansion B | `vsinstrumentsreduxexpansionc` | Almost a Band | We might need a bigger yard for the audience. | Get a placeable instrument, ocarina, banjo or accordion | `vsinstrumentsreduxexpansionc` |
@@ -258,6 +291,9 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Better Handbook | `betterhandbook` | Read All About It | A little reading saves a long walk. | Open the survival handbook | `betterhandbook` |
 | Seraph Survival Guide | `seraphguide` | Know Thyself | You know every tree on the hill. What about yourself? | Open the character window | `seraphguide` |
 | Seraph Survival Guide Package | `seraphguidepackage` | Read Before Use | The book makes it sound so light. | Open the survival handbook while holding a tool | `seraphguidepackage` |
+| Seraph Survival Guide | `seraphguide` | On Your Own Feet | The book is closed and the torch is still lit. | Finish the Seraph Survival Guide’s first steps tutorial | `firststeps` |
+| RKN Generic Crafting | `rkncrafting` | Lay It Out | One space to the left. There we go. | Interact with an RKN crafting surface | `craftsurface` |
+| Seraph Survival Guide Package | `seraphguidepackage` | By the Book | Your fingers remember the dog-eared page. | Finish a practical tutorial from the Seraph Guide Package | `fieldcourse` |
 
 ## Time and Tales
 
@@ -301,7 +337,7 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Mod name | Mod ID | Achievement | Description | Requirement | Achievement ID |
 | --- | --- | --- | --- | --- | --- |
 | Guns of History | `gunsofhistory` | Powder Check | Cover your ears before the match is lit. | Carry 8 black powder portions or powder horns | `powderhorn` |
-| Guns of History | `gunsofhistory` | Pocket Thunder | The neighbors think the weather’s turning again. | Obtain a hand cannon or fire lance | `handcannon` |
+| Guns of History | `gunsofhistory` | Pocket Thunder | The neighbors think the weather’s turning again. | Obtain a hand cannon, fire lance, long gun or pistol | `handcannon` |
 | Guns of History | `gunsofhistory` | One Part Short | Forget the spark and you’ve got an iron pipe. | Carry 4 caps, primer compounds or spanners in total | `gunsmith` |
 | Herbal Infusions - Medicinals | `herbalmedicinals` | The Apothecary | The herbs announce themselves before the pot boils. | Obtain an apothecary bench | `herbalbench` |
 | Herbal Infusions - Medicinals | `herbalmedicinals` | A Calming Dose | First, remind me who this medicine is for. | Carry 3 doses of laudanum, opium pills or poppy tea | `herbalremedy` |
