@@ -16,7 +16,12 @@ internal static class StatisticsChecks
         var rules = StatRule.All;
         check(StatRule.ById.Count == rules.Length, "unique statistic keys");
         var vanilla = new StatTracker(rules.Where(r => r.Enabled(_ => false, _ => false, true)));
-        check(vanilla.Keys.Length == 56 && rules.Length == 113, "base game and mod detail counts");
+        check(vanilla.Keys.Length == 56 && rules.Length == 116, "base game and mod detail counts");
+        check(StatRule.ById["timber"].Matches("vsslssmod:timberline-crosscut-east") &&
+            !StatRule.ById["timber"].Matches("vsslssmod:timberframe-crosscut"), "count placed timber frames");
+        check(StatRule.ById["logging"].Matches("loggingmod:trunksling-empty-east"), "trunk slings are logging stations");
+        check(StatRule.ById["gears"].Matches("game:angledgears-n") && StatRule.ById["gears"].Matches("game:largegear3"),
+            "wooden gears are available in 1.22.8");
         check(!StatRule.ById["drifters"].Enabled(_ => true, _ => true, false), "lore disabled");
         check(vanilla.Record(totals, "break", "game:ore-rich-nativecopper-granite") &&
             totals.Extra["ore"] == 1 && totals.Extra["copper"] == 1, "ore total and copper detail");

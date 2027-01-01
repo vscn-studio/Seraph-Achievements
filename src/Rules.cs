@@ -8,13 +8,16 @@ internal sealed record Node(int Index, string Chapter, string Branch, string Id,
     string ChapterId, string BranchId)
 {
     public string Mod => Gate.TrimStart('~', '@');
-    public bool Enabled(Func<string, bool> server, Func<string, bool> client, bool lore) => Gate switch
+    public bool Enabled(Func<string, bool> server, Func<string, bool> client, bool lore, bool timber = true) => Gate switch
     {
         "" => true,
         "!lore" => lore,
         // The interaction patch does not declare the mod that supplies its locomotives.
         "~yttenhancedinteractionfiltering" => server(Mod) && server("yangtransport"),
         "~cartcarryonpatch" => server(Mod) && server("cartwrightscaravan") && server("carryon"),
+        "~vscngroundworks" when Id == "polishedtiles" => server(Mod) && server("bricklayers"),
+        "~attributerenderinglibrary" => server(Mod) && server("modularbeds"),
+        "vsslssmod" when Target.StartsWith("vsslssmod:timber", StringComparison.Ordinal) => server(Mod) && timber,
         _ when Gate[0] == '@' => client(Mod),
         _ when Gate[0] == '~' => server(Mod),
         _ => server(Gate)

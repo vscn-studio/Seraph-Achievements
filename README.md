@@ -2,13 +2,13 @@
 
 [English](README_en.md) · [更新日志](CHANGELOG.md) · [素材说明](ASSET-CREDITS.md) · [版权声明](LICENSE)
 
-按 **L** 并排查看生存统计和成就记录。从捡起第一块燧石，到开着机车出发，目录共收录 13 章、276 项成就。游戏会根据已启用的模组和世界传说设置显示适用的条目。只玩原版也可以使用。
+按 **L** 并排查看生存统计和成就记录。从捡起第一块燧石，到开着机车出发，目录共收录 13 章、294 项成就。游戏会根据已启用的模组和世界传说设置显示适用的条目。只玩原版也可以使用。
 
 [按章节浏览成就清单](docs/achievements.md) · [按模组 ID 查看表格（CSV）](docs/achievements.csv)
 
 ## 安装
 
-适用于《复古物语》1.22.3 起的版本。将 `vssamod-27.1.0.zip` 放入游戏数据目录的 `Mods` 文件夹，无需解压。更换版本时请先移出同一模组的旧包。多人游戏的服务端和每位玩家都需要安装相同版本。
+适用于《复古物语》1.22.3 起的版本。将 `vssamod-27.1.1.zip` 放入游戏数据目录的 `Mods` 文件夹，无需解压。更换版本时请先移出同一模组的旧包。多人游戏的服务端和每位玩家都需要安装相同版本。
 
 ## 查看记录
 
@@ -30,7 +30,7 @@
 $env:VS_GAME = 'D:\MVL\Release\1.22.3'
 ./build.ps1
 dotnet run --project tests/Rules.Tests -c Release
-dotnet run --project tests/Gui.Tests -c Release -- artifacts/vssamod-27.1.0.zip
+dotnet run --project tests/Gui.Tests -c Release -- artifacts/vssamod-27.1.1.zip
 ```
 
 构建包位于 `artifacts/`。脚本不会自动安装。

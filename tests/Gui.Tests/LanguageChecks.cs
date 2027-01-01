@@ -25,7 +25,7 @@ internal static class LanguageChecks
         check(string.Format(zh["stats-value-0"]!, 2, 5) == "2 小时 5 分" &&
             string.Format(en["stats-value-0"]!, 2, 5) == "2 h 5 min", "time displays hours and minutes only");
         check(!en.Values.Any(value => Regex.IsMatch(value!, @"[\u3400-\u9fff]")), "no Chinese in the English locale");
-        check(en.Keys.Count(k => k.StartsWith("chapter-")) == 13 && en.Keys.Count(k => k.StartsWith("branch-")) == 92,
+        check(en.Keys.Count(k => k.StartsWith("chapter-")) == 13 && en.Keys.Count(k => k.StartsWith("branch-")) == 98,
             "all chapter and branch names translated");
 
         // Initialize the native translation service without a running game or asset manager.

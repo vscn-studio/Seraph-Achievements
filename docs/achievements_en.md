@@ -1,12 +1,12 @@
-# Seraph Achievements · 27.1.0
+# Seraph Achievements · 27.1.1
 
 [Back to README](../README_en.md) · [简体中文](achievements.md) · [CSV sorted by mod ID](achievements.csv)
 
-The journal contains 276 achievements, including 59 for the base game and 217 across 160 optional mods. Search for a mod ID to find its entries across chapters.
+The journal contains 294 achievements, including 59 for the base game and 235 across 163 optional mods. Search for a mod ID to find its entries across chapters.
 
 The description is the flavor text shown in the journal. The requirement tells you how to unlock the achievement. Some entries depend on world lore settings or enabled mods.
 
-[Wild Awakening (18)](#wild-awakening) · [Clay and Metal (18)](#clay-and-metal) · [Fields in Bloom (18)](#fields-in-bloom) · [At the Table (21)](#at-the-table) · [On the Road (45)](#on-the-road) · [Wild Neighbors (21)](#wild-neighbors) · [The Workshop (24)](#the-workshop) · [Hearth and Home (27)](#hearth-and-home) · [Herbs and Health (24)](#herbs-and-health) · [Village Life (21)](#village-life) · [Time and Tales (24)](#time-and-tales) · [Old Echoes (3)](#old-echoes) · [First Trials (12)](#first-trials)
+[Wild Awakening (18)](#wild-awakening) · [Clay and Metal (18)](#clay-and-metal) · [Fields in Bloom (18)](#fields-in-bloom) · [At the Table (21)](#at-the-table) · [On the Road (45)](#on-the-road) · [Wild Neighbors (21)](#wild-neighbors) · [The Workshop (33)](#the-workshop) · [Hearth and Home (33)](#hearth-and-home) · [Herbs and Health (27)](#herbs-and-health) · [Village Life (21)](#village-life) · [Time and Tales (24)](#time-and-tales) · [Old Echoes (3)](#old-echoes) · [First Trials (12)](#first-trials)
 
 ## Wild Awakening
 
@@ -20,7 +20,7 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Vintage Story | `game` | Fireside Tales | A little fire turns the wilderness into a kitchen. | Use a firepit | `hearth` |
 | Vintage Story | `game` | Hay There | A roof, a bed, a fire. It all starts with grass. | Carry 32 pieces of dry grass | `straw` |
 | Vintage Story | `game` | At Last, a Chest | Now there’s one more place to look for things. | Place a chest | `chest` |
-| Vintage Story | `game` | Off the Ground | The earth can keep its stones tonight. | Place a bed or bedroll | `bed` |
+| Vintage Story | `game` | Off the Ground | The earth can keep its stones tonight. | Place a bed, bedroll or modular double mattress | `bed` |
 | Duncan's Grass' | `duncansgrass` | A Cut Above | Two bundles of fodder and no sheep in sight. | Carry 64 pieces of dry grass | `duncansgrass` |
 | Grass to Ropes | `grasstoropes` | Twist and Weave | Give a handful of grass a twist and it holds fast. | Obtain a grass bundle, basket or chest | `grasstoropes` |
 | Stone pickaxe | `stonepickaxe` | Rock Meets Rock | This time it’s the mountain’s turn to wince. | Obtain a stone pickaxe | `stonepickaxe` |
@@ -186,6 +186,15 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Logging Expanded | `loggingmod` | Timber! | The tree is down. Now the work begins. | Use a Logging Expanded sawhorse, trunk sling or splitting log | `loggingmod` |
 | ImmersiveWoodworking | `immersivewoodworking` | With the Grain | Follow the grain and the wood puts up less of a fight. | Get a pit saw, sawmill part, bark spud or sawhorse | `immersivewoodworking` |
 | Vintage Story | `game` | Board Meeting | A little less shade, a little more roof. | Carry 64 boards | `planks` |
+| Seraph A Living Survival Simulation | `vsslssmod` | Cradle the Trunk | One more knot for peace of mind. | Carry a wooden angle drive, a feed rack roller set and a lashed log cradle together | `feedkit` |
+| Seraph A Living Survival Simulation | `vsslssmod` | A Close Shave | Tuck in those branches on the way through. | Carry delimber compound gears, a cutter ring and delimbing knives together | `delimbkit` |
+| Seraph A Living Survival Simulation | `vsslssmod` | A Bow with Teeth | Each stroke leaves the trunk a little shorter. | Carry a crosscut crank and flywheel, counterweight hoist, saw bow and blade together | `sawkit` |
+| Seraph A Living Survival Simulation | `vsslssmod` | Single File | Even the trees have to queue. | Place a trunk feed rack frame | `feedrack` |
+| Seraph A Living Survival Simulation | `vsslssmod` | Branch Office | Leave a basket at the side for tomorrow’s kindling. | Place a powered delimber frame | `delimber` |
+| Seraph A Living Survival Simulation | `vsslssmod` | Cut to Length | Now would be a good time to check the ceiling height. | Place a powered crosscut saw frame | `crosscut` |
+| Seraph A Living Survival Simulation | `vsslssmod` | On a Roll | The logs have a road of their own. | Place 3 log conveyor frames in total | `logrollers` |
+| Seraph A Living Survival Simulation | `vsslssmod` | A Fork in the Mill | Left for boards, right for firewood. | Place a log diverter frame | `logdiverter` |
+| Seraph A Living Survival Simulation | `vsslssmod` | Catch of the Day | Point the chute at a chest and give your back a rest. | Place a timber collection hopper frame | `logcollector` |
 | RKN Generic Crafting | `rkncrafting` | One Last Tap | Leave it there. I’ll finish it tomorrow. | Obtain an unfinished RKN craft | `rkncrafting` |
 | Immersive Fibercraft | `spinningwheel` | A Fine Thread | Flax goes in one end. A shirt comes out the other. | Obtain fiber, gear or parts from Immersive Fibercraft | `spinningwheel` |
 | Cottage Industry | `cottageindustry` | A Helping Hand | The family’s had a long shift. Let the machines take over. | Get an item or block from Cottage Industry | `cottageindustry` |
@@ -215,6 +224,9 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Buildwright | `buildwright` | A Room with a View | No house yet, but I’ve picked the view. | Open the Buildwright blueprint window | `buildwright` |
 | Buildwright Server | `buildwrightserver` | Fenced In | The plan was a perfect square. Then there was a tree. | Place 24 wooden fence sections | `buildwrightserver` |
 | Collision Flow Fields | `collisionflowfields` | Open Wide | The cart and its cargo can finally get through. | Place a large wooden gate from the base game | `collisionflowfields` |
+| Bricklayers | `bricklayers` | Six to a Square | The last piece always has the grain running the wrong way. | Carry 6 plain or polished stone tile pieces in total | `tilepieces` |
+| Bricklayers | `bricklayers` | Elbow Grease | Wear down the stone before you wear out your knees. | Carry a polishing set and a chisel together | `tiletools` |
+| Ground Works | `vscngroundworks` | Sky at Your Feet | With boots this muddy, perhaps take the long way round. | Stand on polished stone tiles | `polishedtiles` |
 | Scaffolding | `scaffolding` | Within Reach | The higher you stand, the harder you land. | Obtain scaffolding | `scaffolding` |
 | VS Roofing Mod | `vsroofing` | High and Dry | Tonight the rain can sing you to sleep. | Aim at a finished VS Roofing roof piece | `vsroofing` |
 | Portcullis | `portcullis` | Close the Gates | When the gate comes down, we’re closed for the day. | Get a portcullis, drawbridge, gate or one of their parts | `portcullis` |
@@ -227,6 +239,9 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Modular Beds | `modularbeds` | Some Assembly Required | All the pieces are here. One more night on the floor. | Obtain an unassembled modular bed frame | `bedframe` |
 | Modular Beds | `modularbeds` | A Quick Nap | You lay down to test it. Now it’s dusk. | Obtain a feather, spring or double mattress | `mattress` |
 | Modular Beds | `modularbeds` | Room to Roll Over | You rolled over and there was still bed left. | Aim at a modular double bed fitted with a mattress | `doublebed` |
+| Modular Beds | `modularbeds` | Rest Your Head | Give it a pat for softer dreams. | Obtain a Modular Beds pillow | `bedpillow` |
+| Modular Beds | `modularbeds` | One More Layer | A few more stitches keep the straw at bay. | Obtain a single or double quilted linen topper | `linentopper` |
+| Attribute Rendering Library | `attributerenderinglibrary` | Tucked In | Heavy eyelids, and the sun is still up. | Aim at a modular bed on the side fitted with both a blanket and a pillow | `attributerenderinglibrary` |
 | Free Placement | `freeplace` | Where Does This Go? | Hammer to the left. Chisel a hair to the right. | Place a tool rack | `freeplace` |
 | PurposefulStorage | `purposefulstorage` | A Place for Everything | Next time you lose something, spare the chest the blame. | Get a rack, display or cabinet from Purposeful Storage | `purposefulstorage` |
 | Storage Tweaks | `storagetweaks` | What Goes in Nine? | The ninth chest holds the labels for the first eight. | Place 8 chests or trunks in total | `storagetweaks` |
@@ -249,7 +264,7 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Herbal Infusions - Smokeables | `herbalsmokeables` | A Wisp of Smoke | One breeze and the whole yard knows you’re home. | Obtain incense, a censer or a pipe | `herbalsmokeables` |
 | Seraph A Living Survival Simulation | `vsslssmod` | Straight from the Well | A shorter walk for water. Your shoulders thank you. | Obtain a wellhead or well wall | `well` |
 | Seraph A Living Survival Simulation | `vsslssmod` | Crystal Clear | So much work goes into one bowl of clear water. | Obtain a filter pot or water treatment unit | `filter` |
-| Seraph A Living Survival Simulation | `vsslssmod` | Wash It All Away | Yesterday can keep its mud. | Obtain a bathtub or copper bathtub part | `bath` |
+| Seraph A Living Survival Simulation | `vsslssmod` | Wash It All Away | Yesterday can keep its mud. | Obtain a bathtub or copper bathtub | `bath` |
 | Seraph A Living Survival Simulation | `vsslssmod` | A Firm Foundation | The well rope is about to retire. | Obtain a stone hand pump base | `pumpbase` |
 | Seraph A Living Survival Simulation | `vsslssmod` | Up and Down | Three small parts save two tired shoulders. | Carry a pump sleeve, leather piston and pump handle together | `pumpparts` |
 | Seraph A Living Survival Simulation | `vsslssmod` | Downhill from Here | Turn the spout around and your boots stay dry. | Obtain a settling and drainage pot | `drainpot` |
@@ -259,6 +274,9 @@ The description is the flavor text shown in the journal. The requirement tells y
 | Seraph A Living Survival Simulation | `vsslssmod` | A Way Out for Smoke | You can finally see what’s in the pot. | Obtain a survival simulation stone chimney | `chimney` |
 | Seraph A Living Survival Simulation | `vsslssmod` | When Nature Calls | Put the latch on the inside this time. | Place a latrine | `latrine` |
 | Seraph A Living Survival Simulation | `vsslssmod` | A Handful of Snow | So that was a white shirt after all. | Obtain soap powder from the survival simulation | `soapflakes` |
+| Seraph A Living Survival Simulation | `vsslssmod` | A Breath of Fresh Air | This charcoal works best far from the stove. | Obtain a charcoal odor absorber | `odorbag` |
+| Clothing Z-Fight Fix | `clothingzfightfix` | Under the Armor | Once is enough to feel cold iron against bare skin. | Wear torso armor over a shirt or outer top | `clothingzfightfix` |
+| Seraph Survival Simulation Debug Tools | `vsslssmoddebug` | Check Your Pulse | A page of notes before you finish counting the beats. | Press the survival simulation debug window hotkey (Ctrl + Shift + V by default) | `vsslssmoddebug` |
 | Carry On | `carryon` | Up and Away | Why empty the chest when you can take the whole thing? | Lift an object by hand or on your back with Carry On | `carryon` |
 | CarryOnLib | `carryonlib` | On My Back | Turns out all I needed was a strap. | Carry an object on your back with Carry On | `carryonlib` |
 | Seraph Civilization Patches | `vsscpmod` | Hitching Up | One bit of wood between a horse and a cart. | Obtain a carriage shaft from the civilization patch | `vsscpmod` |

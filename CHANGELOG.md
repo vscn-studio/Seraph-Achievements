@@ -1,6 +1,28 @@
 # 更新日志 / Changelog
 
-本文记录 26.12.0 至 27.1.0 的版本更新。日期为对应版本的提交日期。
+本文记录 26.12.0 至 27.1.1 的版本更新。日期为对应版本的提交日期。
+
+## 27.1.1 — 2027-01-02
+
+**中文**
+
+- 新增 6 个分支、18 项成就，现有 13 章、294 项成就。原有 276 项成就沿用原 ID。多人游戏请同时更新服务端与客户端。
+- 炽天使生存模拟 1.0.46 的木工自动化新增 9 项成就。分别备齐进料架、去枝机和截木锯的指定配件，放置六类机架即可逐项解锁。辊道架需累计放置 3 座。旧版生存模拟缺少机架时会隐藏这 9 项。
+- 新增 3 项石地砖成就。收集 6 片岩石薄板、同时携带抛光套装和凿子、踏上抛光面砖块各解锁一项。最后一项需同时启用 Ground Works 和 Bricklayers。
+- 新增 3 项寝具成就，分别要求获得枕头、获得绗缝亚麻床褥、瞄准配齐被子和枕头的模块床一侧。放下模块双人床垫也能解锁「今晚不睡地上」。
+- 新增木炭吸附袋、上衣与躯干护甲叠穿、生存模拟调试窗口快捷键挑战。叠穿检查实际装备栏，调试快捷键支持改绑。各项所需模组见[成就清单](docs/achievements.md)。
+- 修复造船架、破蛋、工具头、楼梯、半砖、铜浴桶附属方块和切券机误计成就的问题。商店和摊位优惠券计入「童叟无欺」。补充腌熏肉、生存模拟肥皂和驯化马的判定。
+- 生存统计新增木工机架放置、压水井交互和模块床交互。齿轮统计补计木制齿轮，伐木工位统计补计树干吊索。
+
+**English**
+
+- Added 18 achievements in six branches, bringing the journal to 294 achievements across 13 chapters. All 276 previous IDs carry over. Update the server and all clients together in multiplayer.
+- Added nine achievements for automated timber processing in Seraph A Living Survival Simulation 1.0.46. Gather the listed parts for the feed rack, delimber and crosscut saw, then place all six types of frame. The conveyor goal takes three placements. Older releases without timber frames hide these nine goals.
+- Added three stone tile goals. Carry six stone tile pieces, carry a polishing set and a chisel together, or stand on polished stone tiles. The last goal requires both Ground Works and Bricklayers.
+- Added three bedding goals for obtaining a pillow, obtaining a quilted linen topper and aiming at a modular bed with a blanket and pillow on the same side. Placing a modular double mattress also counts toward the first bed achievement.
+- Added goals for obtaining a charcoal odor absorber, wearing torso armor over a shirt or outer top, and using the survival simulation debug window hotkey. The armor check uses equipped slots and the hotkey follows custom bindings. See the [achievement list](docs/achievements_en.md) for mod requirements.
+- Fixed false matches for unfinished boats, broken eggs, tool heads, stairs, slabs, auxiliary copper bathtub blocks and coupon cutters. Shop and stall coupons count toward “Fair and Square”. Added matches for cured smoked meat, Seraph soap and tamed horses.
+- Survival statistics now track timber frame placements, hand pump interactions and modular bed interactions. Gear placements include wooden gears and logging station uses include trunk slings.
 
 ## 27.1.0 — 2027-01-01
 

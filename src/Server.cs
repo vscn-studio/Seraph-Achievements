@@ -76,7 +76,9 @@ public sealed class AchievementServer : ModSystem
                 var mods = Catalog.ClientMods.Intersect(packet.Mods ?? []).ToHashSet();
                 bool lore = api.World.Config.GetAsBool("loreContent", true);
                 var data = Journal.Read(p.GetModdata(Key));
-                var book = new Progress(data, Catalog.All.Where(n => n.Enabled(api.ModLoader.IsModEnabled, mods.Contains, lore)));
+                // Earlier SLSS releases have the same mod ID but no timber machinery.
+                bool timber = api.World.GetBlock(new AssetLocation("vsslssmod:timberframe-feedrack")) is { IsMissing: false };
+                var book = new Progress(data, Catalog.All.Where(n => n.Enabled(api.ModLoader.IsModEnabled, mods.Contains, lore, timber)));
                 registeredStats ??= StatRule.Registered(
                     api.World.Blocks.Where(b => b?.Code != null).Select(b => b.Code.ToString()),
                     api.World.EntityTypes.Where(e => e?.Code != null).Select(e => e.Code.ToString()));
@@ -265,6 +267,10 @@ public sealed class AchievementServer : ModSystem
         {
             var inv = s.Player.InventoryManager.GetOwnInventory(id);
             if (inv == null) continue;
+            if (id == "character" && inv.Count > (int)EnumCharacterDressType.ArmorBody &&
+                !inv[(int)EnumCharacterDressType.ArmorBody].Empty &&
+                (!inv[(int)EnumCharacterDressType.UpperBody].Empty || !inv[(int)EnumCharacterDressType.UpperBodyOver].Empty))
+                s.Book.Signal("layered");
             foreach (ItemSlot slot in inv)
             {
                 if (slot?.Itemstack?.Collectible?.Code is not { } code) continue;

@@ -8,12 +8,12 @@ void Check(bool expected, string message)
     if (!expected) throw new Exception(message);
     checks++;
 }
-Check(all.Length == 276 && all.Select(n => n.Chapter).Distinct().Count() == 13, "catalog layout");
+Check(all.Length == 294 && all.Select(n => n.Chapter).Distinct().Count() == 13, "catalog layout");
 Check(all.All(n => n.Icon == n.Target && n.Action is "have" or "kinds" or "groups" or "place" or "break" or "use" or "stand" or "aim" ||
     n.Icon.Split(',').All(code => code.Contains(':'))), "icons use collectible objectives or explicit game/mod codes");
 Check(all.GroupBy(n => (n.Chapter,n.Branch)).All(g => g.Count() == 3), "branches");
 Check(all.Select(n => n.Title).Distinct().Count() == all.Length, "titles");
-Check(all.Where(n => n.Gate is not ("" or "!lore")).Select(n => n.Mod).Distinct().Count() == 160, "pack");
+Check(all.Where(n => n.Gate is not ("" or "!lore")).Select(n => n.Mod).Distinct().Count() == 163, "pack");
 Check(all.Count(n => n.Enabled(_ => false, _ => false, true)) == 59, "vanilla");
 Check(!map["lore"].Enabled(_ => true,_ => true,false), "lore disabled");
 Check(!map["betterhandbook"].Enabled(_ => true,_ => false,true), "client mods");
@@ -25,6 +25,12 @@ Check(!map["buildwright"].Enabled(_ => true, _ => false, true), "blueprint serve
 Check(!map["yttenhancedinteractionfiltering"].Enabled(id => id != "yangtransport", _ => true, true), "interaction patch alone has no trains");
 Check(!map["cartcargo"].Enabled(id => id != "cartwrightscaravan", _ => true, true), "cargo requires carts");
 Check(!map["cartcarryonpatch"].Enabled(id => id != "carryon", _ => true, true), "carrying requires Carry On");
+Check(!map["polishedtiles"].Enabled(id => id == "vscngroundworks", _ => true, true) &&
+    map["vscngroundworks"].Enabled(id => id == "vscngroundworks", _ => true, true), "only tile work needs Bricklayers");
+Check(!map["attributerenderinglibrary"].Enabled(id => id != "modularbeds", _ => true, true), "bedding needs Modular Beds");
+Check(all.Count(n => !n.Enabled(_ => true, _ => true, true, timber: false)) == 9, "hide timber goals with older SLSS");
+foreach (string id in new[] { "clothingzfightfix", "vsslssmoddebug" })
+    Check(map[id].Enabled(_ => false, mod => mod == id, true) && !map[id].Enabled(_ => true, _ => false, true), id);
 Check(map["cookui"].Enabled(_ => false, id => id == "cookui", true) &&
     !map["cookui"].Enabled(_ => true, _ => false, true), "Cook UI is client-only");
 Check(AchievementSearch.Matches(map["flint"], "金石", "原版游戏"), "search title");
@@ -182,6 +188,59 @@ b.Event("aim", "immersivemapsapi:mountedmap-papyrus");
 b.Event("use", "loggingmod:sawhorse-east");
 b.Event("client", "civilization");
 foreach (var id in new[] { "doublebed", "vsroofing", "wallmap", "loggingmod", "vsscsmod" }) Expect(id, 1);
+
+b = new(new Journal(), all);
+b.Inventory(new() { ["vsslssmod:timberpart-angle"] = 3, ["vsslssmod:timberframe-rollers"] = 3,
+    ["vsslssmod:copperbathtub-end"] = 1, ["bricklayers:stonerawtile-granite"] = 5 });
+Expect("feedkit", 1);
+Expect("logrollers", 0);
+Expect("bath", 0);
+Expect("tilepieces", 5);
+b.Inventory(new() { ["vsslssmod:timberpart-angle"] = 1, ["vsslssmod:timberpart-feedrollers"] = 1,
+    ["vsslssmod:timberpart-cradle"] = 1, ["vsslssmod:copperbathtub"] = 1,
+    ["bricklayers:stonerawtile-granite"] = 5, ["bricklayers:stonerawtileshiny-granite"] = 1 });
+Expect("feedkit", 3);
+Expect("bath", 1);
+Expect("tilepieces", 6);
+b.Event("place", "vsslssmod:timberline-rollers-east");
+b = new(Journal.Read(b.Data.Save()), all);
+b.Event("place", "vsslssmod:timberline-rollers-south");
+b.Event("place", "vsslssmod:timberline-rollers-south");
+Expect("logrollers", 3);
+b.Event("stand", "bricklayers:stonetiles-dull-granite");
+b.Event("aim", "modularbeds:doublebed-feathercover-left-head-north");
+b.Event("aim", "modularbeds:bed-haypillowhay-head-north");
+Expect("polishedtiles", 0);
+Expect("attributerenderinglibrary", 0);
+b.Event("stand", "bricklayers:stonetiles-polished-granite");
+b.Event("aim", "modularbeds:doublebed-feathercoverpillowhay-left-head-north");
+b.Event("place", "modularbeds:doublemattress-feather-left-head-north");
+Expect("polishedtiles", 1);
+Expect("attributerenderinglibrary", 1);
+Expect("bed", 1);
+
+b.Inventory(new() { ["vinconomy:couponslicer-north"] = 8, ["vinconomy:shopcoupon"] = 2,
+    ["vinconomy:stallcoupon"] = 2, ["game:egg-chicken-broken"] = 32, ["flowerbeds:trowelhead-iron"] = 1,
+    ["stonequarry:rubblehammerhead-iron"] = 1, ["immersivewoodworking:pitsawblade-iron"] = 1,
+    ["immersivewoodworking:barkspudhead-iron"] = 1 });
+b.Event("look", "game:boatconstruction-sailed-oak");
+b.Event("place", "game:stonebrickstairs-granite-up-east-free");
+b.Event("ride", "game:tameddeer-moose-male-adult");
+Expect("jaunt", 0);
+Expect("trade", 4);
+foreach (string id in new[] { "vinconomy", "eggs", "flowerbeds", "stonequarryrepckfipil", "immersivewoodworking", "walkableentities", "easybuilding" })
+    Expect(id, 0);
+b.Inventory(new() { ["vsslssmod:soap"] = 1, ["vinconomy:coupon"] = 4, ["vinconomy:gachaball"] = 4, ["vinconomy:shopshelf-east"] = 1,
+    ["primitivesurvival:curedsmokedmeat-fish-cooked"] = 1, ["game:egg-chicken-raw"] = 32 });
+b.Event("look", "game:boat-raft-oak");
+b.Event("ride", "game:semitameddeer-albinoelk-male-adult");
+Expect("jaunt", 1);
+Expect("soapandlyecontinued", 1);
+Expect("eggs", 32);
+Expect("trade", 8);
+Expect("vinconomy", 1);
+Expect("ovensmoking", 1);
+Expect("walkableentities", 1);
 
 foreach (var n in all.Where(n => n.Target is not ("total" or "complete")))
 {

@@ -10,7 +10,7 @@ hearth|game:firepit-lit|use firepit*,betterbonfires:stonefirepit-*,betterbonfire
 >安身之处
 straw|auto|have drygrass 32|草，真不少|随身带着 32 份干草|屋顶、床铺、柴火，哪样都缺不了它。
 chest|game:chest-north|place chest-*|终于有个箱子|放置一只箱子|此后找东西，多了一道工序。
-bed|game:bed-hay-head-north|place bed-*,comfybeds:bed-comfy-*,modularbeds:featherroll-*,modularbeds:springroll-*|今晚不睡地上|放下一张床或床卷|天作被，地作床的日子到头了。
+bed|game:bed-hay-head-north|place bed-*,comfybeds:bed-comfy-*,modularbeds:featherroll-*,modularbeds:springroll-*,modularbeds:doublemattress-*|今晚不睡地上|放下一张床、床卷或模块双人床垫|天作被，地作床的日子到头了。
 >也能凑合
 duncansgrass|auto|have drygrass 64|草长莺飞|随身带着 64 份干草|牛羊没见着，草倒割了两捆。|~duncansgrass
 grasstoropes|auto|have grasstoropes:*|草绳还能这样编|获得草捆、草篮或草箱|一把草软，拧成绳就有了主意。|grasstoropes
@@ -43,7 +43,7 @@ meteor|auto|have ingot-meteoriciron,anvil-meteoriciron|星陨于野|获得陨铁
 >矿山余料
 em|auto|have em:crushed-*,em:powdered-*|石头碎成了学问|获得扩展物质的碎料或粉末|磨得够细，石头也能扬尘。|em
 immersivequicklimefork|auto|have quicklime*,immersivequicklime:domedgrate*|这灰烫手|获得生石灰或拱形炉箅|这一把白粉，可经不起泼冷水。|~immersivequicklimefork
-stonequarryrepckfipil|auto|have stonequarry:plugandfeather*,stonequarry:rubblehammer*,stonequarry:chisel*|山石开了口|获得采石楔、碎石锤或采石凿|找到石头的脾气，一敲就开。|stonequarryrepckfipil
+stonequarryrepckfipil|auto|have stonequarry:plugandfeather*,stonequarry:rubblehammer-*,stonequarry:chisel-*|山石开了口|获得采石楔、碎石锤或采石凿|找到石头的脾气，一敲就开。|stonequarryrepckfipil
 >铁匠的偏方
 betternails|auto|have metalnailsandstrips-* 4|板上钉钉|随身带着 4 份金属钉与箍条|这回木板总该老实了。|~betternails
 smithingplusplus|auto|have hammer-iron,hammer-steel|趁手的家伙|获得铁锤或钢锤|锤子顺手，看什么都像钉子。|~smithingplusplus
@@ -71,7 +71,7 @@ noria|chinesefarming:noriacomplete|have chinesefarming:noria*|筒车引水|获�
 thetruearchimedesscrew|archimedes_screw:water-archimedesscrew-straight|have archimedes_screw:*|借个螺旋，把水提上来|获得提水螺杆或槽段|谁说水只能往低处流？|thetruearchimedesscrew
 >庭前草木
 wildfarmingfork|wildfarmingfork:mushroomsubstrate|have wildfarmingfork:wildseeds*,wildfarmingfork:mushroomsubstrate*|把野地请回家|获得野生种子或蘑菇基质|林子太远，干脆请它住进院子。|wildfarmingfork
-flowerbeds|auto|have flowerbeds:trowel*,flowerbeds:flowerbed*|小院春深|获得园艺铲或花坛|菜园边上，给春天留个座。|flowerbeds
+flowerbeds|auto|have flowerbeds:trowel-*,flowerbeds:flowerbed*|小院春深|获得园艺铲或花坛|菜园边上，给春天留个座。|flowerbeds
 seasonalflowers|game:flower-goldenpoppy-free|place flower-* 12|花开十二候|累计种下 12 株花|赶得上花期，也得等得住春天。|~seasonalflowers
 # 百味人间
 >灶边
@@ -89,7 +89,7 @@ honey|auto|have honeycomb 8|蜜脾别一路偷吃|随身带着 8 块蜜脾|好�
 >灶台添新
 stonebakeoven|auto|have stonebakeoven:oven*|石头炉子也飘香|获得石砌烤炉部件|石头捂热了，明早还有余温。|stonebakeoven
 rusticcookery|auto|have rusticcookery:*|这一桌，真不简单|获得乡野烹饪器具或食材|锅盖一掀，这话可就没人信了。|rusticcookery
-ovensmoking|auto|have butchering:smoked*,primitivesurvival:smokedmeat*,rusticcookery:smokedfish*|烟火都入了味|获得熏肉或熏鱼|灶上有饭，灶上头还有一顿。|~ovensmoking
+ovensmoking|auto|have butchering:smoked*,primitivesurvival:smokedmeat-*,primitivesurvival:curedsmokedmeat-*,rusticcookery:smokedfish*|烟火都入了味|获得熏肉或熏鱼|灶上有饭，灶上头还有一顿。|~ovensmoking
 >囤粮过冬
 foodshelves|foodshelves:breadshelf-*|place foodshelves:*|这回总算摆整齐|摆下一件食品架模组的方块|面包归面包，鸡蛋可别压在底下。|foodshelves
 icecycle|auto|have icecycle:icesaw*|冬天藏一块给夏天|获得冰锯或冰锯条|冬天切一块，夏天慢慢用。|icecycle
@@ -130,7 +130,7 @@ algernonsterrainsampler|game:ice-glacier|signal summit2|一览众山小|登上�
 >水陆两栖
 ziplines|auto|have ziplines:piton*,ziplines:climbingrope*,ziplines:knottedrope*,ziplines:ropebridge*|一线天开|获得岩钉、攀爬绳、打结绳或绳桥|悬崖那头，总算有了着落。|ziplines
 shipwright|auto|have shipwright:oar*,shipwright:jibsail*,shipwright:boat*,shipwright:shiplantern*|扬帆济海|获得造船模组的船桨、前帆、船具或船灯|船灯刚亮，岸上的灯火已经远了。|shipwright
-walkableentities|game:boat-sailed-oak|look boat*,shipwright:boat*,shipwright:drakkar*,raft*|这船能踩上去吗|将准星对准船或筏子|先看脚下，再看风向。|~walkableentities
+walkableentities|game:boat-sailed-oak|look boat-*,shipwright:boat-*|这船能踩上去吗|将准星对准船或筏子|先看脚下，再看风向。|~walkableentities
 >结伴出行
 yangcoifix|auto|have jug-*-fired|路上慢慢喝|获得一只烧好的陶壶|出门前灌满一壶，走过村口就少了半壶。|@yangcoifix
 carried|game:boat-raft-birch|signal companion|同舟共济|用 Carried 携带同伴或被同伴携带|两个人出门，只留下一行脚印。|carried
@@ -174,7 +174,7 @@ bloodtrail|game:creature-deer-whitetail-adult-male|kill deer-*,goat-*,sheep-*,pi
 progressivebleeding|game:bandage-clean|signal bleed|伤未止，莫近|瞄准正在持续流血的生物|趁它还没跑远，看清伤势。|progressivebleeding
 >鸡飞蛋打
 flocks|game:feather|look flocks:*|雁字排云|瞄准群鸟模组的鸟|天上排成一行，地上只剩一根羽毛。|flocks
-eggs|game:egg-chicken-raw|have egg,egg-* 32|覆巢之下？|随身带着 32 枚蛋|现在，千万别摔跤。
+eggs|game:egg-chicken-raw|have egg-*-raw,egg-*-boiled 32|覆巢之下？|随身带着 32 枚蛋|现在，千万别摔跤。
 genelib|game:creature-chicken-baby|look chicken-baby*,pig-*baby*,sheep-*baby*,goat-*baby*,hare-*baby*|小小一双耳|瞄准幼鸡、幼猪、羊羔或幼兔|看这双眼睛，准是随了它娘。|~genelib
 >案板上下
 butchering|butchering:butchertable-primitive-*|have butchering:butcherhook*,butchering:butchertable*|庖丁解牛|获得屠宰钩或屠宰台|刀走骨缝，案板少挨几下。|butchering
@@ -183,11 +183,11 @@ hideracks|auto|have hideracks:rack-*|皮子得撑开晾|获得制革架|皮子�
 >养马经
 catchlivestock|game:creature-chicken-hen|look chicken-*,pig-*,sheep-*,goat-*|相看两不厌|瞄准鸡、猪、绵羊或山羊|它看起来也在挑主人。|~catchlivestock
 equusferus|equusferus:saddle-*|have equusferus:bridle*,equusferus:saddle*|鞍辔俱备|获得野马模组的马笼头或马鞍|马还没点头，行头先置齐了。|equusferus
-jaunt|game:creature-tameddeer-elk-male-adult|ride equusferus:horse*,tameddeer*,semitameddeer*,elk-*,horse-*|得得马蹄|骑上马或麋鹿|耳边有风，脚下有蹄声。|~jaunt
+jaunt|game:creature-tameddeer-elk-male-adult|ride equusferus:horse-*,tameddeer-*elk-*,semitameddeer-*elk-*,tamedhorse-*,horse-*|得得马蹄|骑上马或马鹿|耳边有风，脚下有蹄声。|~jaunt
 >行商的车
 cartwrightscaravan|cartwrightscaravan:cart-cart-basiccart-*|have cartwrightscaravan:cart-*,cartwrightscaravan:sled-*,cartwrightscaravan:cartconstruction-*,cartwrightscaravan:cartcarcass-*,cartwrightscaravan:cartsmisc-*,cartwrightscaravan:cartcanopy-*,cartwrightscaravan:cartsideboard-*,cartwrightscaravan:cartsidetent-*,cartwrightscaravan:cartsign-*,cartwrightscaravan:cartsextra-*,cartwrightscaravan:cartsmetalextra-*,cartwrightscaravan:cartsstorage-*|车载半生家|获得商队车辆、雪橇或马车部件|车轮一响，半个家都跟着上路。|cartwrightscaravan
 cartcarryonpatch|game:barrel|signal barrel|负重也从容|用搬运功能扛起木桶、木箱或板条箱|走到车边就能歇肩了。|~cartcarryonpatch
-mountlogoutguard|game:hoovedwearables-middleback-saddle1|signal dismount|先下马，歇一会|离开马或麋鹿的鞍座|拴好坐骑，再去客栈过夜。|~mountlogoutguard
+mountlogoutguard|game:hoovedwearables-middleback-saddle1|signal dismount|先下马，歇一会|离开马或马鹿的鞍座|拴好坐骑，再去客栈过夜。|~mountlogoutguard
 >车马备齐
 cartplans|auto|have cartwrightscaravan:cartschematics-carts|车轮画得圆|获得卡特赖特的手推车蓝图|纸上的轮子转得最轻快。|cartwrightscaravan
 cartcanopy|auto|have cartwrightscaravan:cartcanopy-*|一篷风雨|获得商队车辆的顶棚|货物有了遮蔽，赶车的还得找件蓑衣。|cartwrightscaravan
@@ -195,8 +195,20 @@ cartcargo|game:crate|signal cartcargo|装车启程|瞄准装有木桶或板条�
 # 匠心百作
 >木头的去处
 loggingmod|auto|use loggingmod:sawhorse-*,loggingmod:sawhorsestandard-*,loggingmod:sawhorseadvanced-*,loggingmod:trunksling-*,loggingmod:splittinglog-*,loggingmod:advancedsplittinglog-*|伐木丁丁|与伐木模组的锯架、吊索或劈木墩互动|树倒了，活儿才刚开始。|loggingmod
-immersivewoodworking|auto|have immersivewoodworking:pitsaw*,immersivewoodworking:sawmill*,immersivewoodworking:barkspud*,immersivewoodworking:sawhorse*|顺木之纹|获得坑锯、锯木机部件、剥皮铲或锯架|顺着木纹走，少跟木头较劲。|immersivewoodworking
+immersivewoodworking|auto|have immersivewoodworking:pitsaw-*,immersivewoodworking:sawmill*,immersivewoodworking:barkspud-*,immersivewoodworking:sawhorse*|顺木之纹|获得坑锯、锯木机部件、剥皮铲或锯架|顺着木纹走，少跟木头较劲。|immersivewoodworking
 planks|game:plank-oak|have plank-* 64|木头终于成板|随身带着 64 块木板|树荫少了一片，屋檐多了一截。
+>木工备料
+feedkit|vsslssmod:timberpart-cradle|kinds vsslssmod:timberpart-angle,vsslssmod:timberpart-feedrollers,vsslssmod:timberpart-cradle 3|托住一棵树|同时携带木制转角传动组、长架进料辊组和绑绳托架|绳结多打一个，心里就踏实一分。|vsslssmod
+delimbkit|vsslssmod:timberpart-knives|kinds vsslssmod:timberpart-geartrain,vsslssmod:timberpart-ring,vsslssmod:timberpart-knives 3|枝头理发师|同时携带去枝机复合齿轮组、刀环座和去枝刀组|树干进门时，得先收收胳膊。|vsslssmod
+sawkit|vsslssmod:timberpart-blade|kinds vsslssmod:timberpart-crank,vsslssmod:timberpart-hoist,vsslssmod:timberpart-sash,vsslssmod:timberpart-blade 4|弓上无弦|同时携带截木锯的曲柄飞轮、配重吊具、锯弓和锯条|这张弓往复一趟，树干就短了一截。|vsslssmod
+>木工流水线
+feedrack|vsslssmod:timberframe-feedrack|place vsslssmod:timberline-feedrack-*|整根送进去|放下树干进料架底架|这回轮到树排队了。|vsslssmod
+delimber|vsslssmod:timberframe-delimber|place vsslssmod:timberline-delimber-*|旁枝另有用|放下动力去枝机架|旁边留个筐，明早生火有着落了。|vsslssmod
+crosscut|vsslssmod:timberframe-crosscut|place vsslssmod:timberline-crosscut-*|截长补短|放下动力截木锯架|锯床摆好了，先量量头顶够不够高。|vsslssmod
+>辊道尽头
+logrollers|vsslssmod:timberframe-rollers|place vsslssmod:timberline-rollers-* 3|滚木成行|累计放置 3 座原木输送辊道架|木头有了自己的路。|vsslssmod
+logdiverter|vsslssmod:timberframe-diverter|place vsslssmod:timberline-diverter-*|木头也要问路|放下原木分流器架|左边去锯木，右边去劈柴。|vsslssmod
+logcollector|vsslssmod:timberframe-collector|place vsslssmod:timberline-collector-*|一件也别落下|放下木工收料斗架|斗口朝着箱子，腰总算能直起来了。|vsslssmod
 >作坊开张
 rkncrafting|auto|have rkncrafting:unfinishedcraft|这件还差最后一锤|获得一件 RKN 半成品|先搁这儿，明天接着干。|rkncrafting
 spinningwheel|spinningwheel:hpspinningwheel-*|have spinningwheel:hp*|抽丝成缕|获得纺织器具、纤维或部件|一头是亚麻，另一头是衣裳。|spinningwheel
@@ -223,13 +235,17 @@ locustparts|craftablelocusts:parts-lamp|kinds craftablelocusts:parts-head,crafta
 locustfriend|auto|have game:creature-locust-bronze-hacked|这回跟我走|获得一只已改装的青铜蝗虫|它认得回家的路，偶尔也认得门。|craftablelocusts
 >砌屋
 brickyard|auto|have brickyard:*|一砖一瓦，先成形|获得砖场模具、泥坯或铺层|一模一样，原来真是一个模子。|brickyard
-easybuilding|game:cobblestone-granite|place cobblestone*,stonebricks*,planks-* 64|平地起楼|累计放置 64 块圆石、石砖或木板方块|墙砌得快，别忘了留门。|~easybuilding
+easybuilding|game:cobblestone-granite|place cobblestone-*,stonebricks-*,planks-* 64|平地起楼|累计放置 64 块圆石、石砖或木板方块|墙砌得快，别忘了留门。|~easybuilding
 survivalcomplements|auto|have supportchain*,beam-plane-*-free,beam-ridge-*-free,door-sleek-windowed-*|抬头看看房梁|获得支撑链、屋梁或光面木门|抬头看一眼，心里就踏实了。|~survivalcomplements
 # 营造与灯火
 >按图施工
 buildwright|game:paper-roll-ragged|client blueprint|胸中有丘壑|打开 Buildwright 蓝图界面|屋子还没影，窗外的景致倒是挑好了。|@buildwright
 buildwrightserver|game:woodenfence-oak-ns-free|place woodenfence-* 24|圈出个院子|累计放置 24 段木栅栏|图上方方正正，实地多出一棵树。|~buildwrightserver
 collisionflowfields|game:door-1x3gate-oak|place door-*gate-*|门开得真宽|放置一扇原版大型木门|这回连车带货都能进院了。|~collisionflowfields
+>石地生光
+tilepieces|auto|have bricklayers:stonerawtile-*,bricklayers:stonerawtileshiny-* 6|六片凑一方|随身携带合计 6 片粗切或抛光岩石薄板|拼到最后一片，才发现花纹转反了。|bricklayers
+tiletools|auto|groups bricklayers:polishingset-*,chisel-* 2|磨到能照人|同时携带抛光套装和凿子|把膝盖磨破之前，先把地砖磨亮。|bricklayers
+polishedtiles|auto|stand bricklayers:stonetiles-polished-*|脚下有天光|踏上抛光岩石面砖块|鞋底刚沾了泥，还是绕过去吧。|~vscngroundworks
 >高墙深院
 scaffolding|auto|have scaffolding:scaffolding*|够得着那块了|获得脚手架|站得高，掉下去也更疼。|scaffolding
 vsroofing|auto|aim vsroofing:roof-filled-*|雨总算淋不到头了|瞄准一片铺好材料的屋面|这回总能听着雨声睡觉了。|vsroofing
@@ -246,6 +262,10 @@ vsmechanicallocks|auto|have vsmechanicallocks:key*,vsmechanicallocks:keyring*|�
 bedframe|modularbeds:bed-unassembled-head-north|have modularbeds:*bed-unassembled-*|床架初成|获得一副待组装的模块床架|零件齐了，地上还得再睡一晚。|modularbeds
 mattress|auto|have modularbeds:featherroll-*,modularbeds:springroll-*,modularbeds:doublemattress-*|软硬正合适|获得羽毛床垫、弹簧床垫或双人床垫|试躺片刻，醒来已是黄昏。|modularbeds
 doublebed|modularbeds:doublemattress-feather-left-head-north|aim modularbeds:double*bed-hay*,modularbeds:double*bed-feather*,modularbeds:double*bed-spring*|床的另一边|瞄准一张装好床垫的模块双人床|翻个身，终于还有半张床。|modularbeds
+>铺床叠被
+bedpillow|auto|have modularbeds:pillow-*|枕边小事|获得模块床的枕头|睡前拍两下，梦就松软了。|modularbeds
+linentopper|auto|have modularbeds:linentopper-*|再铺一层|获得单人或双人绗缝亚麻床褥|一针一线，把扎人的草梗隔在了下面。|modularbeds
+attributerenderinglibrary|modularbeds:pillow-feather|aim modularbeds:*bed-*coverpillow*|被暖枕安|瞄准配齐被子和枕头的模块床一侧|天还没黑，眼皮先沉了。|~attributerenderinglibrary
 >收纳
 freeplace|auto|place toolrack*|挂哪儿好呢|放下一座工具架|锤子向左，凿子往右半寸。|~freeplace
 purposefulstorage|auto|have purposefulstorage:*|各有各的地方|获得专用收纳架、展示件或储物柜|今天起，找不到东西可怪不了箱子。|purposefulstorage
@@ -268,9 +288,9 @@ herbalinfusions|auto|have herbalinfusions:clayteapot*,herbalinfusions:teacake*,h
 herbalmedicinals|auto|have herbalmedicinals:mortar*,herbalmedicinals:apothecarybench*,herbalmedicinals:phial*|药香入盏|获得研钵、药剂台或小药瓶|一味草药三分苦，剩下七分还在碗底。|herbalmedicinals
 herbalsmokeables|herbalsmokeables:censer|have herbalsmokeables:incense*,herbalsmokeables:censer*,herbalsmokeables:*pipe*|一缕青烟，满屋都知道|获得香具、熏炉或烟斗|风一吹，满院子都知道你在家。|herbalsmokeables
 >井边
-well|auto|have vsslssmod:wellhead*,vsslssmod:wellwall*|饮水思源|获得井口或井壁|挑水路上少走几步，肩膀先说了谢。|vsslssmod
-filter|auto|have vsslssmod:filterpot*,vsslssmod:watertreatment*|这碗水清了|获得滤水罐或水处理装置|清水一碗，也有好几道工序。|vsslssmod
-bath|auto|have vsslssmod:bathtub,vsslssmod:copperbathtub*|濯尽风尘|获得浴缸或铜浴缸部件|这下总算能把昨天的泥留在昨天。|vsslssmod
+well|auto|have vsslssmod:wellhead*,vsslssmod:wellwall*|饮水思源|获得井头或井壁|挑水路上少走几步，肩膀先说了谢。|vsslssmod
+filter|auto|have vsslssmod:filterpot*,vsslssmod:watertreatment*|这碗水清了|获得净水过滤锅或净水装置|清水一碗，也有好几道工序。|vsslssmod
+bath|auto|have vsslssmod:bathtub,vsslssmod:copperbathtub|濯尽风尘|获得浴桶或铜浴桶|这下总算能把昨天的泥留在昨天。|vsslssmod
 >引水到家
 pumpbase|auto|have vsslssmod:pumpbase|井上一块石|获得压水井石座|石座安稳了，井绳也快闲下来了。|vsslssmod
 pumpparts|vsslssmod:pumphandle|kinds vsslssmod:pumpsleeve,vsslssmod:pumppiston,vsslssmod:pumphandle 3|一压一抬|同时带着铁套筒、皮活塞和压水井摇杆|三件小东西，省了两肩的力气。|vsslssmod
@@ -278,11 +298,15 @@ drainpot|auto|have vsslssmod:drainpot|水往低处流|获得沉积导流锅|锅�
 >灰里淘金
 pyrogenesiscontinued|auto|have charcoal 32|火灭了，炭还在|随身带着 32 块木炭|火能燎原，也能乖乖待在炭窑里。|~pyrogenesiscontinued
 ashes|auto|have ashes:plantdebris-*,em:ash-organic-plant-dry,em:ash-organic-wood-dry,vsslssmod:ash|灰也能派上用场|获得植物残渣或草木灰|灰烬扫进簸箕，还能派上用场。|~ashes
-soapandlyecontinued|auto|have soapandlyecontinued:soapbar*|一皂涤尘|获得一块肥皂|泡沫一搓，手心终于露出本色。|soapandlyecontinued
+soapandlyecontinued|auto|have soapandlyecontinued:soapbar*,vsslssmod:soap|一皂涤尘|获得一块肥皂|泡沫一搓，手心终于露出本色。|soapandlyecontinued
 >洒扫庭除
 chimney|auto|have vsslssmod:chimney|炊烟有去处|获得生存模拟的石制烟囱|总算看得清锅里煮的是什么了。|vsslssmod
 latrine|auto|place vsslssmod:latrine|人有三急|放置一座旱厕|门栓留在里面，别再装反了。|vsslssmod
 soapflakes|auto|have vsslssmod:soap-powder|搓出一捧雪|获得生存模拟的肥皂粉|洗完袖口，才想起衣裳原来是白的。|vsslssmod
+>出门之前
+odorbag|auto|have vsslssmod:charcoal-odor-bag|鼻子放个假|获得木炭吸附袋|这袋炭的差事，离炉子越远越好。|vsslssmod
+clothingzfightfix|game:clothes-upperbody-farmhand|signal layered|甲下有衣|穿着上衣或外套时同时装备躯干护甲|冷铁贴身的滋味，试过一次就够了。|@clothingzfightfix
+vsslssmoddebug|game:inkandquill|client diagnostics|给自己把把脉|按下生存模拟的调试窗口快捷键（默认 Ctrl + Shift + V）|脉搏还没数完，笔记已经写满一页。|@vsslssmoddebug
 >搬家记
 carryon|game:crate|signal carry|扛起来就走|用搬运功能抱起或背起物品|箱里的东西不用一件件搬了。|carryon
 carryonlib|game:backpack-sturdy|signal back|背上这点家当|用搬运功能把物品背在背上|打包这回事，原来只差一条背带。|~carryonlib
@@ -299,13 +323,13 @@ classesremoved|game:hammer-iron|groups axe-*,hammer-*,hoe-*,saw-*,pickaxe-* 5|�
 >市井
 money|auto|have gear-rusty 10|锈里藏金|随身带着 10 枚生锈的齿轮|铜钱嫌沉，齿轮倒是带得挺多。
 commercially|game:barrel|place barrel,crate 3|摊子刚支起来|累计放置 3 个桶或板条箱|柜台还没支好，货倒先到了。|~commercially
-vinconomy|vinconomy:purchasestall-*|have vinconomy:shop*,vinconomy:ledger*,vinconomy:*stall*|开张有喜|获得商店器具、账本或摊位|头一笔生意，先记在账上。|vinconomy
+vinconomy|vinconomy:purchasestall-*|have vinconomy:shop*-*,vinconomy:ledger,vinconomy:*stall-*|开张有喜|获得商店器具、账本或摊位|头一笔生意，先记在账上。|vinconomy
 >笔墨
 billposting|auto|have paper-*,vintagecanvas:vellum,immersivemaps:paper-*|有告在先|获得纸张、莎草纸或羊皮纸|贴出去之前，先看一眼有没有错字。|~billposting
 envelopes|auto|have envelopes:*|尺素传情|获得信封、包裹或封缄用品|路远山长，几句话也得穿件外衣。|envelopes
 vintagecanvas|auto|have vintagecanvas:canvas-*,vintagecanvas:largecanvas-*,vintagecanvas:easel-*,vintagecanvas:heasel-*,vintagecanvas:brush-*,vintagecanvas:paint-*|胸有成竹|获得画布、画架、画笔或颜料|这座山先别动，让我画完。|vintagecanvas
 >街巷
-vscngroundworks|auto|stand stonepath*,woodenpath*,woodpath*|踩稳了再走|踏上石径或木道|下雨天，总算不用扛着鞋走路。|~vscngroundworks
+vscngroundworks|auto|stand stonepath*,woodenpath-*|踩稳了再走|踏上石径或木道|下雨天，总算不用扛着鞋走路。|~vscngroundworks
 vsscsmod|vsscsmod:civilizationcore|client civilization|村里那些事|展开炽天使文明模拟的文明核心菜单|一张小小的菜单，装着全村的大小事。|vsscsmod
 simplevoicechat|game:instrument-flute1|signal company|隔墙有人回话|与另一名玩家相距不足 6 格|到这个距离，说悄悄话就够了。|~simplevoicechat
 >堂前雅集
@@ -366,16 +390,16 @@ lorekeeper|game:book-aged-darkgreen|client lore 10|故纸有声|发现 10 段原
 >火器与火候
 powderhorn|gunsofhistory:powderhorn-*|have gunsofhistory:blackpowder*,gunsofhistory:powderhorn* 8|火药带足了吗|备齐 8 份火药或火药角|火绳未燃，先把耳朵捂好。|gunsofhistory
 handcannon|auto|have gunsofhistory:handcannon-*,gunsofhistory:firelance-*,gunsofhistory:gun-*|袖里惊雷|获得手铳、火矛筒、长枪或手枪|一声惊雷出袖，邻居以为天又变了。|gunsofhistory
-gunsmith|auto|have gunsofhistory:percussioncap*,gunsofhistory:primercompound*,gunsofhistory:spanner* 4|铳管、火药，还差什么|备齐 4 份火器零件|铳管、火药、引火物，少一样都只剩一根铁棍。|gunsofhistory
+gunsmith|auto|have gunsofhistory:percussioncap*,gunsofhistory:primercompound*,gunsofhistory:spanner* 4|铳管、火药，还差什么|随身携带合计 4 件火帽、底火药剂或上弦扳手|铳管、火药、引火物，少一样都只剩一根铁棍。|gunsofhistory
 >药香入梦
 herbalbench|auto|have herbalmedicinals:apothecarybench*|药香从这张桌上来|备好一张药剂工作台|药炉才起烟，草木先报了名。|herbalmedicinals
-herbalremedy|herbalmedicinals:opiumpill|have herbalmedicinals:laudanum*,herbalmedicinals:opiumpill*,herbalmedicinals:poppytea* 3|一剂安神|备下 3 份草药制剂|良药入口前，先问清这剂是给谁的。|herbalmedicinals
+herbalremedy|herbalmedicinals:opiumpill|have herbalmedicinals:laudanum*,herbalmedicinals:opiumpill*,herbalmedicinals:poppytea* 3|一剂安神|随身携带合计 3 份劳丹酊、鸦片丸或罂粟茶|良药入口前，先问清这剂是给谁的。|herbalmedicinals
 incense|auto|have herbalsmokeables:incensestick*,herbalsmokeables:censer* 4|炉香袅袅|随身带着合计 4 件线香或香炉|香烟袅袅，屋里倒像真有闲情了。|herbalsmokeables
 >笔墨丹青
 canvas|auto|have vintagecanvas:largecanvas*,vintagecanvas:canvas* 4|落笔成景|随身带着合计 4 幅普通或大画布|山河还在原处，先请它住进画里。|vintagecanvas
 pigments|auto|have vintagecanvas:pigment*,vintagecanvas:paint-* 8|颜色还差一笔|备齐 8 份颜料或色料|青赤黄白黑，调到最后还是缺一抹天光。|vintagecanvas
 gallery|auto|have vintagecanvas:easel*,vintagecanvas:heasel*,vintagecanvas:fresco*|开卷见山|备好画架或壁画材料|墙上多了一座山，屋子忽然有了远方。|vintagecanvas
 >市井开张
-shop|auto|have vinconomy:shopregister*,vinconomy:shopmat*,vinconomy:shopshelf* 3|柜上有货|备好 3 件商铺器具|柜台擦亮了，第一位客人还在路上。|vinconomy
+shop|auto|have vinconomy:shopregister*,vinconomy:shopmat*,vinconomy:shopshelf* 3|柜上有货|随身携带合计 3 件商店收银机、垫子或货架|柜台擦亮了，第一位客人还在路上。|vinconomy
 ledger|auto|have vinconomy:ledger*,vinconomy:catalog*|账本翻到新页|获得账簿或商品目录|进账要记，欠账更要记。|vinconomy
-trade|auto|have vinconomy:coupon*,vinconomy:gachaball* 8|童叟无欺|备下 8 张票券或抽奖球|买卖讲缘分，账目可不能讲缘分。|vinconomy
+trade|auto|have vinconomy:coupon,vinconomy:shopcoupon,vinconomy:stallcoupon,vinconomy:gachaball 8|童叟无欺|随身携带合计 8 件优惠券或扭蛋球|买卖讲缘分，账目可不能讲缘分。|vinconomy

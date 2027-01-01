@@ -26,6 +26,13 @@ def field(text, key):
     return json.loads(value) if value.startswith('"') else value.strip("'")
 
 
+def version_key(version):
+    core, _, prerelease = version.partition("+")[0].partition("-")
+    numbers = tuple(int(n) for n in core.split("."))
+    parts = tuple((0, int(n)) if n.isdigit() else (1, n) for n in prerelease.split("."))
+    return numbers, not prerelease, parts
+
+
 def read_mods(directory):
     result = {}
     for path in sorted(directory.glob("*.zip")):
@@ -37,9 +44,18 @@ def read_mods(directory):
         mid = field(text, "modid")
         if mid == INFO["modid"]:
             continue
-        if not mid or mid in result:
-            raise ValueError(f"Missing or duplicate mod ID in {path}")
-        result[mid] = (field(text, "name"), field(text, "version"), path.name)
+        if not mid:
+            raise ValueError(f"Missing mod ID in {path}")
+        version = field(text, "version")
+        # The game loads only the highest version when old ZIPs remain in Mods.
+        if mid in result:
+            current = version_key(result[mid][1])
+            candidate = version_key(version)
+            if candidate == current:
+                raise ValueError(f"Duplicate {mid} version {version} in {path}")
+            if candidate < current:
+                continue
+        result[mid] = (field(text, "name"), version, path.name)
     return result
 
 
@@ -76,6 +92,12 @@ def visibility(row):
         return "服务端同时启用该模组和 yangtransport"
     if row["mod"] == "cartcarryonpatch":
         return "服务端同时启用该模组、cartwrightscaravan 和 carryon"
+    if row["id"] == "polishedtiles":
+        return "服务端同时启用该模组和 bricklayers"
+    if row["mod"] == "attributerenderinglibrary":
+        return "服务端同时启用该模组和 modularbeds"
+    if row["rule"].split()[1].startswith("vsslssmod:timber"):
+        return "服务端启用含木工自动化的 vsslssmod"
     return "客户端启用该模组" if row["gate"].startswith("@") else "服务端启用该模组"
 
 

@@ -1,12 +1,12 @@
-# 炽天使：成就清单 · 27.1.0
+# 炽天使：成就清单 · 27.1.1
 
 [返回说明](../README.md) · [English](achievements_en.md) · [按模组 ID 排序的 CSV 表格](achievements.csv)
 
-共 276 项，其中原版 59 项，160 个可选模组对应 217 项。下表按游戏章节排列。用浏览器搜索模组 ID 可以查到同一模组在不同章节的成就。
+共 294 项，其中原版 59 项，163 个可选模组对应 235 项。下表按游戏章节排列。用浏览器搜索模组 ID 可以查到同一模组在不同章节的成就。
 
 「成就介绍」收录游戏中的趣味文本。解锁时请看「达成条件」。部分条目需要开启世界传说或启用对应模组，具体要求见 CSV 的「显示条件」列。
 
-[荒野初醒 (18)](#荒野初醒) · [泥火与金石 (18)](#泥火与金石) · [田畴与花木 (18)](#田畴与花木) · [百味人间 (21)](#百味人间) · [山川与行旅 (45)](#山川与行旅) · [山林百兽 (21)](#山林百兽) · [匠心百作 (24)](#匠心百作) · [营造与灯火 (27)](#营造与灯火) · [烟火与药香 (24)](#烟火与药香) · [聚落与人情 (21)](#聚落与人情) · [时光与旧闻 (24)](#时光与旧闻) · [旧世残响 (3)](#旧世残响) · [第一轮试炼 (12)](#第一轮试炼)
+[荒野初醒 (18)](#荒野初醒) · [泥火与金石 (18)](#泥火与金石) · [田畴与花木 (18)](#田畴与花木) · [百味人间 (21)](#百味人间) · [山川与行旅 (45)](#山川与行旅) · [山林百兽 (21)](#山林百兽) · [匠心百作 (33)](#匠心百作) · [营造与灯火 (33)](#营造与灯火) · [烟火与药香 (27)](#烟火与药香) · [聚落与人情 (21)](#聚落与人情) · [时光与旧闻 (24)](#时光与旧闻) · [旧世残响 (3)](#旧世残响) · [第一轮试炼 (12)](#第一轮试炼)
 
 ## 荒野初醒
 
@@ -20,7 +20,7 @@
 | Vintage Story | `game` | 围炉夜话 | 有了火，荒野就有了灶间。 | 与篝火互动 | `hearth` |
 | Vintage Story | `game` | 草，真不少 | 屋顶、床铺、柴火，哪样都缺不了它。 | 随身带着 32 份干草 | `straw` |
 | Vintage Story | `game` | 终于有个箱子 | 此后找东西，多了一道工序。 | 放置一只箱子 | `chest` |
-| Vintage Story | `game` | 今晚不睡地上 | 天作被，地作床的日子到头了。 | 放下一张床或床卷 | `bed` |
+| Vintage Story | `game` | 今晚不睡地上 | 天作被，地作床的日子到头了。 | 放下一张床、床卷或模块双人床垫 | `bed` |
 | Duncan's Grass' | `duncansgrass` | 草长莺飞 | 牛羊没见着，草倒割了两捆。 | 随身带着 64 份干草 | `duncansgrass` |
 | Grass to Ropes | `grasstoropes` | 草绳还能这样编 | 一把草软，拧成绳就有了主意。 | 获得草捆、草篮或草箱 | `grasstoropes` |
 | Stone pickaxe | `stonepickaxe` | 石破天惊 | 这回轮到山头喊疼了。 | 获得石镐 | `stonepickaxe` |
@@ -171,10 +171,10 @@
 | Immersive Hideworking | `hideracks` | 皮子得撑开晾 | 皮子要撑开，手艺得慢慢练。 | 获得制革架 | `hideracks` |
 | Catch Livestock | `catchlivestock` | 相看两不厌 | 它看起来也在挑主人。 | 瞄准鸡、猪、绵羊或山羊 | `catchlivestock` |
 | Equus: Wild Horses 2.0 | `equusferus` | 鞍辔俱备 | 马还没点头，行头先置齐了。 | 获得野马模组的马笼头或马鞍 | `equusferus` |
-| Jaunt: Extended Riding System | `jaunt` | 得得马蹄 | 耳边有风，脚下有蹄声。 | 骑上马或麋鹿 | `jaunt` |
+| Jaunt: Extended Riding System | `jaunt` | 得得马蹄 | 耳边有风，脚下有蹄声。 | 骑上马或马鹿 | `jaunt` |
 | Cartwrights Caravan | `cartwrightscaravan` | 车载半生家 | 车轮一响，半个家都跟着上路。 | 获得商队车辆、雪橇或马车部件 | `cartwrightscaravan` |
 | Cartwrights Caravan and CarryOn Patch | `cartcarryonpatch` | 负重也从容 | 走到车边就能歇肩了。 | 用搬运功能扛起木桶、木箱或板条箱 | `cartcarryonpatch` |
-| Mount Logout Guard | `mountlogoutguard` | 先下马，歇一会 | 拴好坐骑，再去客栈过夜。 | 离开马或麋鹿的鞍座 | `mountlogoutguard` |
+| Mount Logout Guard | `mountlogoutguard` | 先下马，歇一会 | 拴好坐骑，再去客栈过夜。 | 离开马或马鹿的鞍座 | `mountlogoutguard` |
 | Cartwrights Caravan | `cartwrightscaravan` | 车轮画得圆 | 纸上的轮子转得最轻快。 | 获得卡特赖特的手推车蓝图 | `cartplans` |
 | Cartwrights Caravan | `cartwrightscaravan` | 一篷风雨 | 货物有了遮蔽，赶车的还得找件蓑衣。 | 获得商队车辆的顶棚 | `cartcanopy` |
 | Cartwrights Caravan and CarryOn Patch | `cartcarryonpatch` | 装车启程 | 临走又数了一回，少的那只桶正坐在身下。 | 瞄准装有木桶或板条箱的商队车辆或货摊 | `cartcargo` |
@@ -186,6 +186,15 @@
 | Logging Expanded | `loggingmod` | 伐木丁丁 | 树倒了，活儿才刚开始。 | 与伐木模组的锯架、吊索或劈木墩互动 | `loggingmod` |
 | ImmersiveWoodworking | `immersivewoodworking` | 顺木之纹 | 顺着木纹走，少跟木头较劲。 | 获得坑锯、锯木机部件、剥皮铲或锯架 | `immersivewoodworking` |
 | Vintage Story | `game` | 木头终于成板 | 树荫少了一片，屋檐多了一截。 | 随身带着 64 块木板 | `planks` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 托住一棵树 | 绳结多打一个，心里就踏实一分。 | 同时携带木制转角传动组、长架进料辊组和绑绳托架 | `feedkit` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 枝头理发师 | 树干进门时，得先收收胳膊。 | 同时携带去枝机复合齿轮组、刀环座和去枝刀组 | `delimbkit` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 弓上无弦 | 这张弓往复一趟，树干就短了一截。 | 同时携带截木锯的曲柄飞轮、配重吊具、锯弓和锯条 | `sawkit` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 整根送进去 | 这回轮到树排队了。 | 放下树干进料架底架 | `feedrack` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 旁枝另有用 | 旁边留个筐，明早生火有着落了。 | 放下动力去枝机架 | `delimber` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 截长补短 | 锯床摆好了，先量量头顶够不够高。 | 放下动力截木锯架 | `crosscut` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 滚木成行 | 木头有了自己的路。 | 累计放置 3 座原木输送辊道架 | `logrollers` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 木头也要问路 | 左边去锯木，右边去劈柴。 | 放下原木分流器架 | `logdiverter` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 一件也别落下 | 斗口朝着箱子，腰总算能直起来了。 | 放下木工收料斗架 | `logcollector` |
 | RKN Generic Crafting | `rkncrafting` | 这件还差最后一锤 | 先搁这儿，明天接着干。 | 获得一件 RKN 半成品 | `rkncrafting` |
 | Immersive Fibercraft | `spinningwheel` | 抽丝成缕 | 一头是亚麻，另一头是衣裳。 | 获得纺织器具、纤维或部件 | `spinningwheel` |
 | Cottage Industry | `cottageindustry` | 作坊也有机器了 | 从前是全家出力，如今轮到机器了。 | 获得家庭工业模组的物品或方块 | `cottageindustry` |
@@ -215,6 +224,9 @@
 | Buildwright | `buildwright` | 胸中有丘壑 | 屋子还没影，窗外的景致倒是挑好了。 | 打开 Buildwright 蓝图界面 | `buildwright` |
 | Buildwright Server | `buildwrightserver` | 圈出个院子 | 图上方方正正，实地多出一棵树。 | 累计放置 24 段木栅栏 | `buildwrightserver` |
 | Collision Flow Fields | `collisionflowfields` | 门开得真宽 | 这回连车带货都能进院了。 | 放置一扇原版大型木门 | `collisionflowfields` |
+| Bricklayers | `bricklayers` | 六片凑一方 | 拼到最后一片，才发现花纹转反了。 | 随身携带合计 6 片粗切或抛光岩石薄板 | `tilepieces` |
+| Bricklayers | `bricklayers` | 磨到能照人 | 把膝盖磨破之前，先把地砖磨亮。 | 同时携带抛光套装和凿子 | `tiletools` |
+| Ground Works | `vscngroundworks` | 脚下有天光 | 鞋底刚沾了泥，还是绕过去吧。 | 踏上抛光岩石面砖块 | `polishedtiles` |
 | Scaffolding | `scaffolding` | 够得着那块了 | 站得高，掉下去也更疼。 | 获得脚手架 | `scaffolding` |
 | VS Roofing Mod | `vsroofing` | 雨总算淋不到头了 | 这回总能听着雨声睡觉了。 | 瞄准一片铺好材料的屋面 | `vsroofing` |
 | Portcullis | `portcullis` | 城门启闭 | 城门一落，今天就打烊。 | 获得吊闸、吊桥、城门或其部件 | `portcullis` |
@@ -227,6 +239,9 @@
 | Modular Beds | `modularbeds` | 床架初成 | 零件齐了，地上还得再睡一晚。 | 获得一副待组装的模块床架 | `bedframe` |
 | Modular Beds | `modularbeds` | 软硬正合适 | 试躺片刻，醒来已是黄昏。 | 获得羽毛床垫、弹簧床垫或双人床垫 | `mattress` |
 | Modular Beds | `modularbeds` | 床的另一边 | 翻个身，终于还有半张床。 | 瞄准一张装好床垫的模块双人床 | `doublebed` |
+| Modular Beds | `modularbeds` | 枕边小事 | 睡前拍两下，梦就松软了。 | 获得模块床的枕头 | `bedpillow` |
+| Modular Beds | `modularbeds` | 再铺一层 | 一针一线，把扎人的草梗隔在了下面。 | 获得单人或双人绗缝亚麻床褥 | `linentopper` |
+| Attribute Rendering Library | `attributerenderinglibrary` | 被暖枕安 | 天还没黑，眼皮先沉了。 | 瞄准配齐被子和枕头的模块床一侧 | `attributerenderinglibrary` |
 | 自由摆放 | `freeplace` | 挂哪儿好呢 | 锤子向左，凿子往右半寸。 | 放下一座工具架 | `freeplace` |
 | PurposefulStorage | `purposefulstorage` | 各有各的地方 | 今天起，找不到东西可怪不了箱子。 | 获得专用收纳架、展示件或储物柜 | `purposefulstorage` |
 | Storage Tweaks | `storagetweaks` | 第九个柜子放什么 | 第九个箱子，专门放前八个的标签。 | 累计放置 8 只箱柜 | `storagetweaks` |
@@ -247,9 +262,9 @@
 | Herbal Infusions | `herbalinfusions` | 茶还得再泡一会 | 山野的味道，拿热水一冲全醒了。 | 获得陶茶壶、茶饼、干叶或浸泡器 | `herbalinfusions` |
 | Herbal Infusions - Medicinals | `herbalmedicinals` | 药香入盏 | 一味草药三分苦，剩下七分还在碗底。 | 获得研钵、药剂台或小药瓶 | `herbalmedicinals` |
 | Herbal Infusions - Smokeables | `herbalsmokeables` | 一缕青烟，满屋都知道 | 风一吹，满院子都知道你在家。 | 获得香具、熏炉或烟斗 | `herbalsmokeables` |
-| Seraph A Living Survival Simulation | `vsslssmod` | 饮水思源 | 挑水路上少走几步，肩膀先说了谢。 | 获得井口或井壁 | `well` |
-| Seraph A Living Survival Simulation | `vsslssmod` | 这碗水清了 | 清水一碗，也有好几道工序。 | 获得滤水罐或水处理装置 | `filter` |
-| Seraph A Living Survival Simulation | `vsslssmod` | 濯尽风尘 | 这下总算能把昨天的泥留在昨天。 | 获得浴缸或铜浴缸部件 | `bath` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 饮水思源 | 挑水路上少走几步，肩膀先说了谢。 | 获得井头或井壁 | `well` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 这碗水清了 | 清水一碗，也有好几道工序。 | 获得净水过滤锅或净水装置 | `filter` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 濯尽风尘 | 这下总算能把昨天的泥留在昨天。 | 获得浴桶或铜浴桶 | `bath` |
 | Seraph A Living Survival Simulation | `vsslssmod` | 井上一块石 | 石座安稳了，井绳也快闲下来了。 | 获得压水井石座 | `pumpbase` |
 | Seraph A Living Survival Simulation | `vsslssmod` | 一压一抬 | 三件小东西，省了两肩的力气。 | 同时带着铁套筒、皮活塞和压水井摇杆 | `pumpparts` |
 | Seraph A Living Survival Simulation | `vsslssmod` | 水往低处流 | 锅嘴转对了，鞋里就没水了。 | 获得沉积导流锅 | `drainpot` |
@@ -259,6 +274,9 @@
 | Seraph A Living Survival Simulation | `vsslssmod` | 炊烟有去处 | 总算看得清锅里煮的是什么了。 | 获得生存模拟的石制烟囱 | `chimney` |
 | Seraph A Living Survival Simulation | `vsslssmod` | 人有三急 | 门栓留在里面，别再装反了。 | 放置一座旱厕 | `latrine` |
 | Seraph A Living Survival Simulation | `vsslssmod` | 搓出一捧雪 | 洗完袖口，才想起衣裳原来是白的。 | 获得生存模拟的肥皂粉 | `soapflakes` |
+| Seraph A Living Survival Simulation | `vsslssmod` | 鼻子放个假 | 这袋炭的差事，离炉子越远越好。 | 获得木炭吸附袋 | `odorbag` |
+| Clothing Z-Fight Fix | `clothingzfightfix` | 甲下有衣 | 冷铁贴身的滋味，试过一次就够了。 | 穿着上衣或外套时同时装备躯干护甲 | `clothingzfightfix` |
+| 炽天使：生存模拟 - 调试工具 | `vsslssmoddebug` | 给自己把把脉 | 脉搏还没数完，笔记已经写满一页。 | 按下生存模拟的调试窗口快捷键（默认 Ctrl + Shift + V） | `vsslssmoddebug` |
 | Carry On | `carryon` | 扛起来就走 | 箱里的东西不用一件件搬了。 | 用搬运功能抱起或背起物品 | `carryon` |
 | CarryOnLib | `carryonlib` | 背上这点家当 | 打包这回事，原来只差一条背带。 | 用搬运功能把物品背在背上 | `carryonlib` |
 | Seraph Civilization Patches | `vsscpmod` | 车到山前再说 | 马和车之间，就差这么一截木头。 | 获得文明补丁的车辕 | `vsscpmod` |
@@ -338,13 +356,13 @@
 | --- | --- | --- | --- | --- | --- |
 | Guns of History | `gunsofhistory` | 火药带足了吗 | 火绳未燃，先把耳朵捂好。 | 备齐 8 份火药或火药角 | `powderhorn` |
 | Guns of History | `gunsofhistory` | 袖里惊雷 | 一声惊雷出袖，邻居以为天又变了。 | 获得手铳、火矛筒、长枪或手枪 | `handcannon` |
-| Guns of History | `gunsofhistory` | 铳管、火药，还差什么 | 铳管、火药、引火物，少一样都只剩一根铁棍。 | 备齐 4 份火器零件 | `gunsmith` |
+| Guns of History | `gunsofhistory` | 铳管、火药，还差什么 | 铳管、火药、引火物，少一样都只剩一根铁棍。 | 随身携带合计 4 件火帽、底火药剂或上弦扳手 | `gunsmith` |
 | Herbal Infusions - Medicinals | `herbalmedicinals` | 药香从这张桌上来 | 药炉才起烟，草木先报了名。 | 备好一张药剂工作台 | `herbalbench` |
-| Herbal Infusions - Medicinals | `herbalmedicinals` | 一剂安神 | 良药入口前，先问清这剂是给谁的。 | 备下 3 份草药制剂 | `herbalremedy` |
+| Herbal Infusions - Medicinals | `herbalmedicinals` | 一剂安神 | 良药入口前，先问清这剂是给谁的。 | 随身携带合计 3 份劳丹酊、鸦片丸或罂粟茶 | `herbalremedy` |
 | Herbal Infusions - Smokeables | `herbalsmokeables` | 炉香袅袅 | 香烟袅袅，屋里倒像真有闲情了。 | 随身带着合计 4 件线香或香炉 | `incense` |
 | VintageCanvas | `vintagecanvas` | 落笔成景 | 山河还在原处，先请它住进画里。 | 随身带着合计 4 幅普通或大画布 | `canvas` |
 | VintageCanvas | `vintagecanvas` | 颜色还差一笔 | 青赤黄白黑，调到最后还是缺一抹天光。 | 备齐 8 份颜料或色料 | `pigments` |
 | VintageCanvas | `vintagecanvas` | 开卷见山 | 墙上多了一座山，屋子忽然有了远方。 | 备好画架或壁画材料 | `gallery` |
-| Vinconomy | `vinconomy` | 柜上有货 | 柜台擦亮了，第一位客人还在路上。 | 备好 3 件商铺器具 | `shop` |
+| Vinconomy | `vinconomy` | 柜上有货 | 柜台擦亮了，第一位客人还在路上。 | 随身携带合计 3 件商店收银机、垫子或货架 | `shop` |
 | Vinconomy | `vinconomy` | 账本翻到新页 | 进账要记，欠账更要记。 | 获得账簿或商品目录 | `ledger` |
-| Vinconomy | `vinconomy` | 童叟无欺 | 买卖讲缘分，账目可不能讲缘分。 | 备下 8 张票券或抽奖球 | `trade` |
+| Vinconomy | `vinconomy` | 童叟无欺 | 买卖讲缘分，账目可不能讲缘分。 | 随身携带合计 8 件优惠券或扭蛋球 | `trade` |

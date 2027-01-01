@@ -91,6 +91,11 @@ public sealed class AchievementClient : ModSystem
         if (api.Input.GetHotKeyByCode(Key) == null)
             api.Input.RegisterHotKeyFirst(Key, Lang.Get("vssamod:hotkey"), GlKeys.L, HotkeyType.GUIOrOtherControls);
         api.Input.SetHotKeyHandler(Key, Toggle);
+        if (api.ModLoader.IsModEnabled("vsslssmoddebug"))
+            api.Input.AddHotkeyListener((code, _) =>
+            {
+                if (code == "vsslssmod-debug") Once("diagnostics");
+            });
         api.RegisterLinkProtocol(AchievementChat.Protocol, OpenChatLink);
         api.Event.InGameDiscovery += Discovery;
         tick = api.Event.RegisterGameTickListener(Tick, 200);
@@ -314,6 +319,7 @@ public sealed class AchievementClient : ModSystem
     public override void Dispose()
     {
         if (api == null) return;
+        synced = false;
         if (api.LinkProtocols.TryGetValue(AchievementChat.Protocol, out var handler) && handler == OpenChatLink)
             api.LinkProtocols.Remove(AchievementChat.Protocol);
         api.Event.InGameDiscovery -= Discovery;
